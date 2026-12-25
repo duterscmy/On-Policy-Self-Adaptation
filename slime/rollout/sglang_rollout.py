@@ -3,13 +3,16 @@ import copy
 import inspect
 import json
 import logging
+import os
 import uuid
 from argparse import Namespace
 from collections.abc import Awaitable, Callable
 from contextlib import contextmanager
+from pathlib import Path
 from typing import Any
 
 import numpy as np
+import torch
 from tqdm import tqdm
 
 from slime.backends.sglang_utils.server_control import abort_servers_until_idle
@@ -529,6 +532,82 @@ async def generate_rollout_async(
 EVAL_PROMPT_DATASET = {}
 
 
+def _eval_progress_path(args: Namespace, rollout_id: int, dataset_name: str) -> Path | None:
+    interval = int(getattr(args, "debug_eval_checkpoint_interval", 0) or 0)
+    if interval < 0:
+        raise ValueError(f"--debug-eval-checkpoint-interval must be non-negative, got {interval}")
+    path_template = getattr(args, "save_debug_rollout_data", None)
+    if interval == 0 or path_template is None:
+        return None
+    final_path = Path(path_template.format(rollout_id=f"eval_{rollout_id}"))
+    safe_dataset_name = dataset_name.replace("/", "_").replace(os.sep, "_")
+    return final_path.with_name(f"{final_path.stem}.{safe_dataset_name}.progress{final_path.suffix}")
+
+
+def _save_eval_progress(
+    path: Path,
+    *,
+    rollout_id: int,
+    dataset_name: str,
+    expected_num_samples: int,
+    samples: list[Sample],
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "version": 1,
+        "rollout_id": rollout_id,
+        "dataset_name": dataset_name,
+        "expected_num_samples": expected_num_samples,
+        "samples": [sample.to_dict() for sample in sorted(samples, key=lambda sample: sample.index)],
+    }
+    temporary_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
+    torch.save(payload, temporary_path)
+    os.replace(temporary_path, path)
+    logger.info(
+        "Saved resumable eval progress to %s (%d/%d samples)",
+        path,
+        len(samples),
+        expected_num_samples,
+    )
+
+
+def _load_eval_progress(
+    path: Path,
+    *,
+    rollout_id: int,
+    dataset_name: str,
+    expected_num_samples: int,
+) -> list[Sample]:
+    if not path.exists():
+        return []
+    payload = torch.load(path, map_location="cpu", weights_only=False)
+    expected_metadata = {
+        "version": 1,
+        "rollout_id": rollout_id,
+        "dataset_name": dataset_name,
+        "expected_num_samples": expected_num_samples,
+    }
+    for key, expected_value in expected_metadata.items():
+        if payload.get(key) != expected_value:
+            raise ValueError(
+                f"Eval progress metadata mismatch for {path}: {key}={payload.get(key)!r}, "
+                f"expected {expected_value!r}"
+            )
+    samples = [Sample.from_dict(sample) for sample in payload.get("samples", [])]
+    indices = [sample.index for sample in samples]
+    if any(index is None or index < 0 or index >= expected_num_samples for index in indices):
+        raise ValueError(f"Eval progress contains out-of-range sample indices: {path}")
+    if len(set(indices)) != len(indices):
+        raise ValueError(f"Eval progress contains duplicate sample indices: {path}")
+    logger.info(
+        "Loaded resumable eval progress from %s (%d/%d samples)",
+        path,
+        len(samples),
+        expected_num_samples,
+    )
+    return samples
+
+
 async def eval_rollout(args: Namespace, rollout_id: int) -> tuple[dict[str, dict[str, list[Any]]], list[list[Sample]]]:
     assert not args.group_rm, "Group RM is not supported for eval rollout"
 
@@ -623,6 +702,20 @@ async def eval_rollout_single_dataset(
     if min_new_tokens is not None:
         base_sampling_params["min_new_tokens"] = min_new_tokens
 
+    expected_num_samples = len(dataset.samples) * dataset_cfg.n_samples_per_eval_prompt
+    progress_path = _eval_progress_path(args, rollout_id, dataset_cfg.name)
+    data = (
+        _load_eval_progress(
+            progress_path,
+            rollout_id=rollout_id,
+            dataset_name=dataset_cfg.name,
+            expected_num_samples=expected_num_samples,
+        )
+        if progress_path is not None
+        else []
+    )
+    completed_indices = {sample.index for sample in data}
+
     tasks = []
     # do multiple samples for eval prompts
     sample_index = 0
@@ -632,6 +725,8 @@ async def eval_rollout_single_dataset(
             sample = copy.deepcopy(prompt_sample)
             sample.index = sample_index
             sample_index += 1
+            if sample.index in completed_indices:
+                continue
             sample.metadata = dataset_cfg.inject_metadata(getattr(sample, "metadata", None))
             sample.custom_rm_path = dataset_cfg.custom_rm_path
             sample.generate_function_path = getattr(dataset_cfg, "custom_generate_function_path", None)
@@ -650,9 +745,15 @@ async def eval_rollout_single_dataset(
                 )
             )
 
-    data = []
     do_print = True
-    pbar = tqdm(total=len(tasks), desc=f"Eval {dataset_cfg.name}", disable=not do_print)
+    pbar = tqdm(
+        total=expected_num_samples,
+        initial=len(data),
+        desc=f"Eval {dataset_cfg.name}",
+        disable=not do_print,
+    )
+    completed_since_checkpoint = 0
+    checkpoint_interval = int(getattr(args, "debug_eval_checkpoint_interval", 0) or 0)
     for coro in asyncio.as_completed(tasks):
         sample = await coro
         if do_print:
@@ -668,9 +769,27 @@ async def eval_rollout_single_dataset(
         else:
             data.append(sample)
         pbar.update(1)
+        completed_since_checkpoint += 1
+        if progress_path is not None and completed_since_checkpoint >= checkpoint_interval:
+            _save_eval_progress(
+                progress_path,
+                rollout_id=rollout_id,
+                dataset_name=dataset_cfg.name,
+                expected_num_samples=expected_num_samples,
+                samples=data,
+            )
+            completed_since_checkpoint = 0
     pbar.close()
 
     data.sort(key=lambda sample: sample.index)
+    if progress_path is not None and completed_since_checkpoint:
+        _save_eval_progress(
+            progress_path,
+            rollout_id=rollout_id,
+            dataset_name=dataset_cfg.name,
+            expected_num_samples=expected_num_samples,
+            samples=data,
+        )
 
     reward_key = args.eval_reward_key or args.reward_key
     return {

@@ -51,6 +51,7 @@ from .loss import (
     get_values,
 )
 from .model import forward_only, initialize_model_and_optimizer, save, train
+from .opd import compute_opd_update_diagnostics
 from .update_weight import create_weight_updater
 from .update_weight.common import named_params_and_buffers
 
@@ -571,6 +572,64 @@ class MegatronTrainRayActor(TrainRayActor):
                 # sample order; skip otherwise (nothing to place).
                 if captured:
                     rollout_data["log_probs"] = [captured[pos] for pos in rollout_data["partition"]]
+
+            if (
+                self.args.use_opd
+                and self.args.opd_diagnostics_interval > 0
+                and rollout_id % self.args.opd_diagnostics_interval == 0
+            ):
+                rollout_data.update(
+                    self.compute_log_prob(
+                        data_iterator,
+                        num_microbatches,
+                        store_prefix="post_update_",
+                    )
+                )
+                if mpu.get_tensor_model_parallel_rank() == 0 and mpu.is_pipeline_last_stage():
+                    valid_masks = [
+                        slice_log_prob_with_cp(mask, total_length, response_length)
+                        for mask, total_length, response_length in zip(
+                            rollout_data["loss_masks"],
+                            rollout_data["total_lengths"],
+                            rollout_data["response_lengths"],
+                            strict=True,
+                        )
+                    ]
+                    selected_masks = [
+                        slice_log_prob_with_cp(mask, total_length, response_length)
+                        for mask, total_length, response_length in zip(
+                            rollout_data["opd_loss_mask"],
+                            rollout_data["total_lengths"],
+                            rollout_data["response_lengths"],
+                            strict=True,
+                        )
+                    ]
+                    diagnostic_pairs = compute_opd_update_diagnostics(
+                        rollout_data["log_probs"],
+                        rollout_data["post_update_log_probs"],
+                        rollout_data["teacher_log_probs"],
+                        valid_masks,
+                        selected_masks,
+                        loss_type=self.args.opd_loss_type,
+                        geometry_alpha=self.args.opd_geometry_alpha,
+                        power_alpha=self.args.opd_power_alpha,
+                        sure_alpha=self.args.opd_sure_alpha,
+                        bernoulli_clip=self.args.opd_bernoulli_clip,
+                        hybrid_threshold=self.args.opd_hybrid_threshold,
+                        balance_alpha=self.args.opd_balance_alpha,
+                        balance_bins=self.args.opd_balance_bins,
+                        balance_max_weight=self.args.opd_balance_max_weight,
+                    )
+                    train_metric_utils.gather_log_data(
+                        "opd_update",
+                        self.args,
+                        rollout_id,
+                        {
+                            key: (sum_value.item(), count.item())
+                            for key, (sum_value, count) in diagnostic_pairs.items()
+                        },
+                    )
+                rollout_data.pop("post_update_log_probs", None)
 
             self.prof.step(rollout_id=rollout_id)
 

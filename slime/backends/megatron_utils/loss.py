@@ -728,6 +728,11 @@ def apply_opd_kl_to_advantages(
         high_conf_threshold=args.opd_high_conf_threshold,
         bottom_fraction=args.opd_bottom_fraction,
         geometry_alpha=args.opd_geometry_alpha,
+        top_fraction=args.opd_top_fraction,
+        power_alpha=args.opd_power_alpha,
+        sure_alpha=args.opd_sure_alpha,
+        bernoulli_clip=args.opd_bernoulli_clip,
+        hybrid_threshold=args.opd_hybrid_threshold,
     )
     rollout_data["opd_loss_mask"] = selection.loss_masks
     rollout_data.update(selection.metrics)
@@ -1306,18 +1311,44 @@ def policy_loss_function(
 
     opd_token_loss = None
     if direct_opd_objective:
+        if opd_loss_mask is None:
+            raise ValueError("Direct OPD objective requires opd_loss_mask in the training batch.")
         teacher_log_probs = torch.cat(batch["teacher_log_probs"], dim=0).to(device=log_probs.device)
+        direct_opd_masks = [
+            slice_log_prob_with_cp(mask, total_length, response_length)
+            for mask, total_length, response_length in zip(
+                opd_loss_mask,
+                total_lengths,
+                response_lengths,
+                strict=True,
+            )
+        ]
+        direct_opd_mask = torch.cat(direct_opd_masks, dim=0).to(device=log_probs.device)
         opd_advantage = args.opd_kl_coef * (teacher_log_probs.detach() - old_log_probs.detach())
         # Advantages already contain the legacy OPD log-ratio term. Remove it
         # from the base policy loss before adding the requested direct objective.
         advantages = advantages - opd_advantage.to(dtype=advantages.dtype)
+        # Trajectory Dropout: the student side of the OPD objective is the
+        # masked-view probability r computed by this (masked) training forward.
+        # One optimizer step per rollout means the masked old policy equals the
+        # current one, so its detached value is r(theta_bar).
+        trajectory_dropout = getattr(args, "opd_trajectory_dropout_ratio", 0.0) > 0
+        opd_student_log_probs = log_probs.detach() if trajectory_dropout else old_log_probs
         opd_token_loss = compute_opd_token_loss(
             log_probs,
-            old_log_probs,
+            opd_student_log_probs,
             teacher_log_probs,
             loss_type=args.opd_loss_type,
             coef=args.opd_kl_coef,
             geometry_alpha=args.opd_geometry_alpha,
+            power_alpha=args.opd_power_alpha,
+            sure_alpha=args.opd_sure_alpha,
+            bernoulli_clip=args.opd_bernoulli_clip,
+            hybrid_threshold=args.opd_hybrid_threshold,
+            balance_alpha=args.opd_balance_alpha,
+            balance_bins=args.opd_balance_bins,
+            balance_max_weight=args.opd_balance_max_weight,
+            valid_mask=direct_opd_mask,
         )
 
     if pg_loss_type == "reinforce":
@@ -1426,14 +1457,26 @@ def policy_loss_function(
     if opd_token_loss is not None:
         if opd_loss_mask is None:
             raise ValueError("Direct OPD objective requires opd_loss_mask in the training batch.")
-        selected_opd_masks = [
-            response_mask.to(device=mask.device, dtype=mask.dtype) * mask
-            for response_mask, mask in zip(batch["loss_masks"], opd_loss_mask, strict=True)
-        ]
+        if args.opd_filter_normalization == "selected":
+            reduction_masks = [
+                response_mask.to(device=mask.device, dtype=mask.dtype) * mask
+                for response_mask, mask in zip(batch["loss_masks"], opd_loss_mask, strict=True)
+            ]
+        elif args.opd_filter_normalization == "valid":
+            # Preserve the all-valid-token denominator while preventing
+            # unselected tokens from contributing to the numerator. This
+            # separates token selection from the implicit 1/selected_fraction
+            # amplification caused by selected-token normalization.
+            opd_token_loss = opd_token_loss * direct_opd_mask.to(dtype=opd_token_loss.dtype)
+            reduction_masks = batch["loss_masks"]
+        else:
+            raise ValueError(
+                f"Unsupported --opd-filter-normalization={args.opd_filter_normalization!r}."
+            )
         opd_loss_reducer = get_sum_of_sample_mean(
             total_lengths,
             response_lengths,
-            selected_opd_masks,
+            reduction_masks,
             None,
             args.calculate_per_token_loss,
         )
@@ -1495,6 +1538,11 @@ def policy_loss_function(
 
     if opd_objective_loss is not None:
         reported_loss["opd/objective_loss"] = opd_objective_loss.clone().detach()
+    if opd_token_loss is not None and getattr(args, "opd_trajectory_dropout_ratio", 0.0) > 0:
+        # delta_t = log q_t (full view) - log r_t (masked view), paper Eq. 5.
+        td_delta = (old_log_probs.detach() - log_probs.detach()).to(torch.float32)
+        reported_loss["opd/td_delta_mean"] = sum_of_sample_mean(td_delta).clone().detach()
+        reported_loss["opd/td_delta_abs_mean"] = sum_of_sample_mean(td_delta.abs()).clone().detach()
 
     if opsa_loss_mask is not None:
         selected = (advantages != 0).to(dtype=advantages.dtype)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Retain only the best-eval and final Megatron checkpoints for one run."""
+"""Retain the best-eval checkpoint and, by default, the final checkpoint."""
 
 from __future__ import annotations
 
@@ -37,31 +37,67 @@ def metric_by_step(log_file: Path, metric: str) -> dict[int, float]:
     return scores
 
 
-def retention_plan(save_dir: Path, log_file: Path, metric: str) -> dict:
+def previous_best(save_dir: Path) -> tuple[int, float] | None:
+    metadata_path = save_dir / "checkpoint_retention.json"
+    if not metadata_path.is_file():
+        return None
+    try:
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        return int(metadata["best_step"]), float(metadata["best_score"])
+    except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+        return None
+
+
+def latest_complete_step(save_dir: Path) -> int:
+    tracker_path = save_dir / "latest_checkpointed_iteration.txt"
+    if not tracker_path.is_file():
+        raise RuntimeError(f"checkpoint tracker not found: {tracker_path}")
+    value = tracker_path.read_text(encoding="utf-8").strip()
+    if not value.isdigit():
+        raise RuntimeError(f"invalid checkpoint tracker value {value!r} in {tracker_path}")
+    return int(value)
+
+
+def retention_plan(
+    save_dir: Path,
+    log_file: Path,
+    metric: str,
+    keep_steps: tuple[int, ...] = (),
+    keep_last: bool = True,
+) -> dict:
     checkpoints = checkpoint_steps(save_dir)
     if not checkpoints:
         raise RuntimeError(f"no iter_XXXXXXX checkpoints found in {save_dir}")
 
+    last_step = latest_complete_step(save_dir)
+    if last_step not in checkpoints:
+        raise RuntimeError(f"latest complete checkpoint iter_{last_step:07d} is missing from {save_dir}")
+
     scores = metric_by_step(log_file, metric)
     scored_checkpoints = {step: scores[step] for step in checkpoints.keys() & scores.keys()}
+    old_best = previous_best(save_dir)
+    if old_best is not None and old_best[0] in checkpoints:
+        scored_checkpoints.setdefault(old_best[0], old_best[1])
     if not scored_checkpoints:
         raise RuntimeError(f"no checkpoint-aligned {metric!r} metrics found in {log_file}")
 
     # Prefer the later checkpoint when several evaluations share the best score.
     best_step = max(scored_checkpoints, key=lambda step: (scored_checkpoints[step], step))
-    last_step = max(checkpoints)
-    # All-zero evaluation histories commonly indicate a scorer-routing error.
-    # Keep every candidate rather than irreversibly pruning on invalid evidence.
-    if set(scored_checkpoints.values()) == {0.0}:
-        retained_steps = sorted(checkpoints)
-    else:
-        retained_steps = sorted({best_step, last_step})
-    removed_steps = sorted(set(checkpoints) - set(retained_steps))
+    missing_keep_steps = sorted(set(keep_steps) - checkpoints.keys())
+    if missing_keep_steps:
+        raise RuntimeError(f"requested retained checkpoints are missing: {missing_keep_steps}")
+
+    retained_steps = sorted({best_step, *keep_steps} | ({last_step} if keep_last else set()))
+    # A directory newer than the tracker can only be an in-progress or interrupted
+    # save. Never delete it here; the next successful save can supersede it safely.
+    removed_steps = sorted(step for step in checkpoints if step <= last_step and step not in retained_steps)
     return {
         "metric": metric,
         "best_step": best_step,
         "best_score": scored_checkpoints[best_step],
         "last_step": last_step,
+        "protected_steps": sorted(set(keep_steps)),
+        "keep_last": keep_last,
         "retained_steps": retained_steps,
         "removed_steps": removed_steps,
     }
@@ -73,13 +109,31 @@ def main() -> None:
     parser.add_argument("--log-file", type=Path, required=True)
     parser.add_argument("--metric", default="eval/aime")
     parser.add_argument(
+        "--keep-step",
+        type=int,
+        action="append",
+        default=[],
+        help="additionally retain this checkpoint step; may be specified more than once",
+    )
+    parser.add_argument(
         "--apply",
         action="store_true",
         help="delete non-retained checkpoint directories; otherwise print the plan only",
     )
+    parser.add_argument(
+        "--best-only",
+        action="store_true",
+        help="after a completed run, retain the best checkpoint but not an additional final checkpoint",
+    )
     args = parser.parse_args()
 
-    plan = retention_plan(args.save_dir, args.log_file, args.metric)
+    plan = retention_plan(
+        args.save_dir,
+        args.log_file,
+        args.metric,
+        tuple(args.keep_step),
+        keep_last=not args.best_only,
+    )
     print(json.dumps(plan, indent=2, sort_keys=True))
     if not args.apply:
         return

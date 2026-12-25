@@ -33,6 +33,7 @@ from slime.utils.memory_utils import clear_memory
 
 from .checkpoint import load_checkpoint, save_checkpoint
 from .data import DataIterator, get_batch
+from . import trajectory_dropout
 from .loss import ROLLOUT_TOP_P_TOKEN_KEYS, get_rollout_top_p_logprob_kwargs, loss_function
 from .model_provider import get_model_provider_func
 from .stateless_adam import StatelessAdam
@@ -614,6 +615,34 @@ def train_one_step(
             old_stage = os.environ["ROUTING_REPLAY_STAGE"]
             os.environ["ROUTING_REPLAY_STAGE"] = "replay_forward"
 
+        # Trajectory Dropout: the training forward (and its recompute during
+        # backward) sees the masked view; forward-only log-prob passes do not.
+        if td_ratio > 0:
+            td_microbatch[0] += 1
+            generator = torch.Generator().manual_seed(
+                hash((args.seed, rollout_id, step_id, mpu.get_data_parallel_rank(), td_microbatch[0])) % (2**63)
+            )
+            spans = [
+                trajectory_dropout.sample_spans(
+                    int(r), td_ratio, args.opd_trajectory_dropout_max_spans, generator
+                )
+                for r in batch["response_lengths"]
+            ]
+            if os.environ.get("SLIME_TD_DEBUG_EMPTY_SPANS") == "1":
+                # Parity check: FlexAttention path with nothing dropped must
+                # reproduce the full-view log-probs (opd/td_delta_* ~ 0).
+                spans = [[] for _ in spans]
+            trajectory_dropout.set_layout(
+                trajectory_dropout.build_layout(
+                    batch["packed_seq_params"].cu_seqlens_q.tolist(),
+                    batch["total_lengths"],
+                    batch["response_lengths"],
+                    spans,
+                    args.opd_trajectory_dropout_window,
+                    device=batch["tokens"].device,
+                )
+            )
+
         if return_schedule_plan:
             assert not args.enable_mtp_training, "MTP training should not be enabled when using combined 1f1b"
             position_ids = None
@@ -648,18 +677,26 @@ def train_one_step(
 
         return output_tensor, partial(loss_function, args, batch, num_microbatches, step_global_batch_size)
 
+    td_ratio = getattr(args, "opd_trajectory_dropout_ratio", 0.0) if args.use_opd else 0.0
+    td_microbatch = [0]
+    if td_ratio > 0:
+        trajectory_dropout.install_attention_patch()
+
     # Forward pass.
     forward_backward_func = get_forward_backward_func()
-    losses_reduced = forward_backward_func(
-        forward_step_func=_wrap_forward_step_with_microbatch_pbar(forward_step, microbatch_pbar),
-        data_iterator=data_iterator,
-        model=model,
-        num_microbatches=num_microbatches,
-        seq_length=args.seq_length,
-        micro_batch_size=args.micro_batch_size,
-        decoder_seq_length=args.decoder_seq_length,
-        forward_only=False,
-    )
+    try:
+        losses_reduced = forward_backward_func(
+            forward_step_func=_wrap_forward_step_with_microbatch_pbar(forward_step, microbatch_pbar),
+            data_iterator=data_iterator,
+            model=model,
+            num_microbatches=num_microbatches,
+            seq_length=args.seq_length,
+            micro_batch_size=args.micro_batch_size,
+            decoder_seq_length=args.decoder_seq_length,
+            forward_only=False,
+        )
+    finally:
+        trajectory_dropout.set_layout(None)
 
     valid_step = True
     grad_norm = float("nan")

@@ -1210,16 +1210,37 @@ def get_slime_extra_args_provider(add_custom_arguments=None):
             parser.add_argument(
                 "--opd-loss-type",
                 type=str,
-                choices=["vanilla", "geometry_corrected", "bernoulli", "weighted"],
+                choices=[
+                    "vanilla",
+                    "geometry_corrected",
+                    "bernoulli",
+                    "hybrid",
+                    "balanced_bernoulli",
+                    "weighted",
+                    "power_log",
+                    "power_opd",
+                    "sure",
+                ],
                 default="vanilla",
                 help="Token-level OPD objective. The vanilla default preserves the original implementation.",
             )
             parser.add_argument(
                 "--opd-token-filter",
                 type=str,
-                choices=["all", "high_conf", "bottom_percent"],
+                choices=["all", "high_conf", "bottom_percent", "top_percent"],
                 default="all",
                 help="Tokens receiving the OPD objective; base reward learning remains unfiltered.",
+            )
+            parser.add_argument(
+                "--opd-filter-normalization",
+                type=str,
+                choices=["selected", "valid"],
+                default="selected",
+                help=(
+                    "Denominator for a filtered direct OPD objective. 'selected' preserves the historical "
+                    "behavior and averages over selected tokens; 'valid' masks unselected losses to zero "
+                    "but retains the all-valid-response-token denominator for controlled comparisons."
+                ),
             )
             parser.add_argument(
                 "--opd-high-conf-threshold",
@@ -1228,16 +1249,115 @@ def get_slime_extra_args_provider(add_custom_arguments=None):
                 help="Strict student-probability threshold used by --opd-token-filter=high_conf.",
             )
             parser.add_argument(
+                "--opd-hybrid-threshold",
+                type=float,
+                default=0.5,
+                help=(
+                    "Strict student-probability threshold for --opd-loss-type=hybrid: "
+                    "pS above it uses Bernoulli OPD; pS at or below it uses Vanilla OPD."
+                ),
+            )
+            parser.add_argument(
                 "--opd-bottom-fraction",
                 type=float,
                 default=0.2,
                 help="DP-local fraction selected by --opd-token-filter=bottom_percent.",
             )
             parser.add_argument(
+                "--opd-top-fraction",
+                type=float,
+                default=0.2,
+                help="DP-local fraction selected by --opd-token-filter=top_percent.",
+            )
+            parser.add_argument(
                 "--opd-geometry-alpha",
                 type=float,
                 default=0.5,
                 help="Detached (1-pS)^(-alpha) exponent for --opd-loss-type=weighted.",
+            )
+            parser.add_argument(
+                "--opd-power-alpha",
+                type=float,
+                default=0.5,
+                help=(
+                    "Power exponent. For the historical power_log objective, alpha=0 exactly uses "
+                    "GC-OPD and alpha=1 exactly uses Bernoulli OPD. For the official power_opd "
+                    "objective (PowerOPD), alpha must be positive and defines the detached reward "
+                    "pT**alpha - pS**alpha used with the ordinary sampled log-probability surrogate."
+                ),
+            )
+            parser.add_argument(
+                "--opd-sure-alpha",
+                type=float,
+                default=1.0,
+                help=(
+                    "Non-negative surprise coefficient for --opd-loss-type=sure. The detached per-token "
+                    "weight is 1 + alpha * (1 - pS); alpha=0 recovers the paper's vanilla K2 objective."
+                ),
+            )
+            parser.add_argument(
+                "--opd-bernoulli-clip",
+                type=float,
+                default=0.0,
+                help=(
+                    "Optional absolute clip for the Bernoulli sampled-token logit gradient pS-pT. "
+                    "Zero disables clipping."
+                ),
+            )
+            parser.add_argument(
+                "--opd-balance-alpha",
+                type=float,
+                default=0.5,
+                help=(
+                    "Probability-bin gradient-mass balancing exponent for balanced_bernoulli. "
+                    "Zero recovers Bernoulli OPD and one targets equal total mass per occupied bin."
+                ),
+            )
+            parser.add_argument(
+                "--opd-balance-bins",
+                type=int,
+                default=10,
+                help="Number of equal-width student-probability bins for balanced_bernoulli.",
+            )
+            parser.add_argument(
+                "--opd-balance-max-weight",
+                type=float,
+                default=5.0,
+                help=(
+                    "Symmetric detached weight bound for balanced_bernoulli: "
+                    "weights remain in [1/max_weight, max_weight] with valid-token mean one."
+                ),
+            )
+            parser.add_argument(
+                "--opd-trajectory-dropout-ratio",
+                type=float,
+                default=0.0,
+                help=(
+                    "Trajectory Dropout (arXiv:2609.33455): fraction rho of response source tokens hidden from "
+                    "later targets in the student's training forward. The OPD advantage then uses the "
+                    "masked-view student log-probability. Zero disables."
+                ),
+            )
+            parser.add_argument(
+                "--opd-trajectory-dropout-max-spans",
+                type=int,
+                default=8,
+                help="Maximum number of dropped spans per response (K ~ Uniform{1..max}).",
+            )
+            parser.add_argument(
+                "--opd-trajectory-dropout-window",
+                type=int,
+                default=0,
+                help="Protection window w: targets t < b + w may still attend to span [a, b).",
+            )
+            parser.add_argument(
+                "--opd-diagnostics-interval",
+                type=int,
+                default=0,
+                help=(
+                    "Run an extra post-update actor forward and log token-level OPD update diagnostics every N "
+                    "rollouts. Zero disables the extra forward."
+                ),
             )
             parser.add_argument(
                 "--opd-teacher-load",
@@ -1379,6 +1499,15 @@ def get_slime_extra_args_provider(add_custom_arguments=None):
                 help=(
                     "Save the rollout data to this path for debugging. "
                     "The file will be saved to `save_debug_rollout_data.format(rollout_id)`."
+                ),
+            )
+            parser.add_argument(
+                "--debug-eval-checkpoint-interval",
+                type=int,
+                default=0,
+                help=(
+                    "When positive, atomically checkpoint completed evaluation samples every N responses "
+                    "next to --save-debug-rollout-data and resume from that progress file after interruption."
                 ),
             )
             # --load-debug-rollout-data, --debug-rollout-only, --debug-train-only
