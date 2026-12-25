@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-15",
+  "primary_setting": {
+    "student": "Qwen3-1.7B",
+    "teacher": "Qwen3-4B-Instruct-2507",
+    "thinking": false
+  },
+  "high_confidence_training": [
+    {
+      "method": "Vanilla OPD",
+      "token_filter": "all",
+      "best_step": 119,
+      "aime24_avg32": 0.3396,
+      "aime25_avg32": 0.2177,
+      "hmmt25_avg32": 0.15,
+      "checkpoint_retained": true
+    },
+    {
+      "method": "Vanilla OPD",
+      "token_filter": "pS > 0.5",
+      "filter_normalization": "selected",
+      "best_step": 139,
+      "aime24_avg32": 0.376,
+      "aime25_avg32": 0.2833,
+      "hmmt25_avg32": 0.1698,
+      "checkpoint_retained": true
+    },
+    {
+      "method": "GC-OPD",
+      "token_filter": "pS > 0.5",
+      "filter_normalization": "selected",
+      "best_step": 159,
+      "aime24_avg32": 0.3844,
+      "aime25_avg32": 0.2573,
+      "hmmt25_avg32": 0.1677,
+      "checkpoint_retained": false,
+      "metrics_and_logs_retained": true
+    }
+  ],
+  "reusable_artifacts": {
+    "fixed_gradient_allocation": "results/paper-figures/vanilla-opd-gradient-imbalance/",
+    "one_step_causal": "results/qwen3-1.7b-4b-one-step-causal-s1234/",
+    "teacher_4b_vs_8b": "results/qwen3-1.7b-fixed-rollout-4b-vs-8b/",
+    "bernoulli_checkpoint_dynamics": "results/qwen3-1.7b-4b-bernoulli-checkpoint-dynamics-s1234/",
+    "decode_confidence": "results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/"
+  },
+  "p1_design": {
+    "thresholds": [0.5, 0.9],
+    "objectives": ["vanilla", "geometry_corrected", "bernoulli"],
+    "filter_normalization": "valid",
+    "gradient_norm_matched_objectives": ["geometry_corrected", "bernoulli"],
+    "frozen_rollout": "results/qwen3-1.7b-4b-one-step-causal-s1234/frozen_rollout_0.pt"
+  }
+}
