@@ -1,0 +1,18 @@
+Bootstrap: docker
+From: arm64v8/python:3.10-slim-bookworm
+
+%labels
+    Author OPSA evaluation pipeline
+    EvalPlusVersion 0.3.1
+    Architecture arm64
+
+%post
+    python -m pip install --no-cache-dir --upgrade pip
+    python -m pip install --no-cache-dir evalplus==0.3.1
+
+%environment
+    export PYTHONUNBUFFERED=1
+    export TOKENIZERS_PARALLELISM=false
+
+%test
+    python -c "import evalplus; from evalplus.data import get_mbpp_plus"

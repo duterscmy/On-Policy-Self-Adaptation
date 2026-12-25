@@ -16,11 +16,18 @@ This example shows how to run **on-policy distillation (OPD)** using slime. A sm
 | `--use-opd` | Enable on-policy distillation. Required flag to use OPD. |
 | `--opd-type` | Type of OPD: `sglang` or `megatron`. Required when `--use-opd` is set. |
 | `--opd-kl-coef` | OPD KL penalty coefficient (default: 1.0). |
-| `--opd-loss-type` | `vanilla`, `geometry_corrected`, `bernoulli`, or detached-probability `weighted`. |
+| `--opd-loss-type` | `vanilla`, `geometry_corrected`, `bernoulli`, `balanced_bernoulli`, detached-probability `weighted`, `power_log`, or `sure`. |
 | `--opd-token-filter` | `all`, `high_conf`, or DP-local `bottom_percent`; filtering applies only to the OPD term. |
+| `--opd-filter-normalization` | `selected` (historical default) averages over selected tokens; `valid` keeps the all-valid-token denominator and zeroes unselected losses for scale-controlled filtering experiments. |
 | `--opd-high-conf-threshold` | Strict student-probability threshold for `high_conf` (default: 0.5). |
 | `--opd-bottom-fraction` | Fraction of lowest-student-probability valid tokens for `bottom_percent` (default: 0.2). |
 | `--opd-geometry-alpha` | Exponent in the detached weight `(1-pS)^(-alpha)` (default: 0.5). |
+| `--opd-power-alpha` | Non-negative exponent for `power_log` (default: 0.5); `0` is GC-OPD and `1` is Bernoulli OPD. |
+| `--opd-sure-alpha` | Non-negative SuRe surprise coefficient (default: 1.0); `0` recovers the paper's vanilla K2 objective. |
+| `--opd-bernoulli-clip` | Optional absolute clip on the Bernoulli sampled-token gradient `pS-pT`; `0` disables it. |
+| `--opd-balance-alpha` | Partial probability-bin gradient-mass correction for `balanced_bernoulli` (default: 0.5). |
+| `--opd-balance-bins` | Number of equal-width student-probability bins (default: 10). |
+| `--opd-balance-max-weight` | Symmetric per-token weight bound with valid-token mean fixed to one (default: 5). |
 | `--opd-teacher-load` | Path to teacher checkpoint. **Required** when `--opd-type=megatron`, **must not be set** when `--opd-type=sglang`. |
 | `--opd-teacher-ckpt-step` | Optional checkpoint step for teacher model. |
 
@@ -36,7 +43,29 @@ path. Non-default objectives separate the OPD term from the base reward
 advantage, so confidence filtering does not remove ordinary task-reward
 learning. `geometry_corrected` uses sampled-token log-odds, `bernoulli` uses
 the teacher sampled-token probability as a binary target, and `weighted`
-interpolates the sampled-token gradient geometry with `alpha`.
+interpolates the sampled-token gradient geometry with `alpha`. The separate
+`power_log` family uses the detached teacher signal
+`(pT^alpha - pS^alpha) / alpha` with a sampled-token log-odds surrogate.
+Its `alpha=0` limit exactly reuses `geometry_corrected`, its `alpha=1`
+endpoint exactly reuses `bernoulli`, and values above one increasingly favor
+disagreements in high-probability regions.
+
+`sure` implements Surprise-aware Reweighting (SuRe; arXiv:2608.25643). It
+multiplies the per-token K2 loss by the detached bounded weight
+`1 + alpha * (1 - pS)`. The reducer keeps the ordinary valid-token count as
+its denominator; it does not normalize by the sum or mean of the weights.
+This is distinct from the local `weighted` objective: SuRe further amplifies
+low-probability tokens, whereas `weighted` reduces the relative suppression of
+high-probability tokens.
+
+`balanced_bernoulli` starts from Bernoulli OPD and measures the total
+`|pS-pT|` gradient mass in each student-probability bin within the current
+training microbatch. Tokens in bin `b` receive a detached weight proportional
+to `M_b^{-alpha}`. The weights have mean one over selected valid response
+tokens and are shrunk toward one to respect the configured bound. Thus
+`alpha=0` is exactly Bernoulli OPD, `alpha=0.5` is a partial correction, and
+`alpha=1` targets equal total Bernoulli gradient mass per occupied bin before
+bounding.
 
 ## Components
 
@@ -47,6 +76,40 @@ interpolates the sampled-token gradient geometry with `alpha`.
 - `run-qwen3-8B-opd-megatron.sh` uses Megatron-loaded teacher model (no external server needed).
 - `../opsa/run-qwen3-1.7B-opd-opsa-study.sh` is the parameterized four-GPU
   Qwen3-1.7B OPD/OPSA comparison used on Arrhenius.
+
+## Arrhenius Qwen3-1.7B comparison defaults
+
+`../opsa/run-qwen3-1.7B-opd-opsa-study.sh` keeps the released Qwen3-1.7B
+OPD/OPSA experiment settings fixed by default. The only intended resource
+change is the four-GPU layout: two actor GPUs and two rollout GPUs.
+
+| Setting | Default |
+|---|---:|
+| rollout/train steps | 700 |
+| rollout batch size | 64 |
+| samples per training prompt | 1 |
+| global batch size | 64 |
+| training response limit | 12000 |
+| evaluation response limit | 32768 |
+| evaluation interval | 20 |
+| samples per evaluation prompt | 32 |
+| training sampling | temperature 1.0, top-k -1, top-p 1.0 |
+| evaluation sampling | temperature 0.7, top-k 20, top-p 0.8 |
+| learning rate | 1e-6, constant |
+| prompt mode | non-thinking (`--disable-thinking`) |
+| resources | 2 actor GPUs + 2 rollout GPUs |
+
+Vanilla OPD uses an independent `Qwen3-4B-Instruct-2507` SGLang teacher and
+zero task reward. It never falls back to the 1.7B student/reference checkpoint
+as its teacher. Because Arrhenius allocations are limited to four GPUs, the
+local teacher is co-located on the first rollout GPU with conservative memory
+fractions; set `OPD_TEACHER_URL` to use a separately hosted teacher instead.
+The launcher saves optimizer and RNG state and resumes automatically when its
+save directory contains a checkpoint.
+
+The default remains non-thinking for both training rollout and evaluation.
+Do not remove `--disable-thinking` for a comparison run unless the run is
+explicitly designated as a thinking ablation.
 
 ## Running the example
 

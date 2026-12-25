@@ -1,0 +1,3441 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-01T22:03:55.396760+00:00",
+  "workspace_root": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa",
+  "scope": "Non-smoke production runs with checkpoint_retention.json; no evaluation is rerun.",
+  "conventions": {
+    "accuracy": "avg_at_k is the mean correctness over k samples per problem",
+    "selection": "best checkpoint maximizes the recorded AIME24 avg_at_k; later step wins ties",
+    "missing": "null / missing_not_run means no existing evaluation record was found"
+  },
+  "experiments": [
+    {
+      "id": "opd-vanilla-r1",
+      "display_name": "Vanilla OPD (run 1)",
+      "output_dir": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-vanilla-all-700-4b",
+      "training_logs": [
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log"
+      ],
+      "config": {
+        "opd_loss_type": "vanilla",
+        "opd_token_filter": "all",
+        "opd_high_conf_threshold": 0.5,
+        "opd_geometry_alpha": 0.5,
+        "lr": 0.000001,
+        "seed": 1234,
+        "num_rollout": 700,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 32,
+        "thinking": false
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.13958333333333334,
+          "k": 32,
+          "pass_at_k": 0.4666666666666667,
+          "pass_rates": {
+            "1": 0.13958333333333334,
+            "2": 0.19784946236559137,
+            "4": 0.253986837226548,
+            "8": 0.31359092882563405,
+            "16": 0.38407325011329463,
+            "32": 0.4666666666666667
+          },
+          "response_length_mean": 4809.601041666667,
+          "response_length_median": 2491.0,
+          "truncated_ratio": 0.057291666666666664,
+          "step": 0,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log"
+        },
+        {
+          "avg_at_k": 0.21666666666666667,
+          "k": 32,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.21666666666666667,
+            "2": 0.2973118279569892,
+            "4": 0.3789822024471636,
+            "8": 0.46918333127343137,
+            "16": 0.5683293478708674,
+            "32": 0.6666666666666666
+          },
+          "response_length_mean": 12515.748958333334,
+          "response_length_median": 7373.5,
+          "truncated_ratio": 0.22395833333333334,
+          "step": 19,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log"
+        },
+        {
+          "avg_at_k": 0.33229166666666665,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.33229166666666665,
+            "2": 0.45073924731182796,
+            "4": 0.560799962921765,
+            "8": 0.6420679070445477,
+            "16": 0.6808086288868392,
+            "32": 0.7
+          },
+          "response_length_mean": 17904.357291666667,
+          "response_length_median": 16748.5,
+          "truncated_ratio": 0.28854166666666664,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log"
+        },
+        {
+          "avg_at_k": 0.33645833333333336,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.33645833333333336,
+            "2": 0.44119623655913975,
+            "4": 0.5447858731924361,
+            "8": 0.6312990565649076,
+            "16": 0.6886735664425851,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 16156.025,
+          "response_length_median": 13733.5,
+          "truncated_ratio": 0.234375,
+          "step": 59,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log"
+        },
+        {
+          "avg_at_k": 0.31979166666666664,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3197916666666666,
+            "2": 0.424260752688172,
+            "4": 0.5280339265850945,
+            "8": 0.6230776868251839,
+            "16": 0.6909538693041264,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 14575.684375,
+          "response_length_median": 11910.0,
+          "truncated_ratio": 0.171875,
+          "step": 79,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log"
+        },
+        {
+          "avg_at_k": 0.33645833333333336,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.33645833333333325,
+            "2": 0.4368951612903226,
+            "4": 0.5348229514275121,
+            "8": 0.6210385296736798,
+            "16": 0.6929346427910139,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 13109.30625,
+          "response_length_median": 10973.0,
+          "truncated_ratio": 0.134375,
+          "step": 99,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log"
+        },
+        {
+          "avg_at_k": 0.33958333333333335,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.33958333333333335,
+            "2": 0.44845430107526885,
+            "4": 0.5520346681497961,
+            "8": 0.6512146544593708,
+            "16": 0.7247855557224218,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 12730.101041666667,
+          "response_length_median": 10734.0,
+          "truncated_ratio": 0.12604166666666666,
+          "step": 119,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log"
+        },
+        {
+          "avg_at_k": 0.3333333333333333,
+          "k": 32,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.33333333333333326,
+            "2": 0.4305779569892473,
+            "4": 0.5224100852799406,
+            "8": 0.600252692925663,
+            "16": 0.6506062917807051,
+            "32": 0.6666666666666666
+          },
+          "response_length_mean": 11650.730208333332,
+          "response_length_median": 9983.0,
+          "truncated_ratio": 0.10104166666666667,
+          "step": 139,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log"
+        },
+        {
+          "avg_at_k": 0.3302083333333333,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3302083333333333,
+            "2": 0.4401881720430108,
+            "4": 0.5460233592880979,
+            "8": 0.6413552633663868,
+            "16": 0.7053548852813736,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 11729.546875,
+          "response_length_median": 10260.5,
+          "truncated_ratio": 0.096875,
+          "step": 159,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log"
+        },
+        {
+          "avg_at_k": 0.32395833333333335,
+          "k": 32,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.3239583333333333,
+            "2": 0.42587365591397847,
+            "4": 0.5218900630329997,
+            "8": 0.6027664926841789,
+            "16": 0.652033230641024,
+            "32": 0.6666666666666666
+          },
+          "response_length_mean": 11549.036458333334,
+          "response_length_median": 10098.5,
+          "truncated_ratio": 0.10625,
+          "step": 179,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log"
+        },
+        {
+          "avg_at_k": 0.33125,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.33125,
+            "2": 0.4400537634408602,
+            "4": 0.5439794215795328,
+            "8": 0.638931262656513,
+            "16": 0.7050807928814091,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 11052.142708333333,
+          "response_length_median": 9566.5,
+          "truncated_ratio": 0.09479166666666666,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 119,
+        "best_score": 0.33958333333333335,
+        "best_curve_record": {
+          "avg_at_k": 0.33958333333333335,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.33958333333333335,
+            "2": 0.44845430107526885,
+            "4": 0.5520346681497961,
+            "8": 0.6512146544593708,
+            "16": 0.7247855557224218,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 12730.101041666667,
+          "response_length_median": 10734.0,
+          "truncated_ratio": 0.12604166666666666,
+          "step": 119,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log"
+        },
+        "last_step": 259,
+        "last_curve_record": null,
+        "retained_steps": [
+          119,
+          259
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 119,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/ood-eval-opd-vanilla-r1-step119-3072577.log",
+          "datasets": {
+            "aime24": null,
+            "aime25": {
+              "avg_at_k": 0.21770833333333334,
+              "k": 32,
+              "pass_at_k": 0.5,
+              "pass_rates": {
+                "1": 0.21770833333333334,
+                "2": 0.27392473118279564,
+                "4": 0.3322404523544679,
+                "8": 0.3962333995671037,
+                "16": 0.4586190332488915,
+                "32": 0.5
+              },
+              "response_length_mean": 10892.184375,
+              "response_length_median": 9594.5,
+              "truncated_ratio": 0.059375
+            },
+            "hmmt25": {
+              "avg_at_k": 0.15,
+              "k": 32,
+              "pass_at_k": 0.4,
+              "pass_rates": {
+                "1": 0.15,
+                "2": 0.1946236559139785,
+                "4": 0.23658602150537636,
+                "8": 0.2844472427420147,
+                "16": 0.34188398632225103,
+                "32": 0.4
+              },
+              "response_length_mean": 11290.385416666666,
+              "response_length_median": 9557.0,
+              "truncated_ratio": 0.06145833333333333
+            }
+          }
+        },
+        "last": {
+          "step": 259,
+          "checkpoint_available": true,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "opd-vanilla-r2",
+      "display_name": "Vanilla OPD (run 2)",
+      "output_dir": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-vanilla-all-700-4b-r2",
+      "training_logs": [
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-r2-3042921.log"
+      ],
+      "config": {
+        "opd_loss_type": "vanilla",
+        "opd_token_filter": "all",
+        "opd_high_conf_threshold": 0.5,
+        "opd_geometry_alpha": 0.5,
+        "lr": 0.000001,
+        "seed": 1235,
+        "rollout_seed": 43,
+        "num_rollout": 700,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 32,
+        "thinking": false
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.13125,
+          "k": 32,
+          "pass_at_k": 0.43333333333333335,
+          "pass_rates": {
+            "1": 0.13124999999999998,
+            "2": 0.18931451612903225,
+            "4": 0.2496088246199481,
+            "8": 0.3054642702084304,
+            "16": 0.3652214922533074,
+            "32": 0.43333333333333335
+          },
+          "response_length_mean": 4222.802083333333,
+          "response_length_median": 2445.5,
+          "truncated_ratio": 0.0375,
+          "step": 0,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-r2-3042921.log"
+        },
+        {
+          "avg_at_k": 0.228125,
+          "k": 32,
+          "pass_at_k": 0.6,
+          "pass_rates": {
+            "1": 0.22812499999999994,
+            "2": 0.3194220430107526,
+            "4": 0.4026093807934742,
+            "8": 0.4824057056114898,
+            "16": 0.5495204548263503,
+            "32": 0.6
+          },
+          "response_length_mean": 13083.642708333333,
+          "response_length_median": 7571.5,
+          "truncated_ratio": 0.24583333333333332,
+          "step": 19,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-r2-3042921.log"
+        },
+        {
+          "avg_at_k": 0.30104166666666665,
+          "k": 32,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.30104166666666665,
+            "2": 0.40127688172043013,
+            "4": 0.49972469410456066,
+            "8": 0.5885881717261028,
+            "16": 0.6474572126700057,
+            "32": 0.6666666666666666
+          },
+          "response_length_mean": 18667.376041666666,
+          "response_length_median": 18578.5,
+          "truncated_ratio": 0.32708333333333334,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-r2-3042921.log"
+        },
+        {
+          "avg_at_k": 0.31354166666666666,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.31354166666666666,
+            "2": 0.41827956989247306,
+            "4": 0.5222330367074527,
+            "8": 0.6221409511676476,
+            "16": 0.6973394306431013,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 15881.316666666668,
+          "response_length_median": 13421.5,
+          "truncated_ratio": 0.22083333333333333,
+          "step": 59,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-r2-3042921.log"
+        },
+        {
+          "avg_at_k": 0.3541666666666667,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3541666666666667,
+            "2": 0.47016129032258064,
+            "4": 0.5790072302558398,
+            "8": 0.6645630916276077,
+            "16": 0.7119897935227378,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 14675.440625,
+          "response_length_median": 12410.5,
+          "truncated_ratio": 0.16458333333333333,
+          "step": 79,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-r2-3042921.log"
+        },
+        {
+          "avg_at_k": 0.32916666666666666,
+          "k": 32,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.32916666666666666,
+            "2": 0.43118279569892465,
+            "4": 0.5232128290693363,
+            "8": 0.598505943609392,
+            "16": 0.6490344065846722,
+            "32": 0.6666666666666666
+          },
+          "response_length_mean": 13063.603125,
+          "response_length_median": 10892.5,
+          "truncated_ratio": 0.12395833333333334,
+          "step": 99,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-r2-3042921.log"
+        },
+        {
+          "avg_at_k": 0.33541666666666664,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.33541666666666664,
+            "2": 0.43669354838709673,
+            "4": 0.5355135335558028,
+            "8": 0.6220952847259856,
+            "16": 0.6799016714996586,
+            "32": 0.7
+          },
+          "response_length_mean": 12560.813541666666,
+          "response_length_median": 10325.0,
+          "truncated_ratio": 0.13229166666666667,
+          "step": 119,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-r2-3042921.log"
+        },
+        {
+          "avg_at_k": 0.3125,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3125,
+            "2": 0.41182795698924735,
+            "4": 0.5108620689655172,
+            "8": 0.6071217560505658,
+            "16": 0.6772921782836181,
+            "32": 0.7
+          },
+          "response_length_mean": 12379.327083333334,
+          "response_length_median": 10782.5,
+          "truncated_ratio": 0.115625,
+          "step": 139,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-r2-3042921.log"
+        },
+        {
+          "avg_at_k": 0.31979166666666664,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3197916666666666,
+            "2": 0.428494623655914,
+            "4": 0.539441972562106,
+            "8": 0.6385081524580969,
+            "16": 0.7119198644405397,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 11828.715625,
+          "response_length_median": 10131.5,
+          "truncated_ratio": 0.10625,
+          "step": 159,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-r2-3042921.log"
+        },
+        {
+          "avg_at_k": 0.340625,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.34062499999999996,
+            "2": 0.445766129032258,
+            "4": 0.5448757879124954,
+            "8": 0.6285281239997592,
+            "16": 0.6924621295663962,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 11514.336458333333,
+          "response_length_median": 10086.0,
+          "truncated_ratio": 0.09166666666666666,
+          "step": 179,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-r2-3042921.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 79,
+        "best_score": 0.3541666666666667,
+        "best_curve_record": {
+          "avg_at_k": 0.3541666666666667,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3541666666666667,
+            "2": 0.47016129032258064,
+            "4": 0.5790072302558398,
+            "8": 0.6645630916276077,
+            "16": 0.7119897935227378,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 14675.440625,
+          "response_length_median": 12410.5,
+          "truncated_ratio": 0.16458333333333333,
+          "step": 79,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-r2-3042921.log"
+        },
+        "last_step": 179,
+        "last_curve_record": {
+          "avg_at_k": 0.340625,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.34062499999999996,
+            "2": 0.445766129032258,
+            "4": 0.5448757879124954,
+            "8": 0.6285281239997592,
+            "16": 0.6924621295663962,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 11514.336458333333,
+          "response_length_median": 10086.0,
+          "truncated_ratio": 0.09166666666666666,
+          "step": 179,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-all-700-4b-r2-3042921.log"
+        },
+        "retained_steps": [
+          79,
+          179
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 79,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/ood-eval-opd-vanilla-r2-step79-3072578.log",
+          "datasets": {
+            "aime24": null,
+            "aime25": {
+              "avg_at_k": 0.21770833333333334,
+              "k": 32,
+              "pass_at_k": 0.5666666666666667,
+              "pass_rates": {
+                "1": 0.21770833333333334,
+                "2": 0.2819220430107527,
+                "4": 0.3566054875787913,
+                "8": 0.43080475932422535,
+                "16": 0.5010566203410274,
+                "32": 0.5666666666666667
+              },
+              "response_length_mean": 12649.56875,
+              "response_length_median": 10762.5,
+              "truncated_ratio": 0.1
+            },
+            "hmmt25": {
+              "avg_at_k": 0.15208333333333332,
+              "k": 32,
+              "pass_at_k": 0.43333333333333335,
+              "pass_rates": {
+                "1": 0.15208333333333332,
+                "2": 0.20349462365591398,
+                "4": 0.2604718205413422,
+                "8": 0.32179298936139866,
+                "16": 0.3825674532486412,
+                "32": 0.43333333333333335
+              },
+              "response_length_mean": 13376.114583333334,
+              "response_length_median": 11151.5,
+              "truncated_ratio": 0.08020833333333334
+            }
+          }
+        },
+        "last": {
+          "step": 179,
+          "checkpoint_available": true,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "opd-gc-all",
+      "display_name": "Geometry-corrected OPD",
+      "output_dir": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-gc-all-700-4b",
+      "training_logs": [
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-all-700-4b-3025882.log",
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-all-700-4b-3032187.log"
+      ],
+      "config": {
+        "opd_loss_type": "geometry_corrected",
+        "opd_token_filter": "all",
+        "opd_high_conf_threshold": 0.5,
+        "opd_geometry_alpha": 0.5,
+        "lr": 0.000001,
+        "seed": 1234,
+        "num_rollout": 700,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 32,
+        "thinking": false
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.134375,
+          "k": 32,
+          "pass_at_k": 0.43333333333333335,
+          "pass_rates": {
+            "1": 0.134375,
+            "2": 0.19247311827956987,
+            "4": 0.24927512050426398,
+            "8": 0.3021655178751953,
+            "16": 0.36314622353037784,
+            "32": 0.43333333333333335
+          },
+          "response_length_mean": 4765.0,
+          "response_length_median": 2393.0,
+          "truncated_ratio": 0.06041666666666667,
+          "step": 0,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-all-700-4b-3025882.log"
+        },
+        {
+          "avg_at_k": 0.3802083333333333,
+          "k": 32,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.3802083333333333,
+            "2": 0.5018817204301075,
+            "4": 0.5994771968854283,
+            "8": 0.6549476721523441,
+            "16": 0.6665379137278681,
+            "32": 0.6666666666666666
+          },
+          "response_length_mean": 20192.15625,
+          "response_length_median": 22142.5,
+          "truncated_ratio": 0.31145833333333334,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-all-700-4b-3032187.log"
+        },
+        {
+          "avg_at_k": 0.346875,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.346875,
+            "2": 0.4508736559139785,
+            "4": 0.556588802373007,
+            "8": 0.6503585972384638,
+            "16": 0.7070638694989424,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 13952.248958333334,
+          "response_length_median": 11839.5,
+          "truncated_ratio": 0.13020833333333334,
+          "step": 59,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-all-700-4b-3032187.log"
+        },
+        {
+          "avg_at_k": 0.32916666666666666,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.32916666666666666,
+            "2": 0.43924731182795695,
+            "4": 0.5450472747497218,
+            "8": 0.6387410798322922,
+            "16": 0.7045151080373792,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 12875.304166666667,
+          "response_length_median": 11370.0,
+          "truncated_ratio": 0.090625,
+          "step": 79,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-all-700-4b-3032187.log"
+        },
+        {
+          "avg_at_k": 0.34270833333333334,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.34270833333333334,
+            "2": 0.4590725806451612,
+            "4": 0.5626149425287357,
+            "8": 0.6380420790431914,
+            "16": 0.6779766926017999,
+            "32": 0.7
+          },
+          "response_length_mean": 11429.357291666667,
+          "response_length_median": 10432.0,
+          "truncated_ratio": 0.052083333333333336,
+          "step": 99,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-all-700-4b-3032187.log"
+        },
+        {
+          "avg_at_k": 0.353125,
+          "k": 32,
+          "pass_at_k": 0.8333333333333334,
+          "pass_rates": {
+            "1": 0.353125,
+            "2": 0.4666666666666667,
+            "4": 0.5760845383759733,
+            "8": 0.6778036438080932,
+            "16": 0.764195160484274,
+            "32": 0.8333333333333334
+          },
+          "response_length_mean": 10838.186458333334,
+          "response_length_median": 9813.5,
+          "truncated_ratio": 0.06041666666666667,
+          "step": 119,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-all-700-4b-3032187.log"
+        },
+        {
+          "avg_at_k": 0.3645833333333333,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3645833333333333,
+            "2": 0.4642473118279569,
+            "4": 0.5509297367445309,
+            "8": 0.6220615942373452,
+            "16": 0.6736664463467191,
+            "32": 0.7
+          },
+          "response_length_mean": 10466.177083333334,
+          "response_length_median": 9886.0,
+          "truncated_ratio": 0.04895833333333333,
+          "step": 139,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-all-700-4b-3032187.log"
+        },
+        {
+          "avg_at_k": 0.32395833333333335,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.32395833333333335,
+            "2": 0.4368951612903225,
+            "4": 0.5435085279940675,
+            "8": 0.6394174280381176,
+            "16": 0.7214778546787504,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 10603.233333333334,
+          "response_length_median": 10122.5,
+          "truncated_ratio": 0.05416666666666667,
+          "step": 159,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-all-700-4b-3032187.log"
+        },
+        {
+          "avg_at_k": 0.309375,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.309375,
+            "2": 0.42170698924731176,
+            "4": 0.5279755283648497,
+            "8": 0.6179461826847811,
+            "16": 0.6890711095510315,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 9807.7,
+          "response_length_median": 9930.0,
+          "truncated_ratio": 0.023958333333333335,
+          "step": 179,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-all-700-4b-3032187.log"
+        },
+        {
+          "avg_at_k": 0.31875,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3187499999999999,
+            "2": 0.43998655913978496,
+            "4": 0.5497274749721914,
+            "8": 0.6304118409502169,
+            "16": 0.6763895999557286,
+            "32": 0.7
+          },
+          "response_length_mean": 9885.221875,
+          "response_length_median": 9789.5,
+          "truncated_ratio": 0.03125,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-all-700-4b-3032187.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 39,
+        "best_score": 0.3802083333333333,
+        "best_curve_record": {
+          "avg_at_k": 0.3802083333333333,
+          "k": 32,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.3802083333333333,
+            "2": 0.5018817204301075,
+            "4": 0.5994771968854283,
+            "8": 0.6549476721523441,
+            "16": 0.6665379137278681,
+            "32": 0.6666666666666666
+          },
+          "response_length_mean": 20192.15625,
+          "response_length_median": 22142.5,
+          "truncated_ratio": 0.31145833333333334,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-all-700-4b-3032187.log"
+        },
+        "last_step": 359,
+        "last_curve_record": null,
+        "retained_steps": [
+          39,
+          359
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 39,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/ood-eval-opd-gc-all-step39-3072579.log",
+          "datasets": {
+            "aime24": null,
+            "aime25": {
+              "avg_at_k": 0.2760416666666667,
+              "k": 32,
+              "pass_at_k": 0.6333333333333333,
+              "pass_rates": {
+                "1": 0.2760416666666667,
+                "2": 0.34227150537634415,
+                "4": 0.4056516499814608,
+                "8": 0.47191411159598035,
+                "16": 0.5529662050140526,
+                "32": 0.6333333333333333
+              },
+              "response_length_mean": 18066.89375,
+              "response_length_median": 18358.0,
+              "truncated_ratio": 0.184375
+            },
+            "hmmt25": {
+              "avg_at_k": 0.18958333333333333,
+              "k": 32,
+              "pass_at_k": 0.5,
+              "pass_rates": {
+                "1": 0.18958333333333333,
+                "2": 0.24401881720430108,
+                "4": 0.30702076381164256,
+                "8": 0.3801427036688438,
+                "16": 0.4540002758477392,
+                "32": 0.5
+              },
+              "response_length_mean": 19662.608333333334,
+              "response_length_median": 19849.0,
+              "truncated_ratio": 0.190625
+            }
+          }
+        },
+        "last": {
+          "step": 359,
+          "checkpoint_available": true,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "opd-gc-highconf",
+      "display_name": "Geometry-corrected OPD + pS>0.5",
+      "output_dir": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-gc-highconf-700-4b",
+      "training_logs": [
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-highconf-700-4b-3025885.log"
+      ],
+      "config": {
+        "opd_loss_type": "geometry_corrected",
+        "opd_token_filter": "high_conf",
+        "opd_high_conf_threshold": 0.5,
+        "opd_geometry_alpha": 0.5,
+        "lr": 0.000001,
+        "seed": 1234,
+        "num_rollout": 700,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 32,
+        "thinking": false
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.134375,
+          "k": 32,
+          "pass_at_k": 0.4,
+          "pass_rates": {
+            "1": 0.13437499999999997,
+            "2": 0.1939516129032258,
+            "4": 0.25224323322209863,
+            "8": 0.307634712833823,
+            "16": 0.35737002466508677,
+            "32": 0.4
+          },
+          "response_length_mean": 4632.663541666667,
+          "response_length_median": 2530.0,
+          "truncated_ratio": 0.04791666666666667,
+          "step": 0,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-highconf-700-4b-3025885.log"
+        },
+        {
+          "avg_at_k": 0.17604166666666668,
+          "k": 32,
+          "pass_at_k": 0.5,
+          "pass_rates": {
+            "1": 0.17604166666666662,
+            "2": 0.2441532258064516,
+            "4": 0.3026816833518725,
+            "8": 0.3610999274280698,
+            "16": 0.42590007863451784,
+            "32": 0.5
+          },
+          "response_length_mean": 11176.232291666667,
+          "response_length_median": 5309.0,
+          "truncated_ratio": 0.22604166666666667,
+          "step": 19,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-highconf-700-4b-3025885.log"
+        },
+        {
+          "avg_at_k": 0.3385416666666667,
+          "k": 32,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.3385416666666667,
+            "2": 0.44086021505376344,
+            "4": 0.5271839080459769,
+            "8": 0.5915514706115373,
+            "16": 0.6334398392201749,
+            "32": 0.6666666666666666
+          },
+          "response_length_mean": 20138.379166666666,
+          "response_length_median": 20268.0,
+          "truncated_ratio": 0.334375,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-highconf-700-4b-3025885.log"
+        },
+        {
+          "avg_at_k": 0.353125,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.353125,
+            "2": 0.45389784946236555,
+            "4": 0.551756581386726,
+            "8": 0.6399925590003456,
+            "16": 0.6998711387562209,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 17034.576041666667,
+          "response_length_median": 16343.5,
+          "truncated_ratio": 0.18020833333333333,
+          "step": 59,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-highconf-700-4b-3025885.log"
+        },
+        {
+          "avg_at_k": 0.35520833333333335,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.35520833333333335,
+            "2": 0.46169354838709675,
+            "4": 0.5610622914349277,
+            "8": 0.6411209130753068,
+            "16": 0.6920473275906851,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 15320.095833333333,
+          "response_length_median": 14518.5,
+          "truncated_ratio": 0.08854166666666667,
+          "step": 79,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-highconf-700-4b-3025885.log"
+        },
+        {
+          "avg_at_k": 0.35208333333333336,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.35208333333333336,
+            "2": 0.4717069892473118,
+            "4": 0.5795439377085649,
+            "8": 0.6651400131199909,
+            "16": 0.7250506910287547,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 13612.7,
+          "response_length_median": 12402.0,
+          "truncated_ratio": 0.05520833333333333,
+          "step": 99,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-highconf-700-4b-3025885.log"
+        },
+        {
+          "avg_at_k": 0.36875,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.36874999999999997,
+            "2": 0.4913978494623656,
+            "4": 0.6065100111234705,
+            "8": 0.6902152217246766,
+            "16": 0.7316904799262098,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 13294.851041666667,
+          "response_length_median": 12235.5,
+          "truncated_ratio": 0.05520833333333333,
+          "step": 119,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-highconf-700-4b-3025885.log"
+        },
+        {
+          "avg_at_k": 0.35520833333333335,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.35520833333333335,
+            "2": 0.4725806451612904,
+            "4": 0.5779301075268818,
+            "8": 0.666813366545291,
+            "16": 0.7320715269605341,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 13200.707291666668,
+          "response_length_median": 12310.0,
+          "truncated_ratio": 0.04375,
+          "step": 139,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-highconf-700-4b-3025885.log"
+        },
+        {
+          "avg_at_k": 0.384375,
+          "k": 32,
+          "pass_at_k": 0.8,
+          "pass_rates": {
+            "1": 0.384375,
+            "2": 0.5059139784946236,
+            "4": 0.605408787541713,
+            "8": 0.683441370436921,
+            "16": 0.7434628026488548,
+            "32": 0.8
+          },
+          "response_length_mean": 12762.46875,
+          "response_length_median": 11470.0,
+          "truncated_ratio": 0.042708333333333334,
+          "step": 159,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-highconf-700-4b-3025885.log"
+        },
+        {
+          "avg_at_k": 0.35833333333333334,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.35833333333333334,
+            "2": 0.4681451612903225,
+            "4": 0.5591314423433446,
+            "8": 0.6258436439348565,
+            "16": 0.6705377513092162,
+            "32": 0.7
+          },
+          "response_length_mean": 12367.5,
+          "response_length_median": 11503.0,
+          "truncated_ratio": 0.03958333333333333,
+          "step": 179,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-highconf-700-4b-3025885.log"
+        },
+        {
+          "avg_at_k": 0.36354166666666665,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3635416666666666,
+            "2": 0.47748655913978494,
+            "4": 0.5708722654801632,
+            "8": 0.6403786321617245,
+            "16": 0.6797867732800267,
+            "32": 0.7
+          },
+          "response_length_mean": 12146.68125,
+          "response_length_median": 11223.0,
+          "truncated_ratio": 0.029166666666666667,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-highconf-700-4b-3025885.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 159,
+        "best_score": 0.384375,
+        "best_curve_record": {
+          "avg_at_k": 0.384375,
+          "k": 32,
+          "pass_at_k": 0.8,
+          "pass_rates": {
+            "1": 0.384375,
+            "2": 0.5059139784946236,
+            "4": 0.605408787541713,
+            "8": 0.683441370436921,
+            "16": 0.7434628026488548,
+            "32": 0.8
+          },
+          "response_length_mean": 12762.46875,
+          "response_length_median": 11470.0,
+          "truncated_ratio": 0.042708333333333334,
+          "step": 159,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-gc-highconf-700-4b-3025885.log"
+        },
+        "last_step": 259,
+        "last_curve_record": null,
+        "retained_steps": [
+          159,
+          259
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 159,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/ood-eval-opd-gc-highconf-step159-3072580.log",
+          "datasets": {
+            "aime24": null,
+            "aime25": {
+              "avg_at_k": 0.25729166666666664,
+              "k": 32,
+              "pass_at_k": 0.6,
+              "pass_rates": {
+                "1": 0.25729166666666664,
+                "2": 0.3153225806451613,
+                "4": 0.3650880608083055,
+                "8": 0.42063081486552006,
+                "16": 0.4966608452046378,
+                "32": 0.6
+              },
+              "response_length_mean": 11697.704166666666,
+              "response_length_median": 11060.5,
+              "truncated_ratio": 0.01875
+            },
+            "hmmt25": {
+              "avg_at_k": 0.16770833333333332,
+              "k": 32,
+              "pass_at_k": 0.4,
+              "pass_rates": {
+                "1": 0.16770833333333332,
+                "2": 0.21834677419354837,
+                "4": 0.266133667037449,
+                "8": 0.3139837711417244,
+                "16": 0.36397322843954366,
+                "32": 0.4
+              },
+              "response_length_mean": 12457.026041666666,
+              "response_length_median": 11568.0,
+              "truncated_ratio": 0.014583333333333334
+            }
+          }
+        },
+        "last": {
+          "step": 259,
+          "checkpoint_available": true,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "opd-vanilla-highconf",
+      "display_name": "Vanilla OPD + pS>0.5",
+      "output_dir": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag",
+      "training_logs": [
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+      ],
+      "config": {
+        "opd_loss_type": "vanilla",
+        "opd_token_filter": "high_conf",
+        "opd_high_conf_threshold": 0.5,
+        "opd_geometry_alpha": 0.5,
+        "lr": 0.000001,
+        "seed": 1234,
+        "rollout_seed": 42,
+        "num_rollout": 200,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 32,
+        "thinking": false
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.14895833333333333,
+          "k": 32,
+          "pass_at_k": 0.4666666666666667,
+          "pass_rates": {
+            "1": 0.14895833333333328,
+            "2": 0.21512096774193548,
+            "4": 0.2761234705228031,
+            "8": 0.32933926902002547,
+            "16": 0.3880451511097653,
+            "32": 0.4666666666666667
+          },
+          "response_length_mean": 4435.464583333333,
+          "response_length_median": 2476.0,
+          "truncated_ratio": 0.041666666666666664,
+          "step": 0,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+        },
+        {
+          "avg_at_k": 0.190625,
+          "k": 32,
+          "pass_at_k": 0.5666666666666667,
+          "pass_rates": {
+            "1": 0.190625,
+            "2": 0.26169354838709674,
+            "4": 0.3289386355209492,
+            "8": 0.4005367375589845,
+            "16": 0.4804432824146312,
+            "32": 0.5666666666666667
+          },
+          "response_length_mean": 11759.979166666666,
+          "response_length_median": 6245.5,
+          "truncated_ratio": 0.225,
+          "step": 19,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+        },
+        {
+          "avg_at_k": 0.346875,
+          "k": 32,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.346875,
+            "2": 0.44637096774193546,
+            "4": 0.5334223210975159,
+            "8": 0.6028922924807242,
+            "16": 0.6492488975282213,
+            "32": 0.6666666666666666
+          },
+          "response_length_mean": 19309.3875,
+          "response_length_median": 19145.0,
+          "truncated_ratio": 0.284375,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+        },
+        {
+          "avg_at_k": 0.34791666666666665,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.34791666666666665,
+            "2": 0.455510752688172,
+            "4": 0.5477994067482388,
+            "8": 0.6223444694801759,
+            "16": 0.6732245431707841,
+            "32": 0.7
+          },
+          "response_length_mean": 18806.022916666665,
+          "response_length_median": 18994.5,
+          "truncated_ratio": 0.21875,
+          "step": 59,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+        },
+        {
+          "avg_at_k": 0.375,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.375,
+            "2": 0.49005376344086016,
+            "4": 0.5889451242120874,
+            "8": 0.6669568339623957,
+            "16": 0.7240531526351519,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 16929.620833333334,
+          "response_length_median": 16396.0,
+          "truncated_ratio": 0.14895833333333333,
+          "step": 79,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+        },
+        {
+          "avg_at_k": 0.3541666666666667,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3541666666666667,
+            "2": 0.4649865591397849,
+            "4": 0.5643835743418613,
+            "8": 0.6502386063654139,
+            "16": 0.7070213280456547,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 15480.225,
+          "response_length_median": 14807.5,
+          "truncated_ratio": 0.10104166666666667,
+          "step": 99,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+        },
+        {
+          "avg_at_k": 0.3625,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.36249999999999993,
+            "2": 0.4782258064516129,
+            "4": 0.5870708194289952,
+            "8": 0.6723053757102702,
+            "16": 0.7238951670563288,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 14683.847916666668,
+          "response_length_median": 13762.5,
+          "truncated_ratio": 0.08020833333333334,
+          "step": 119,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+        },
+        {
+          "avg_at_k": 0.37604166666666666,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3760416666666666,
+            "2": 0.49314516129032254,
+            "4": 0.6025111234705228,
+            "8": 0.6916726784112768,
+            "16": 0.7404751113795832,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 13960.210416666667,
+          "response_length_median": 12644.0,
+          "truncated_ratio": 0.06875,
+          "step": 139,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+        },
+        {
+          "avg_at_k": 0.36875,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.36875,
+            "2": 0.494758064516129,
+            "4": 0.6117510196514646,
+            "8": 0.6950640154144048,
+            "16": 0.7284364712569201,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 13657.976041666667,
+          "response_length_median": 12584.5,
+          "truncated_ratio": 0.0625,
+          "step": 159,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+        },
+        {
+          "avg_at_k": 0.36666666666666664,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.36666666666666664,
+            "2": 0.4842069892473118,
+            "4": 0.5901371894697812,
+            "8": 0.6693100691176331,
+            "16": 0.7108796686357821,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 13273.936458333334,
+          "response_length_median": 12462.5,
+          "truncated_ratio": 0.03958333333333333,
+          "step": 179,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+        },
+        {
+          "avg_at_k": 0.371875,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.37187499999999996,
+            "2": 0.4949596774193548,
+            "4": 0.6031331108639227,
+            "8": 0.6752790628396858,
+            "16": 0.7083620366764364,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 12638.414583333333,
+          "response_length_median": 11905.0,
+          "truncated_ratio": 0.042708333333333334,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 139,
+        "best_score": 0.37604166666666666,
+        "best_curve_record": {
+          "avg_at_k": 0.37604166666666666,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3760416666666666,
+            "2": 0.49314516129032254,
+            "4": 0.6025111234705228,
+            "8": 0.6916726784112768,
+            "16": 0.7404751113795832,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 13960.210416666667,
+          "response_length_median": 12644.0,
+          "truncated_ratio": 0.06875,
+          "step": 139,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+        },
+        "last_step": 199,
+        "last_curve_record": {
+          "avg_at_k": 0.371875,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.37187499999999996,
+            "2": 0.4949596774193548,
+            "4": 0.6031331108639227,
+            "8": 0.6752790628396858,
+            "16": 0.7083620366764364,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 12638.414583333333,
+          "response_length_median": 11905.0,
+          "truncated_ratio": 0.042708333333333334,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag-3057663.log"
+        },
+        "retained_steps": [
+          139,
+          199
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 139,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/ood-eval-opd-vanilla-highconf-step139-3112217.log",
+          "datasets": {
+            "aime24": null,
+            "aime25": {
+              "avg_at_k": 0.2833333333333333,
+              "k": 32,
+              "pass_at_k": 0.6666666666666666,
+              "pass_rates": {
+                "1": 0.2833333333333333,
+                "2": 0.3596774193548387,
+                "4": 0.43440952910641456,
+                "8": 0.5096112457970078,
+                "16": 0.5879009410593703,
+                "32": 0.6666666666666666
+              },
+              "response_length_mean": 12578.877083333333,
+              "response_length_median": 11844.5,
+              "truncated_ratio": 0.021875
+            },
+            "hmmt25": {
+              "avg_at_k": 0.16979166666666667,
+              "k": 32,
+              "pass_at_k": 0.4666666666666667,
+              "pass_rates": {
+                "1": 0.16979166666666667,
+                "2": 0.22217741935483873,
+                "4": 0.27469781238413055,
+                "8": 0.33328160127270245,
+                "16": 0.3941280435051292,
+                "32": 0.4666666666666667
+              },
+              "response_length_mean": 13739.779166666667,
+              "response_length_median": 12636.5,
+              "truncated_ratio": 0.029166666666666667
+            }
+          }
+        },
+        "last": {
+          "step": 199,
+          "checkpoint_available": true,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "opd-bernoulli",
+      "display_name": "Bernoulli OPD (seed 1234)",
+      "output_dir": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-bernoulli-all-700-4b",
+      "training_logs": [
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-700-4b-3025883.log"
+      ],
+      "config": {
+        "opd_loss_type": "bernoulli",
+        "opd_token_filter": "all",
+        "opd_high_conf_threshold": 0.5,
+        "opd_geometry_alpha": 0.5,
+        "lr": 0.000001,
+        "seed": 1234,
+        "num_rollout": 700,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 32,
+        "thinking": false
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.13541666666666666,
+          "k": 32,
+          "pass_at_k": 0.4666666666666667,
+          "pass_rates": {
+            "1": 0.13541666666666663,
+            "2": 0.19462365591397848,
+            "4": 0.25390897293288833,
+            "8": 0.3141001365873446,
+            "16": 0.3847976002566534,
+            "32": 0.4666666666666667
+          },
+          "response_length_mean": 4705.365625,
+          "response_length_median": 2619.5,
+          "truncated_ratio": 0.051041666666666666,
+          "step": 0,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-700-4b-3025883.log"
+        },
+        {
+          "avg_at_k": 0.18541666666666667,
+          "k": 32,
+          "pass_at_k": 0.4666666666666667,
+          "pass_rates": {
+            "1": 0.18541666666666667,
+            "2": 0.2508736559139784,
+            "4": 0.3071041898405636,
+            "8": 0.3592073719137122,
+            "16": 0.4146809211326957,
+            "32": 0.4666666666666667
+          },
+          "response_length_mean": 10965.86875,
+          "response_length_median": 5864.0,
+          "truncated_ratio": 0.19791666666666666,
+          "step": 19,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-700-4b-3025883.log"
+        },
+        {
+          "avg_at_k": 0.3958333333333333,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3958333333333333,
+            "2": 0.5050403225806451,
+            "4": 0.6012958843159066,
+            "8": 0.668932146829811,
+            "16": 0.7067108116214982,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 20161.022916666665,
+          "response_length_median": 20924.0,
+          "truncated_ratio": 0.2604166666666667,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-700-4b-3025883.log"
+        },
+        {
+          "avg_at_k": 0.35104166666666664,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.35104166666666664,
+            "2": 0.46149193548387085,
+            "4": 0.5626714868372266,
+            "8": 0.6495057693099964,
+            "16": 0.7109295625720435,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 15314.560416666667,
+          "response_length_median": 13912.5,
+          "truncated_ratio": 0.096875,
+          "step": 59,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-700-4b-3025883.log"
+        },
+        {
+          "avg_at_k": 0.3729166666666667,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3729166666666666,
+            "2": 0.4869623655913978,
+            "4": 0.5928633667037448,
+            "8": 0.6817824870305405,
+            "16": 0.7378705619836752,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 13108.298958333333,
+          "response_length_median": 11261.5,
+          "truncated_ratio": 0.06458333333333334,
+          "step": 79,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-700-4b-3025883.log"
+        },
+        {
+          "avg_at_k": 0.384375,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.384375,
+            "2": 0.5008736559139785,
+            "4": 0.6090202076381164,
+            "8": 0.6899454411200796,
+            "16": 0.7318485022721614,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 12031.40625,
+          "response_length_median": 10627.0,
+          "truncated_ratio": 0.040625,
+          "step": 99,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-700-4b-3025883.log"
+        },
+        {
+          "avg_at_k": 0.3645833333333333,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3645833333333333,
+            "2": 0.47748655913978494,
+            "4": 0.5820198368557656,
+            "8": 0.6685744274264852,
+            "16": 0.72580956733591,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 11861.546875,
+          "response_length_median": 10740.5,
+          "truncated_ratio": 0.03854166666666667,
+          "step": 119,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-700-4b-3025883.log"
+        },
+        {
+          "avg_at_k": 0.3625,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3625,
+            "2": 0.4838709677419354,
+            "4": 0.5882573229514276,
+            "8": 0.6681129396702256,
+            "16": 0.7128979153132357,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 11271.754166666668,
+          "response_length_median": 10484.0,
+          "truncated_ratio": 0.028125,
+          "step": 139,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-700-4b-3025883.log"
+        },
+        {
+          "avg_at_k": 0.3770833333333333,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3770833333333333,
+            "2": 0.4869623655913979,
+            "4": 0.5846041898405635,
+            "8": 0.660766575080257,
+            "16": 0.7090355274552654,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 11384.471875,
+          "response_length_median": 10813.5,
+          "truncated_ratio": 0.028125,
+          "step": 159,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-700-4b-3025883.log"
+        },
+        {
+          "avg_at_k": 0.346875,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.346875,
+            "2": 0.46471774193548376,
+            "4": 0.5695300333704115,
+            "8": 0.6498299471714378,
+            "16": 0.7024395507229907,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 10947.8875,
+          "response_length_median": 10783.0,
+          "truncated_ratio": 0.023958333333333335,
+          "step": 179,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-700-4b-3025883.log"
+        },
+        {
+          "avg_at_k": 0.34479166666666666,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.34479166666666666,
+            "2": 0.4616935483870968,
+            "4": 0.5564988876529477,
+            "8": 0.6250426399703375,
+            "16": 0.6714448688524564,
+            "32": 0.7
+          },
+          "response_length_mean": 10326.119791666666,
+          "response_length_median": 10572.0,
+          "truncated_ratio": 0.01875,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-700-4b-3025883.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 39,
+        "best_score": 0.3958333333333333,
+        "best_curve_record": {
+          "avg_at_k": 0.3958333333333333,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3958333333333333,
+            "2": 0.5050403225806451,
+            "4": 0.6012958843159066,
+            "8": 0.668932146829811,
+            "16": 0.7067108116214982,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 20161.022916666665,
+          "response_length_median": 20924.0,
+          "truncated_ratio": 0.2604166666666667,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-700-4b-3025883.log"
+        },
+        "last_step": 319,
+        "last_curve_record": null,
+        "retained_steps": [
+          39,
+          319
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 39,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/ood-eval-opd-bernoulli-step39-3072581.log",
+          "datasets": {
+            "aime24": null,
+            "aime25": {
+              "avg_at_k": 0.3302083333333333,
+              "k": 32,
+              "pass_at_k": 0.6,
+              "pass_rates": {
+                "1": 0.3302083333333333,
+                "2": 0.3928091397849462,
+                "4": 0.45441045606229147,
+                "8": 0.5166562910990052,
+                "16": 0.5631242980660207,
+                "32": 0.6
+              },
+              "response_length_mean": 18574.607291666667,
+              "response_length_median": 18709.0,
+              "truncated_ratio": 0.15104166666666666
+            },
+            "hmmt25": {
+              "avg_at_k": 0.19895833333333332,
+              "k": 32,
+              "pass_at_k": 0.4,
+              "pass_rates": {
+                "1": 0.19895833333333332,
+                "2": 0.24663978494623653,
+                "4": 0.29107619577308125,
+                "8": 0.33399988274404285,
+                "16": 0.3763388197819374,
+                "32": 0.4
+              },
+              "response_length_mean": 19558.554166666665,
+              "response_length_median": 18939.0,
+              "truncated_ratio": 0.15208333333333332
+            }
+          }
+        },
+        "last": {
+          "step": 319,
+          "checkpoint_available": true,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "opd-weighted-a0p5",
+      "display_name": "Weighted OPD (alpha=0.5)",
+      "output_dir": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-weighted-a0p5-700-4b",
+      "training_logs": [
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log"
+      ],
+      "config": {
+        "opd_loss_type": "weighted",
+        "opd_token_filter": "all",
+        "opd_high_conf_threshold": 0.5,
+        "opd_geometry_alpha": 0.5,
+        "lr": 0.000001,
+        "seed": 1234,
+        "num_rollout": 700,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 32,
+        "thinking": false
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.1375,
+          "k": 32,
+          "pass_at_k": 0.4666666666666667,
+          "pass_rates": {
+            "1": 0.13749999999999998,
+            "2": 0.19428763440860214,
+            "4": 0.24842880978865403,
+            "8": 0.3005268500296309,
+            "16": 0.36709072835776035,
+            "32": 0.4666666666666667
+          },
+          "response_length_mean": 4297.184375,
+          "response_length_median": 2494.5,
+          "truncated_ratio": 0.0375,
+          "step": 0,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log"
+        },
+        {
+          "avg_at_k": 0.21770833333333334,
+          "k": 32,
+          "pass_at_k": 0.5666666666666667,
+          "pass_rates": {
+            "1": 0.2177083333333333,
+            "2": 0.29516129032258065,
+            "4": 0.3678021876158695,
+            "8": 0.4436538287239066,
+            "16": 0.5182599022514552,
+            "32": 0.5666666666666667
+          },
+          "response_length_mean": 14161.313541666666,
+          "response_length_median": 9188.5,
+          "truncated_ratio": 0.27395833333333336,
+          "step": 19,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log"
+        },
+        {
+          "avg_at_k": 0.334375,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3343749999999999,
+            "2": 0.4453629032258064,
+            "4": 0.5528021876158695,
+            "8": 0.6441883289124669,
+            "16": 0.7034003051294575,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 17574.446875,
+          "response_length_median": 16696.5,
+          "truncated_ratio": 0.2604166666666667,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log"
+        },
+        {
+          "avg_at_k": 0.34791666666666665,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.34791666666666665,
+            "2": 0.4508736559139785,
+            "4": 0.5485446792732667,
+            "8": 0.6310300555539711,
+            "16": 0.6889226090595525,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 15059.43125,
+          "response_length_median": 12443.0,
+          "truncated_ratio": 0.17083333333333334,
+          "step": 59,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log"
+        },
+        {
+          "avg_at_k": 0.35,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3499999999999999,
+            "2": 0.46209677419354833,
+            "4": 0.5684130515387468,
+            "8": 0.654685196276965,
+            "16": 0.705459921425818,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 13417.14375,
+          "response_length_median": 11282.0,
+          "truncated_ratio": 0.11770833333333333,
+          "step": 79,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log"
+        },
+        {
+          "avg_at_k": 0.3489583333333333,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.34895833333333326,
+            "2": 0.45537634408602146,
+            "4": 0.5654189840563589,
+            "8": 0.666337522856989,
+            "16": 0.7209912153902298,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 12228.830208333333,
+          "response_length_median": 10559.0,
+          "truncated_ratio": 0.09270833333333334,
+          "step": 99,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log"
+        },
+        {
+          "avg_at_k": 0.334375,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.334375,
+            "2": 0.42963709677419354,
+            "4": 0.5227549128661476,
+            "8": 0.6093007615299051,
+            "16": 0.6883598437917209,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 11440.669791666667,
+          "response_length_median": 10075.0,
+          "truncated_ratio": 0.08333333333333333,
+          "step": 119,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log"
+        },
+        {
+          "avg_at_k": 0.31979166666666664,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.31979166666666664,
+            "2": 0.43064516129032254,
+            "4": 0.5347246941045607,
+            "8": 0.6186110081160138,
+            "16": 0.6825596699857956,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 10790.486458333333,
+          "response_length_median": 9787.0,
+          "truncated_ratio": 0.07395833333333333,
+          "step": 139,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log"
+        },
+        {
+          "avg_at_k": 0.33645833333333336,
+          "k": 32,
+          "pass_at_k": 0.8,
+          "pass_rates": {
+            "1": 0.33645833333333336,
+            "2": 0.44697580645161294,
+            "4": 0.557258064516129,
+            "8": 0.664139569448802,
+            "16": 0.7483068859280758,
+            "32": 0.8
+          },
+          "response_length_mean": 11014.779166666667,
+          "response_length_median": 10089.5,
+          "truncated_ratio": 0.06979166666666667,
+          "step": 159,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log"
+        },
+        {
+          "avg_at_k": 0.34270833333333334,
+          "k": 32,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.3427083333333333,
+            "2": 0.44684139784946236,
+            "4": 0.5397691879866519,
+            "8": 0.6155403249574553,
+            "16": 0.6585511639022749,
+            "32": 0.6666666666666666
+          },
+          "response_length_mean": 10275.154166666667,
+          "response_length_median": 9521.0,
+          "truncated_ratio": 0.051041666666666666,
+          "step": 179,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log"
+        },
+        {
+          "avg_at_k": 0.33229166666666665,
+          "k": 32,
+          "pass_at_k": 0.8,
+          "pass_rates": {
+            "1": 0.33229166666666665,
+            "2": 0.43642473118279573,
+            "4": 0.5436744530960327,
+            "8": 0.6483878858750939,
+            "16": 0.7331420132227794,
+            "32": 0.8
+          },
+          "response_length_mean": 10111.023958333333,
+          "response_length_median": 9793.5,
+          "truncated_ratio": 0.046875,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 79,
+        "best_score": 0.35,
+        "best_curve_record": {
+          "avg_at_k": 0.35,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3499999999999999,
+            "2": 0.46209677419354833,
+            "4": 0.5684130515387468,
+            "8": 0.654685196276965,
+            "16": 0.705459921425818,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 13417.14375,
+          "response_length_median": 11282.0,
+          "truncated_ratio": 0.11770833333333333,
+          "step": 79,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log"
+        },
+        "last_step": 319,
+        "last_curve_record": null,
+        "retained_steps": [
+          79,
+          319
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 79,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/ood-eval-opd-weighted-a0p5-step79-3072582.log",
+          "datasets": {
+            "aime24": null,
+            "aime25": {
+              "avg_at_k": 0.24166666666666667,
+              "k": 32,
+              "pass_at_k": 0.6666666666666666,
+              "pass_rates": {
+                "1": 0.24166666666666667,
+                "2": 0.31162634408602147,
+                "4": 0.38404987022617726,
+                "8": 0.46017094967817995,
+                "16": 0.5536745520290001,
+                "32": 0.6666666666666666
+              },
+              "response_length_mean": 11804.190625,
+              "response_length_median": 10450.5,
+              "truncated_ratio": 0.065625
+            },
+            "hmmt25": {
+              "avg_at_k": 0.153125,
+              "k": 32,
+              "pass_at_k": 0.43333333333333335,
+              "pass_rates": {
+                "1": 0.153125,
+                "2": 0.20806451612903226,
+                "4": 0.2639998146088246,
+                "8": 0.3218464580778263,
+                "16": 0.37965887929455383,
+                "32": 0.43333333333333335
+              },
+              "response_length_mean": 12534.307291666666,
+              "response_length_median": 10251.5,
+              "truncated_ratio": 0.07395833333333333
+            }
+          }
+        },
+        "last": {
+          "step": 319,
+          "checkpoint_available": true,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "opd-bernoulli-s5678",
+      "display_name": "Bernoulli OPD (seed 5678)",
+      "output_dir": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-bernoulli-all-200-s5678",
+      "training_logs": [
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+      ],
+      "config": {
+        "opd_loss_type": "bernoulli",
+        "opd_token_filter": "all",
+        "opd_high_conf_threshold": 0.5,
+        "opd_geometry_alpha": 0.5,
+        "opd_bernoulli_clip": 0.0,
+        "lr": 0.000001,
+        "seed": 5678,
+        "rollout_seed": 43,
+        "num_rollout": 200,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 32,
+        "thinking": false
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.13125,
+          "k": 32,
+          "pass_at_k": 0.43333333333333335,
+          "pass_rates": {
+            "1": 0.13124999999999998,
+            "2": 0.18602150537634407,
+            "4": 0.24150723025583984,
+            "8": 0.2989863349273805,
+            "16": 0.3637893861972994,
+            "32": 0.43333333333333335
+          },
+          "response_length_mean": 4457.8125,
+          "response_length_median": 2479.5,
+          "truncated_ratio": 0.04479166666666667,
+          "step": 0,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+        },
+        {
+          "avg_at_k": 0.16770833333333332,
+          "k": 32,
+          "pass_at_k": 0.5666666666666667,
+          "pass_rates": {
+            "1": 0.16770833333333332,
+            "2": 0.23400537634408602,
+            "4": 0.29515665554319614,
+            "8": 0.35758976577330304,
+            "16": 0.43995272878557884,
+            "32": 0.5666666666666667
+          },
+          "response_length_mean": 10413.359375,
+          "response_length_median": 5689.5,
+          "truncated_ratio": 0.18541666666666667,
+          "step": 19,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+        },
+        {
+          "avg_at_k": 0.40729166666666666,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.40729166666666666,
+            "2": 0.5234543010752689,
+            "4": 0.6175778642936597,
+            "8": 0.68191653277304,
+            "16": 0.7243503780473246,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 20475.135416666668,
+          "response_length_median": 21422.0,
+          "truncated_ratio": 0.26875,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+        },
+        {
+          "avg_at_k": 0.346875,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.34687499999999993,
+            "2": 0.4539650537634408,
+            "4": 0.5528633667037449,
+            "8": 0.6435432912162612,
+            "16": 0.7038547666366779,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 15657.985416666666,
+          "response_length_median": 14304.0,
+          "truncated_ratio": 0.11458333333333333,
+          "step": 59,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+        },
+        {
+          "avg_at_k": 0.390625,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.390625,
+            "2": 0.5092741935483871,
+            "4": 0.610761957730812,
+            "8": 0.6851923980110854,
+            "16": 0.734222056054765,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 13161.404166666667,
+          "response_length_median": 11078.5,
+          "truncated_ratio": 0.06458333333333334,
+          "step": 79,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+        },
+        {
+          "avg_at_k": 0.37604166666666666,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3760416666666666,
+            "2": 0.4948252688172043,
+            "4": 0.5963227660363368,
+            "8": 0.676051120428206,
+            "16": 0.721124285000658,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 12341.569791666667,
+          "response_length_median": 10827.0,
+          "truncated_ratio": 0.05416666666666667,
+          "step": 99,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+        },
+        {
+          "avg_at_k": 0.371875,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.371875,
+            "2": 0.47923387096774195,
+            "4": 0.580073229514275,
+            "8": 0.6621121347239256,
+            "16": 0.7099444636681626,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 11676.591666666667,
+          "response_length_median": 10530.5,
+          "truncated_ratio": 0.04375,
+          "step": 119,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+        },
+        {
+          "avg_at_k": 0.359375,
+          "k": 32,
+          "pass_at_k": 0.8,
+          "pass_rates": {
+            "1": 0.35937499999999994,
+            "2": 0.47836021505376347,
+            "4": 0.591505376344086,
+            "8": 0.6894367721019556,
+            "16": 0.7638794316680336,
+            "32": 0.8
+          },
+          "response_length_mean": 11707.361458333333,
+          "response_length_median": 10771.0,
+          "truncated_ratio": 0.035416666666666666,
+          "step": 139,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+        },
+        {
+          "avg_at_k": 0.34479166666666666,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.34479166666666666,
+            "2": 0.46249999999999986,
+            "4": 0.5711892843900631,
+            "8": 0.6583046658363678,
+            "16": 0.719951903826597,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 11146.339583333332,
+          "response_length_median": 10520.0,
+          "truncated_ratio": 0.029166666666666667,
+          "step": 159,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+        },
+        {
+          "avg_at_k": 0.375,
+          "k": 32,
+          "pass_at_k": 0.8333333333333334,
+          "pass_rates": {
+            "1": 0.375,
+            "2": 0.49670698924731177,
+            "4": 0.6010113088616983,
+            "8": 0.6841152530985679,
+            "16": 0.7540940451686782,
+            "32": 0.8333333333333334
+          },
+          "response_length_mean": 10889.890625,
+          "response_length_median": 10584.5,
+          "truncated_ratio": 0.026041666666666668,
+          "step": 179,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+        },
+        {
+          "avg_at_k": 0.3375,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3375,
+            "2": 0.4443548387096774,
+            "4": 0.541077122728958,
+            "8": 0.6175690209761401,
+            "16": 0.6705686733516626,
+            "32": 0.7
+          },
+          "response_length_mean": 10725.0375,
+          "response_length_median": 10509.0,
+          "truncated_ratio": 0.028125,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 39,
+        "best_score": 0.40729166666666666,
+        "best_curve_record": {
+          "avg_at_k": 0.40729166666666666,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.40729166666666666,
+            "2": 0.5234543010752689,
+            "4": 0.6175778642936597,
+            "8": 0.68191653277304,
+            "16": 0.7243503780473246,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 20475.135416666668,
+          "response_length_median": 21422.0,
+          "truncated_ratio": 0.26875,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+        },
+        "last_step": 199,
+        "last_curve_record": {
+          "avg_at_k": 0.3375,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3375,
+            "2": 0.4443548387096774,
+            "4": 0.541077122728958,
+            "8": 0.6175690209761401,
+            "16": 0.6705686733516626,
+            "32": 0.7
+          },
+          "response_length_mean": 10725.0375,
+          "response_length_median": 10509.0,
+          "truncated_ratio": 0.028125,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-all-200-s5678-3113552.log"
+        },
+        "retained_steps": [
+          39,
+          199
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 39,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/ood-eval-opd-bernoulli-s5678-step39-3161785.log",
+          "datasets": {
+            "aime24": null,
+            "aime25": {
+              "avg_at_k": 0.3333333333333333,
+              "k": 32,
+              "pass_at_k": 0.7,
+              "pass_rates": {
+                "1": 0.3333333333333333,
+                "2": 0.39993279569892465,
+                "4": 0.4648210975157582,
+                "8": 0.5333870840978739,
+                "16": 0.6087141912914511,
+                "32": 0.7
+              },
+              "response_length_mean": 18614.2875,
+              "response_length_median": 18733.0,
+              "truncated_ratio": 0.15625
+            },
+            "hmmt25": {
+              "avg_at_k": 0.18541666666666667,
+              "k": 32,
+              "pass_at_k": 0.4666666666666667,
+              "pass_rates": {
+                "1": 0.18541666666666667,
+                "2": 0.239247311827957,
+                "4": 0.2927382276603634,
+                "8": 0.35702499136425725,
+                "16": 0.42794051003172245,
+                "32": 0.4666666666666667
+              },
+              "response_length_mean": 19809.846875,
+              "response_length_median": 19715.5,
+              "truncated_ratio": 0.184375
+            }
+          }
+        },
+        "last": {
+          "step": 199,
+          "checkpoint_available": true,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "opd-bernoulli-clip01",
+      "display_name": "Clipped Bernoulli OPD (clip=0.1)",
+      "output_dir": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234",
+      "training_logs": [
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3113551.log",
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3125946.log",
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+      ],
+      "config": {
+        "opd_loss_type": "bernoulli",
+        "opd_token_filter": "all",
+        "opd_high_conf_threshold": 0.5,
+        "opd_geometry_alpha": 0.5,
+        "opd_bernoulli_clip": 0.1,
+        "lr": 0.000001,
+        "seed": 1234,
+        "rollout_seed": 42,
+        "num_rollout": 200,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 32,
+        "thinking": false,
+        "opd_power_alpha": 0.5
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.13541666666666666,
+          "k": 32,
+          "pass_at_k": 0.5,
+          "pass_rates": {
+            "1": 0.13541666666666666,
+            "2": 0.18548387096774194,
+            "4": 0.23515480163144234,
+            "8": 0.29299472348193145,
+            "16": 0.3734684543609882,
+            "32": 0.5
+          },
+          "response_length_mean": 5015.633333333333,
+          "response_length_median": 2511.0,
+          "truncated_ratio": 0.0625,
+          "step": 0,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+        },
+        {
+          "avg_at_k": 0.18958333333333333,
+          "k": 32,
+          "pass_at_k": 0.4666666666666667,
+          "pass_rates": {
+            "1": 0.18958333333333333,
+            "2": 0.2536962365591398,
+            "4": 0.3078522432332221,
+            "8": 0.36261830333799183,
+            "16": 0.41740244573053975,
+            "32": 0.4666666666666667
+          },
+          "response_length_mean": 10578.513541666667,
+          "response_length_median": 5797.0,
+          "truncated_ratio": 0.18541666666666667,
+          "step": 19,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+        },
+        {
+          "avg_at_k": 0.3854166666666667,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3854166666666667,
+            "2": 0.5063844086021505,
+            "4": 0.6041694475342975,
+            "8": 0.6644341861327401,
+            "16": 0.6981464444936114,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 18658.594791666666,
+          "response_length_median": 18746.0,
+          "truncated_ratio": 0.240625,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+        },
+        {
+          "avg_at_k": 0.33229166666666665,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3322916666666666,
+            "2": 0.44381720430107513,
+            "4": 0.5572506488691139,
+            "8": 0.6566417196695283,
+            "16": 0.7202390560991906,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 15746.332291666668,
+          "response_length_median": 14259.0,
+          "truncated_ratio": 0.14895833333333333,
+          "step": 59,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+        },
+        {
+          "avg_at_k": 0.3489583333333333,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.34895833333333326,
+            "2": 0.46317204301075265,
+            "4": 0.5704180571004821,
+            "8": 0.6603598617013522,
+            "16": 0.7216692182111171,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 14407.220833333333,
+          "response_length_median": 12649.0,
+          "truncated_ratio": 0.1,
+          "step": 79,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+        },
+        {
+          "avg_at_k": 0.36041666666666666,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.36041666666666666,
+            "2": 0.46317204301075265,
+            "4": 0.5727373007044865,
+            "8": 0.6676637194223402,
+            "16": 0.7269699719089711,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 13155.380208333334,
+          "response_length_median": 11715.0,
+          "truncated_ratio": 0.078125,
+          "step": 99,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+        },
+        {
+          "avg_at_k": 0.346875,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.346875,
+            "2": 0.4569892473118279,
+            "4": 0.560194660734149,
+            "8": 0.649100561244054,
+            "16": 0.7096233594200825,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 12196.310416666667,
+          "response_length_median": 10869.5,
+          "truncated_ratio": 0.051041666666666666,
+          "step": 119,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+        },
+        {
+          "avg_at_k": 0.3489583333333333,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3489583333333333,
+            "2": 0.45793010752688174,
+            "4": 0.5587569521690767,
+            "8": 0.6406059312499802,
+            "16": 0.71000793510055,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 11777.24375,
+          "response_length_median": 10645.0,
+          "truncated_ratio": 0.053125,
+          "step": 139,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+        },
+        {
+          "avg_at_k": 0.35104166666666664,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.35104166666666664,
+            "2": 0.46357526881720434,
+            "4": 0.5619818316648127,
+            "8": 0.6437120542292957,
+            "16": 0.7059766805346397,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 11880.877083333333,
+          "response_length_median": 10961.0,
+          "truncated_ratio": 0.04375,
+          "step": 159,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+        },
+        {
+          "avg_at_k": 0.32916666666666666,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.32916666666666666,
+            "2": 0.44872311827956984,
+            "4": 0.5581803856136447,
+            "8": 0.6438693863710551,
+            "16": 0.711007229776148,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 10852.19375,
+          "response_length_median": 10607.0,
+          "truncated_ratio": 0.020833333333333332,
+          "step": 179,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+        },
+        {
+          "avg_at_k": 0.33125,
+          "k": 32,
+          "pass_at_k": 0.8,
+          "pass_rates": {
+            "1": 0.33125,
+            "2": 0.4355510752688172,
+            "4": 0.5396570263255468,
+            "8": 0.6356038301499926,
+            "16": 0.7185292035562831,
+            "32": 0.8
+          },
+          "response_length_mean": 11192.216666666667,
+          "response_length_median": 10856.5,
+          "truncated_ratio": 0.0375,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 39,
+        "best_score": 0.3854166666666667,
+        "best_curve_record": {
+          "avg_at_k": 0.3854166666666667,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3854166666666667,
+            "2": 0.5063844086021505,
+            "4": 0.6041694475342975,
+            "8": 0.6644341861327401,
+            "16": 0.6981464444936114,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 18658.594791666666,
+          "response_length_median": 18746.0,
+          "truncated_ratio": 0.240625,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+        },
+        "last_step": 199,
+        "last_curve_record": {
+          "avg_at_k": 0.33125,
+          "k": 32,
+          "pass_at_k": 0.8,
+          "pass_rates": {
+            "1": 0.33125,
+            "2": 0.4355510752688172,
+            "4": 0.5396570263255468,
+            "8": 0.6356038301499926,
+            "16": 0.7185292035562831,
+            "32": 0.8
+          },
+          "response_length_mean": 11192.216666666667,
+          "response_length_median": 10856.5,
+          "truncated_ratio": 0.0375,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234-3128212.log"
+        },
+        "retained_steps": [
+          39,
+          199
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 39,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/ood-eval-opd-bernoulli-clip01-step39-3161784.log",
+          "datasets": {
+            "aime24": null,
+            "aime25": {
+              "avg_at_k": 0.3,
+              "k": 32,
+              "pass_at_k": 0.6333333333333333,
+              "pass_rates": {
+                "1": 0.3,
+                "2": 0.3758064516129032,
+                "4": 0.4424972191323693,
+                "8": 0.5078320577786651,
+                "16": 0.570188812403834,
+                "32": 0.6333333333333333
+              },
+              "response_length_mean": 16549.405208333334,
+              "response_length_median": 15685.0,
+              "truncated_ratio": 0.128125
+            },
+            "hmmt25": {
+              "avg_at_k": 0.18333333333333332,
+              "k": 32,
+              "pass_at_k": 0.5333333333333333,
+              "pass_rates": {
+                "1": 0.18333333333333332,
+                "2": 0.23810483870967744,
+                "4": 0.3028188728216537,
+                "8": 0.38621613441969393,
+                "16": 0.47750997261226014,
+                "32": 0.5333333333333333
+              },
+              "response_length_mean": 18274.038541666665,
+              "response_length_median": 17646.5,
+              "truncated_ratio": 0.15833333333333333
+            }
+          }
+        },
+        "last": {
+          "step": 199,
+          "checkpoint_available": true,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "opd-power-a0p5",
+      "display_name": "Power-log OPD (alpha=0.5)",
+      "output_dir": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-power-a0p5-200-s1234",
+      "training_logs": [
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3127981.log",
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3135065.log",
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+      ],
+      "config": {
+        "opd_loss_type": "power_log",
+        "opd_token_filter": "all",
+        "opd_high_conf_threshold": 0.5,
+        "opd_geometry_alpha": 0.5,
+        "opd_power_alpha": 0.5,
+        "opd_bernoulli_clip": 0.0,
+        "lr": 0.000001,
+        "seed": 1234,
+        "rollout_seed": 42,
+        "num_rollout": 200,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 32,
+        "thinking": false
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.13854166666666667,
+          "k": 32,
+          "pass_at_k": 0.36666666666666664,
+          "pass_rates": {
+            "1": 0.13854166666666667,
+            "2": 0.1924731182795699,
+            "4": 0.24297460140897292,
+            "8": 0.2861701510700399,
+            "16": 0.3257644824069761,
+            "32": 0.36666666666666664
+          },
+          "response_length_mean": 4985.41875,
+          "response_length_median": 2547.5,
+          "truncated_ratio": 0.06041666666666667,
+          "step": 0,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+        },
+        {
+          "avg_at_k": 0.18854166666666666,
+          "k": 32,
+          "pass_at_k": 0.5333333333333333,
+          "pass_rates": {
+            "1": 0.18854166666666666,
+            "2": 0.2640456989247312,
+            "4": 0.34152947719688537,
+            "8": 0.4168953221211285,
+            "16": 0.48376259898724466,
+            "32": 0.5333333333333333
+          },
+          "response_length_mean": 11462.49375,
+          "response_length_median": 6248.0,
+          "truncated_ratio": 0.21666666666666667,
+          "step": 19,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+        },
+        {
+          "avg_at_k": 0.403125,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.403125,
+            "2": 0.5156586021505375,
+            "4": 0.6078846866889137,
+            "8": 0.6622263578715193,
+            "16": 0.6830239727168606,
+            "32": 0.7
+          },
+          "response_length_mean": 19946.253125,
+          "response_length_median": 21397.0,
+          "truncated_ratio": 0.24479166666666666,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+        },
+        {
+          "avg_at_k": 0.34479166666666666,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.34479166666666666,
+            "2": 0.4516129032258064,
+            "4": 0.5480608083055247,
+            "8": 0.6339679954618774,
+            "16": 0.6996817889312054,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 14052.190625,
+          "response_length_median": 12151.5,
+          "truncated_ratio": 0.08020833333333334,
+          "step": 59,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+        },
+        {
+          "avg_at_k": 0.37916666666666665,
+          "k": 32,
+          "pass_at_k": 0.8,
+          "pass_rates": {
+            "1": 0.37916666666666665,
+            "2": 0.49663978494623656,
+            "4": 0.6138505747126436,
+            "8": 0.710473558781679,
+            "16": 0.7658824700081577,
+            "32": 0.8
+          },
+          "response_length_mean": 13093.2,
+          "response_length_median": 11270.5,
+          "truncated_ratio": 0.06666666666666667,
+          "step": 79,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+        },
+        {
+          "avg_at_k": 0.36770833333333336,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.36770833333333325,
+            "2": 0.48689516129032256,
+            "4": 0.5885993696700037,
+            "8": 0.6667609341179974,
+            "16": 0.717427416211887,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 12068.58125,
+          "response_length_median": 10969.5,
+          "truncated_ratio": 0.03333333333333333,
+          "step": 99,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+        },
+        {
+          "avg_at_k": 0.37395833333333334,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.37395833333333334,
+            "2": 0.4971102150537634,
+            "4": 0.6096894697812384,
+            "8": 0.692792621748128,
+            "16": 0.7378672764553175,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 12352.096875,
+          "response_length_median": 11559.0,
+          "truncated_ratio": 0.040625,
+          "step": 119,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+        },
+        {
+          "avg_at_k": 0.36041666666666666,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.36041666666666666,
+            "2": 0.4814516129032258,
+            "4": 0.5918483500185392,
+            "8": 0.6830761846813015,
+            "16": 0.74379689229256,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 11397.251041666666,
+          "response_length_median": 10887.5,
+          "truncated_ratio": 0.029166666666666667,
+          "step": 139,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+        },
+        {
+          "avg_at_k": 0.35104166666666664,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3510416666666666,
+            "2": 0.46868279569892474,
+            "4": 0.5792269187986652,
+            "8": 0.6687623506967224,
+            "16": 0.7317558047989776,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 11476.370833333332,
+          "response_length_median": 11090.0,
+          "truncated_ratio": 0.03125,
+          "step": 159,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+        },
+        {
+          "avg_at_k": 0.35,
+          "k": 32,
+          "pass_at_k": 0.8333333333333334,
+          "pass_rates": {
+            "1": 0.35,
+            "2": 0.4602150537634408,
+            "4": 0.5572265480163145,
+            "8": 0.6490507781675748,
+            "16": 0.7414366293001173,
+            "32": 0.8333333333333334
+          },
+          "response_length_mean": 11800.134375,
+          "response_length_median": 11643.5,
+          "truncated_ratio": 0.023958333333333335,
+          "step": 179,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+        },
+        {
+          "avg_at_k": 0.3625,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3625,
+            "2": 0.4764112903225806,
+            "4": 0.5792982944011865,
+            "8": 0.6651479263125537,
+            "16": 0.7182648375314102,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 11068.767708333333,
+          "response_length_median": 11288.0,
+          "truncated_ratio": 0.017708333333333333,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 39,
+        "best_score": 0.403125,
+        "best_curve_record": {
+          "avg_at_k": 0.403125,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.403125,
+            "2": 0.5156586021505375,
+            "4": 0.6078846866889137,
+            "8": 0.6622263578715193,
+            "16": 0.6830239727168606,
+            "32": 0.7
+          },
+          "response_length_mean": 19946.253125,
+          "response_length_median": 21397.0,
+          "truncated_ratio": 0.24479166666666666,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+        },
+        "last_step": 199,
+        "last_curve_record": {
+          "avg_at_k": 0.3625,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3625,
+            "2": 0.4764112903225806,
+            "4": 0.5792982944011865,
+            "8": 0.6651479263125537,
+            "16": 0.7182648375314102,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 11068.767708333333,
+          "response_length_median": 11288.0,
+          "truncated_ratio": 0.017708333333333333,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a0p5-200-s1234-3151424.log"
+        },
+        "retained_steps": [
+          39,
+          199
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 39,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/ood-eval-opd-power-a0p5-step39-3161793.log",
+          "datasets": {
+            "aime24": null,
+            "aime25": {
+              "avg_at_k": 0.32708333333333334,
+              "k": 32,
+              "pass_at_k": 0.6333333333333333,
+              "pass_rates": {
+                "1": 0.32708333333333334,
+                "2": 0.3909946236559139,
+                "4": 0.45230348535409715,
+                "8": 0.5200042941032931,
+                "16": 0.586003897637275,
+                "32": 0.6333333333333333
+              },
+              "response_length_mean": 17952.967708333334,
+              "response_length_median": 17957.0,
+              "truncated_ratio": 0.14479166666666668
+            },
+            "hmmt25": {
+              "avg_at_k": 0.19270833333333334,
+              "k": 32,
+              "pass_at_k": 0.43333333333333335,
+              "pass_rates": {
+                "1": 0.19270833333333334,
+                "2": 0.241263440860215,
+                "4": 0.2893817204301075,
+                "8": 0.34317934140181083,
+                "16": 0.3971577472357732,
+                "32": 0.43333333333333335
+              },
+              "response_length_mean": 19071.664583333335,
+              "response_length_median": 18405.0,
+              "truncated_ratio": 0.16770833333333332
+            }
+          }
+        },
+        "last": {
+          "step": 199,
+          "checkpoint_available": true,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "opd-power-a2",
+      "display_name": "Power-log OPD (alpha=2)",
+      "output_dir": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-power-a2-200-s1234",
+      "training_logs": [
+        "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+      ],
+      "config": {
+        "opd_loss_type": "power_log",
+        "opd_token_filter": "all",
+        "opd_high_conf_threshold": 0.5,
+        "opd_geometry_alpha": 0.5,
+        "opd_power_alpha": 2.0,
+        "opd_bernoulli_clip": 0.0,
+        "lr": 0.000001,
+        "seed": 1234,
+        "rollout_seed": 42,
+        "num_rollout": 200,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 32,
+        "thinking": false
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.12604166666666666,
+          "k": 32,
+          "pass_at_k": 0.4,
+          "pass_rates": {
+            "1": 0.12604166666666664,
+            "2": 0.17963709677419354,
+            "4": 0.2285335558027438,
+            "8": 0.27471368947453484,
+            "16": 0.3278691836322703,
+            "32": 0.4
+          },
+          "response_length_mean": 4913.665625,
+          "response_length_median": 2491.0,
+          "truncated_ratio": 0.05520833333333333,
+          "step": 0,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+        },
+        {
+          "avg_at_k": 0.1875,
+          "k": 32,
+          "pass_at_k": 0.5666666666666667,
+          "pass_rates": {
+            "1": 0.18749999999999994,
+            "2": 0.2557123655913978,
+            "4": 0.31986188357434187,
+            "8": 0.39502917771883284,
+            "16": 0.4846114039754316,
+            "32": 0.5666666666666667
+          },
+          "response_length_mean": 10437.125,
+          "response_length_median": 5552.0,
+          "truncated_ratio": 0.19166666666666668,
+          "step": 19,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+        },
+        {
+          "avg_at_k": 0.4041666666666667,
+          "k": 32,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.4041666666666667,
+            "2": 0.5231182795698925,
+            "4": 0.6100546903967371,
+            "8": 0.6544895150990813,
+            "16": 0.6662165672492937,
+            "32": 0.6666666666666666
+          },
+          "response_length_mean": 20454.775,
+          "response_length_median": 21440.0,
+          "truncated_ratio": 0.2833333333333333,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+        },
+        {
+          "avg_at_k": 0.33125,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.33125,
+            "2": 0.4385752688172043,
+            "4": 0.546914163885799,
+            "8": 0.6399155091602255,
+            "16": 0.6981534133895135,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 14988.297916666666,
+          "response_length_median": 12611.0,
+          "truncated_ratio": 0.125,
+          "step": 59,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+        },
+        {
+          "avg_at_k": 0.36875,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.36875,
+            "2": 0.4727150537634408,
+            "4": 0.5782730812013348,
+            "8": 0.6720271083096444,
+            "16": 0.7341113050341459,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 13913.321875,
+          "response_length_median": 11789.5,
+          "truncated_ratio": 0.096875,
+          "step": 79,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+        },
+        {
+          "avg_at_k": 0.35520833333333335,
+          "k": 32,
+          "pass_at_k": 0.8,
+          "pass_rates": {
+            "1": 0.35520833333333324,
+            "2": 0.4725134408602151,
+            "4": 0.5805126065999259,
+            "8": 0.671565129345997,
+            "16": 0.7385557400511213,
+            "32": 0.8
+          },
+          "response_length_mean": 12647.326041666667,
+          "response_length_median": 10748.5,
+          "truncated_ratio": 0.06875,
+          "step": 99,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+        },
+        {
+          "avg_at_k": 0.3697916666666667,
+          "k": 32,
+          "pass_at_k": 0.8,
+          "pass_rates": {
+            "1": 0.3697916666666667,
+            "2": 0.49186827956989243,
+            "4": 0.6071783463107157,
+            "8": 0.6979627379582887,
+            "16": 0.7489498968682042,
+            "32": 0.8
+          },
+          "response_length_mean": 11598.534375,
+          "response_length_median": 10338.0,
+          "truncated_ratio": 0.03958333333333333,
+          "step": 119,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+        },
+        {
+          "avg_at_k": 0.34791666666666665,
+          "k": 32,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3479166666666666,
+            "2": 0.4573252688172043,
+            "4": 0.5666481275491287,
+            "8": 0.663005859628774,
+            "16": 0.7292968022130951,
+            "32": 0.7666666666666667
+          },
+          "response_length_mean": 11175.205208333333,
+          "response_length_median": 10316.5,
+          "truncated_ratio": 0.04479166666666667,
+          "step": 139,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+        },
+        {
+          "avg_at_k": 0.35833333333333334,
+          "k": 32,
+          "pass_at_k": 0.8,
+          "pass_rates": {
+            "1": 0.35833333333333334,
+            "2": 0.46088709677419354,
+            "4": 0.563884872080089,
+            "8": 0.6585284694294704,
+            "16": 0.7402244567208943,
+            "32": 0.8
+          },
+          "response_length_mean": 11015.160416666668,
+          "response_length_median": 10296.5,
+          "truncated_ratio": 0.036458333333333336,
+          "step": 159,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+        },
+        {
+          "avg_at_k": 0.3572916666666667,
+          "k": 32,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3572916666666667,
+            "2": 0.4733198924731182,
+            "4": 0.5731099369670003,
+            "8": 0.6480039930407006,
+            "16": 0.6899865121202838,
+            "32": 0.7
+          },
+          "response_length_mean": 11242.617708333333,
+          "response_length_median": 10582.5,
+          "truncated_ratio": 0.03958333333333333,
+          "step": 179,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+        },
+        {
+          "avg_at_k": 0.3541666666666667,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3541666666666667,
+            "2": 0.459005376344086,
+            "4": 0.5561475713756026,
+            "8": 0.6444593264437536,
+            "16": 0.7065842159094005,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 10902.336458333333,
+          "response_length_median": 10548.5,
+          "truncated_ratio": 0.034375,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 39,
+        "best_score": 0.4041666666666667,
+        "best_curve_record": {
+          "avg_at_k": 0.4041666666666667,
+          "k": 32,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.4041666666666667,
+            "2": 0.5231182795698925,
+            "4": 0.6100546903967371,
+            "8": 0.6544895150990813,
+            "16": 0.6662165672492937,
+            "32": 0.6666666666666666
+          },
+          "response_length_mean": 20454.775,
+          "response_length_median": 21440.0,
+          "truncated_ratio": 0.2833333333333333,
+          "step": 39,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+        },
+        "last_step": 199,
+        "last_curve_record": {
+          "avg_at_k": 0.3541666666666667,
+          "k": 32,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3541666666666667,
+            "2": 0.459005376344086,
+            "4": 0.5561475713756026,
+            "8": 0.6444593264437536,
+            "16": 0.7065842159094005,
+            "32": 0.7333333333333333
+          },
+          "response_length_mean": 10902.336458333333,
+          "response_length_median": 10548.5,
+          "truncated_ratio": 0.034375,
+          "step": 199,
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/qwen3-1.7b-opd-power-a2-200-s1234-3127980.log"
+        },
+        "retained_steps": [
+          39,
+          199
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 39,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/logs/ood-eval-opd-power-a2-step39-3161786.log",
+          "datasets": {
+            "aime24": null,
+            "aime25": {
+              "avg_at_k": 0.328125,
+              "k": 32,
+              "pass_at_k": 0.6,
+              "pass_rates": {
+                "1": 0.328125,
+                "2": 0.3943548387096774,
+                "4": 0.4557322951427512,
+                "8": 0.5117968207790232,
+                "16": 0.5594114053529512,
+                "32": 0.6
+              },
+              "response_length_mean": 18768.9,
+              "response_length_median": 18974.5,
+              "truncated_ratio": 0.17604166666666668
+            },
+            "hmmt25": {
+              "avg_at_k": 0.19166666666666668,
+              "k": 32,
+              "pass_at_k": 0.4666666666666667,
+              "pass_rates": {
+                "1": 0.19166666666666668,
+                "2": 0.23776881720430104,
+                "4": 0.2849314052651094,
+                "8": 0.33882302273181025,
+                "16": 0.39869648556216136,
+                "32": 0.4666666666666667
+              },
+              "response_length_mean": 19584.071875,
+              "response_length_median": 19605.5,
+              "truncated_ratio": 0.16770833333333332
+            }
+          }
+        },
+        "last": {
+          "step": 199,
+          "checkpoint_available": true,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    }
+  ]
+}

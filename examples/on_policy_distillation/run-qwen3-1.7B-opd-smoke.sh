@@ -78,6 +78,7 @@ OPD_LOSS_TYPE="${OPD_LOSS_TYPE:-vanilla}"
 OPD_TOKEN_FILTER="${OPD_TOKEN_FILTER:-all}"
 OPD_HIGH_CONF_THRESHOLD="${OPD_HIGH_CONF_THRESHOLD:-0.5}"
 OPD_BOTTOM_FRACTION="${OPD_BOTTOM_FRACTION:-0.2}"
+OPD_TOP_FRACTION="${OPD_TOP_FRACTION:-0.2}"
 OPD_GEOMETRY_ALPHA="${OPD_GEOMETRY_ALPHA:-0.5}"
 
 if [[ -f "$DATA_ROOT/smoke-8.jsonl" ]]; then
@@ -160,6 +161,7 @@ OPD_ARGS=(
   --opd-token-filter "$OPD_TOKEN_FILTER"
   --opd-high-conf-threshold "$OPD_HIGH_CONF_THRESHOLD"
   --opd-bottom-fraction "$OPD_BOTTOM_FRACTION"
+  --opd-top-fraction "$OPD_TOP_FRACTION"
   --opd-geometry-alpha "$OPD_GEOMETRY_ALPHA"
   --opd-teacher-load "$MCORE_CKPT"
   --use-kl-loss

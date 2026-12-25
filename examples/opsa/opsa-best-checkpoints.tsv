@@ -1,0 +1,11 @@
+# run_id	display_name	checkpoint_root	best_step	aime24_avg32
+opd-vanilla-r1	Vanilla OPD (run 1)	/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-vanilla-all-700-4b	119	0.33958333333333335
+opd-vanilla-r2	Vanilla OPD (run 2)	/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-vanilla-all-700-4b-r2	79	0.3541666666666667
+opd-gc-all	Geometry-corrected OPD	/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-gc-all-700-4b	39	0.3802083333333333
+opd-gc-highconf	Geometry-corrected OPD + pS>0.5	/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-gc-highconf-700-4b	159	0.384375
+opd-vanilla-highconf	Vanilla OPD + pS>0.5	/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-vanilla-highconf-200-s1234-diag	139	0.37604166666666666
+opd-bernoulli	Bernoulli OPD	/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-bernoulli-all-700-4b	39	0.3958333333333333
+opd-weighted-a0p5	Weighted OPD (alpha=0.5)	/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-weighted-a0p5-700-4b	79	0.35
+opd-bernoulli-s5678	Bernoulli OPD (seed 5678)	/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-bernoulli-all-200-s5678	39	0.40729166666666666
+opd-bernoulli-clip01	Clipped Bernoulli OPD (clip=0.1)	/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-bernoulli-clip0p1-200-s1234	39	0.3854166666666667
+opd-power-a2	Power-log OPD (alpha=2)	/nobackup/proj/disk/ehpc-reg-2026r01-278/personal/mingyu/opsa/outputs/qwen3-1.7b-opd-power-a2-200-s1234	39	0.4041666666666667
