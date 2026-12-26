@@ -1,0 +1,4066 @@
+{
+ "source": "deepseek-r1-distill-base-thinking-math500-avg4/rollouts.pt",
+ "bytes": 183466099,
+ "kind": "sample_dump",
+ "rollout_id": 0,
+ "sample_keys": [
+  "apply_chat_template_kwargs",
+  "custom_rm_path",
+  "generate_function_path",
+  "group_index",
+  "index",
+  "label",
+  "loss_mask",
+  "metadata",
+  "multimodal_inputs",
+  "multimodal_train_input_id",
+  "multimodal_train_inputs",
+  "non_generation_time",
+  "prefix_cache_info",
+  "prompt",
+  "remove_sample",
+  "response",
+  "response_length",
+  "reward",
+  "rollout_id",
+  "rollout_log_probs",
+  "rollout_routed_experts",
+  "rollout_top_p_log_probs",
+  "rollout_top_p_token_ids",
+  "rollout_top_p_token_offsets",
+  "rollout_topk_log_probs",
+  "rollout_topk_token_ids",
+  "session_id",
+  "spec_info",
+  "status",
+  "teacher_log_probs",
+  "tokens",
+  "trace",
+  "train_metadata",
+  "weight_versions"
+ ],
+ "datasets": {
+  "math500": {
+   "samples": 2000,
+   "problems": 500,
+   "samples_per_problem": [
+    4
+   ],
+   "graded_samples": 2000,
+   "accuracy": 0.8145,
+   "mean_reward": 0.8145,
+   "pass_at_all": 0.914,
+   "response_length_mean": 5559.48,
+   "response_length_median": 2630.0,
+   "response_length_max": 32768,
+   "response_length_min": 189,
+   "truncated_ratio": 0.03,
+   "status_counts": {
+    "completed": 1940,
+    "truncated": 60
+   },
+   "per_problem": [
+    {
+     "problem_index": 0,
+     "label": "\\left( 3, \\frac{\\pi}{2} \\right)",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 977.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 1,
+     "label": "p - q",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 14720.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 2,
+     "label": "\\frac{14}{3}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2480.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 3,
+     "label": "9",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1341.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 4,
+     "label": "\\text{Evelyn}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3999.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 5,
+     "label": "42",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1151.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 6,
+     "label": "27",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2549.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 7,
+     "label": "90^\\circ",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2721.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 8,
+     "label": "3\\sqrt{13}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1426.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 9,
+     "label": "4",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 17302.5,
+     "truncated": 1
+    },
+    {
+     "problem_index": 10,
+     "label": "2220",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 11364.25,
+     "truncated": 1
+    },
+    {
+     "problem_index": 11,
+     "label": "\\frac{3}{56}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 19973.25,
+     "truncated": 1
+    },
+    {
+     "problem_index": 12,
+     "label": "284",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2871.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 13,
+     "label": "5",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 898.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 14,
+     "label": "\\sqrt{51}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3353.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 15,
+     "label": "6 - 5i",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4389.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 16,
+     "label": "-50",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1763.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 17,
+     "label": "\\pi",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 6798.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 18,
+     "label": "28",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 14349.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 19,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3938.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 20,
+     "label": "6+9i",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1543.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 21,
+     "label": "13535",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 7521.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 22,
+     "label": "5",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 14966.75,
+     "truncated": 1
+    },
+    {
+     "problem_index": 23,
+     "label": "x=5",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2152.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 24,
+     "label": "10",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 5269.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 25,
+     "label": "1,-2",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 7094.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 26,
+     "label": "144",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 12309.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 27,
+     "label": "78",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1387.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 28,
+     "label": "-2 + 7i",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1424.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 29,
+     "label": "225",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1393.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 30,
+     "label": "52_8",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 6040.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 31,
+     "label": "11\\sqrt2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1514.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 32,
+     "label": "720",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 6813.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 33,
+     "label": "\\frac{243}{625}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3461.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 34,
+     "label": "-125",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3397.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 35,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3250.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 36,
+     "label": "3, 5, 7",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 2739.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 37,
+     "label": "72",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1131.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 38,
+     "label": "2000",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1236.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 39,
+     "label": "23",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2579.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 40,
+     "label": "12",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1111.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 41,
+     "label": "17",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 12579.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 42,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1136.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 43,
+     "label": "70 \\sqrt{2}",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 25692.25,
+     "truncated": 1
+    },
+    {
+     "problem_index": 44,
+     "label": "1.25",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1447.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 45,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1404.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 46,
+     "label": "6",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4250.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 47,
+     "label": "5",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1032.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 48,
+     "label": "\\frac{3}{2}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1886.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 49,
+     "label": "83",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2728.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 50,
+     "label": "203",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 11618.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 51,
+     "label": "x^5 - x^4 + x^3 - x^2 + x - 1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 7339.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 52,
+     "label": "12",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1603.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 53,
+     "label": "-\\frac{\\pi}{6}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1350.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 54,
+     "label": "0.15",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1815.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 55,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1673.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 56,
+     "label": "11",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1497.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 57,
+     "label": "16",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2375.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 58,
+     "label": "9901",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4464.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 59,
+     "label": "5",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 763.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 60,
+     "label": "(6,31,-1)",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 12428.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 61,
+     "label": "-256",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1805.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 62,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3205.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 63,
+     "label": "10",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 6855.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 64,
+     "label": "\\frac{35}{64}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 17096.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 65,
+     "label": "1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1612.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 66,
+     "label": "x^3+3x-6",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 2547.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 67,
+     "label": "10",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1627.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 68,
+     "label": "46",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 8492.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 69,
+     "label": "-1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3747.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 70,
+     "label": "40_9",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2440.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 71,
+     "label": "2516_8",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 9054.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 72,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2314.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 73,
+     "label": "\\frac{3\\sqrt{3}}{4}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1453.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 74,
+     "label": "\\cot x",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1615.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 75,
+     "label": "\\frac{11}{36}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3884.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 76,
+     "label": "0",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4523.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 77,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1253.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 78,
+     "label": "(-2,1)",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2805.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 79,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1977.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 80,
+     "label": "501",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 18485.5,
+     "truncated": 1
+    },
+    {
+     "problem_index": 81,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1515.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 82,
+     "label": "\\frac{3}{2}",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 14840.5,
+     "truncated": 1
+    },
+    {
+     "problem_index": 83,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4701.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 84,
+     "label": "-1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2372.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 85,
+     "label": "\\sqrt{5}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1087.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 86,
+     "label": "240",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1168.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 87,
+     "label": "1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1626.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 88,
+     "label": "2",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 12579.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 89,
+     "label": "21",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2951.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 90,
+     "label": "\\frac{3}{2}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1500.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 91,
+     "label": "1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1843.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 92,
+     "label": "\\frac{448}{15625}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3529.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 93,
+     "label": "33",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1916.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 94,
+     "label": "80",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 12358.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 95,
+     "label": "-4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2354.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 96,
+     "label": "1 \\pm \\sqrt{19}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 25767.5,
+     "truncated": 3
+    },
+    {
+     "problem_index": 97,
+     "label": "\\text{east}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 4231.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 98,
+     "label": "2k+2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1221.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 99,
+     "label": "\\begin{pmatrix} -1/3 \\\\ 2/3 \\\\ 5/3 \\end{pmatrix}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2346.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 100,
+     "label": "145^\\circ",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 16347.0,
+     "truncated": 1
+    },
+    {
+     "problem_index": 101,
+     "label": "850",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 16064.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 102,
+     "label": "(a+5)(b+2)",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1802.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 103,
+     "label": "(3,4]",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 24553.5,
+     "truncated": 1
+    },
+    {
+     "problem_index": 104,
+     "label": "40",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 12358.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 105,
+     "label": "29",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1734.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 106,
+     "label": "\\frac43",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2093.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 107,
+     "label": "9",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 872.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 108,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 7179.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 109,
+     "label": "120^\\circ",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 17947.5,
+     "truncated": 2
+    },
+    {
+     "problem_index": 110,
+     "label": "504",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 28994.25,
+     "truncated": 1
+    },
+    {
+     "problem_index": 111,
+     "label": "210",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1553.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 112,
+     "label": "13",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3284.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 113,
+     "label": "8000",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4312.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 114,
+     "label": "-5",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1949.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 115,
+     "label": "1260",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 1643.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 116,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2840.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 117,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1682.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 118,
+     "label": "81",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 6055.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 119,
+     "label": "-9",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 14683.25,
+     "truncated": 1
+    },
+    {
+     "problem_index": 120,
+     "label": "\\text{even}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 11794.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 121,
+     "label": "6",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1278.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 122,
+     "label": "9",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1594.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 123,
+     "label": "8",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 7619.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 124,
+     "label": "\\frac{11}{2}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2379.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 125,
+     "label": "-3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1515.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 126,
+     "label": "1+274i",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 19411.0,
+     "truncated": 1
+    },
+    {
+     "problem_index": 127,
+     "label": "4210_{5}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 2243.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 128,
+     "label": "36",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 11255.25,
+     "truncated": 1
+    },
+    {
+     "problem_index": 129,
+     "label": "\\frac{3840}{289}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 13741.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 130,
+     "label": "13",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 16210.25,
+     "truncated": 1
+    },
+    {
+     "problem_index": 131,
+     "label": "8",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2241.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 132,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1469.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 133,
+     "label": "120",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1266.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 134,
+     "label": "16",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1978.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 135,
+     "label": "9",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1426.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 136,
+     "label": "64",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 9071.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 137,
+     "label": "204_5",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 7106.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 138,
+     "label": "\\frac{1}{3}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 6317.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 139,
+     "label": "1",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 15912.0,
+     "truncated": 1
+    },
+    {
+     "problem_index": 140,
+     "label": "13",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2313.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 141,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1370.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 142,
+     "label": "28800",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 3749.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 143,
+     "label": "3 \\sqrt{5}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2829.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 144,
+     "label": "(15,-29)",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1558.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 145,
+     "label": "-2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 5840.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 146,
+     "label": "\\frac{\\sqrt{3}}{3}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2140.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 147,
+     "label": "16",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 5390.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 148,
+     "label": "11",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1834.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 149,
+     "label": "49",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2649.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 150,
+     "label": "1",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 4456.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 151,
+     "label": "144",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 5834.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 152,
+     "label": "8",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 8743.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 153,
+     "label": "\\frac{2}{21}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 10956.75,
+     "truncated": 1
+    },
+    {
+     "problem_index": 154,
+     "label": "2\\sqrt{113}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 12778.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 155,
+     "label": "\\frac{1}{4}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2039.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 156,
+     "label": "30^\\circ",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 18048.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 157,
+     "label": "\\frac65",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3776.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 158,
+     "label": "2107",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 1828.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 159,
+     "label": "3.21",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1986.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 160,
+     "label": "18",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2006.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 161,
+     "label": "6",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1978.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 162,
+     "label": "\\dfrac{17}{50}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2900.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 163,
+     "label": "-\\frac{35}{9}",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 6510.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 164,
+     "label": "-\\sqrt{3}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 14440.75,
+     "truncated": 1
+    },
+    {
+     "problem_index": 165,
+     "label": "\\frac{4}{9}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 1683.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 166,
+     "label": "\\frac{270}7\\text{ degrees}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 14802.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 167,
+     "label": "65",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1138.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 168,
+     "label": "19",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 15962.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 169,
+     "label": "12",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1840.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 170,
+     "label": "1736",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4814.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 171,
+     "label": "\\frac{13}{15}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1010.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 172,
+     "label": "350",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1859.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 173,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3686.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 174,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2152.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 175,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 5224.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 176,
+     "label": ".0000672",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 10272.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 177,
+     "label": "30^\\circ",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 9093.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 178,
+     "label": "60",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1542.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 179,
+     "label": "5x - 7y + 11z + 4 = 0",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3026.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 180,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3566.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 181,
+     "label": "\\frac{\\sqrt{3}}{3}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1545.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 182,
+     "label": "1251",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1709.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 183,
+     "label": "23",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3608.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 184,
+     "label": "(2,\\infty)",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 9546.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 185,
+     "label": "1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1116.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 186,
+     "label": "7",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2083.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 187,
+     "label": "7",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1993.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 188,
+     "label": "6",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 8946.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 189,
+     "label": "160",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 20899.75,
+     "truncated": 2
+    },
+    {
+     "problem_index": 190,
+     "label": "\\frac{13}{18}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1625.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 191,
+     "label": "0",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1287.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 192,
+     "label": "30",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4019.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 193,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1558.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 194,
+     "label": "\\frac{1}{4}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 8135.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 195,
+     "label": "24",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2133.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 196,
+     "label": "1600",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1770.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 197,
+     "label": "6",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 12530.5,
+     "truncated": 1
+    },
+    {
+     "problem_index": 198,
+     "label": "10,\\!080",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 10647.0,
+     "truncated": 1
+    },
+    {
+     "problem_index": 199,
+     "label": "17",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 874.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 200,
+     "label": "40",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 481.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 201,
+     "label": "66",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1929.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 202,
+     "label": "\\frac{2}{3}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2326.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 203,
+     "label": "12",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2110.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 204,
+     "label": "0",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 23309.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 205,
+     "label": "\\begin{pmatrix} -2 \\\\ -14 \\\\ -7 \\end{pmatrix}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4873.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 206,
+     "label": "\\left( \\frac{3}{2}, -13 \\right)",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1836.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 207,
+     "label": "28",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 983.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 208,
+     "label": "1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2007.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 209,
+     "label": "16",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2101.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 210,
+     "label": "10",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 7983.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 211,
+     "label": "5",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 9693.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 212,
+     "label": "56",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1455.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 213,
+     "label": "2",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 17392.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 214,
+     "label": "110",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 20530.25,
+     "truncated": 2
+    },
+    {
+     "problem_index": 215,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1920.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 216,
+     "label": "6",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 563.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 217,
+     "label": "11,\\! 111,\\! 111,\\! 100",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 14622.25,
+     "truncated": 1
+    },
+    {
+     "problem_index": 218,
+     "label": "(-1,6)",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1442.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 219,
+     "label": "\\frac{1}{2}",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 12225.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 220,
+     "label": "\\frac{16}{27}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2579.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 221,
+     "label": "900",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3824.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 222,
+     "label": "54",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 6232.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 223,
+     "label": "14",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4331.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 224,
+     "label": "\\frac{9}{256}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 13225.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 225,
+     "label": "11",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 2133.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 226,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4620.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 227,
+     "label": "\\text{(C)}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 853.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 228,
+     "label": "288 \\pi",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 5388.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 229,
+     "label": "90",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1612.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 230,
+     "label": "\\frac{16}{5}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4156.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 231,
+     "label": "10",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1651.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 232,
+     "label": "\\frac{1997}{2}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 15681.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 233,
+     "label": "30^\\circ",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1447.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 234,
+     "label": "34",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3503.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 235,
+     "label": "\\frac 59",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2464.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 236,
+     "label": "12",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 19011.0,
+     "truncated": 1
+    },
+    {
+     "problem_index": 237,
+     "label": "22",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3924.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 238,
+     "label": "-4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2008.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 239,
+     "label": "16",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 19620.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 240,
+     "label": "116",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 9181.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 241,
+     "label": "17",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3762.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 242,
+     "label": "\\$32,\\!348",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 13623.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 243,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1253.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 244,
+     "label": "8",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2769.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 245,
+     "label": "-13x+3",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 11422.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 246,
+     "label": "8",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 11291.0,
+     "truncated": 1
+    },
+    {
+     "problem_index": 247,
+     "label": "\\frac{10}{11}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1984.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 248,
+     "label": "\\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 16332.0,
+     "truncated": 1
+    },
+    {
+     "problem_index": 249,
+     "label": "17",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2931.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 250,
+     "label": "13",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1537.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 251,
+     "label": "540",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2713.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 252,
+     "label": "81",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2854.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 253,
+     "label": "\\frac{1}{8}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1143.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 254,
+     "label": "28",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2606.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 255,
+     "label": "\\text{(E)}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1366.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 256,
+     "label": "\\frac{8}{21}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2606.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 257,
+     "label": "864 \\mbox{ inches}^2",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 1476.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 258,
+     "label": "16",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1318.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 259,
+     "label": "22",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1792.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 260,
+     "label": "120^\\circ",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2063.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 261,
+     "label": "76^\\circ",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1583.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 262,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1138.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 263,
+     "label": "15",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1294.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 264,
+     "label": "1\\frac{4}{5}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 18102.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 265,
+     "label": "4005",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1209.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 266,
+     "label": "\\dfrac{33}{100}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2146.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 267,
+     "label": "180^\\circ",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 7803.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 268,
+     "label": "1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2291.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 269,
+     "label": "6",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 9920.75,
+     "truncated": 1
+    },
+    {
+     "problem_index": 270,
+     "label": "10",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1690.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 271,
+     "label": "333",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3699.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 272,
+     "label": "1030",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3180.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 273,
+     "label": "1250",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2346.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 274,
+     "label": "18+2\\pi",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 5925.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 275,
+     "label": "7",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1395.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 276,
+     "label": "11",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1796.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 277,
+     "label": "\\sqrt{53}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1279.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 278,
+     "label": "255",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1412.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 279,
+     "label": "7\\pi",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 7740.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 280,
+     "label": "8",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1582.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 281,
+     "label": "36^\\circ",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2939.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 282,
+     "label": "129",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 12030.5,
+     "truncated": 1
+    },
+    {
+     "problem_index": 283,
+     "label": "1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1623.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 284,
+     "label": "3 \\pm 2 \\sqrt{2}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 7329.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 285,
+     "label": "440",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 22298.5,
+     "truncated": 1
+    },
+    {
+     "problem_index": 286,
+     "label": "\\frac{17}{21}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 16568.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 287,
+     "label": "36",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3321.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 288,
+     "label": "7",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 10913.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 289,
+     "label": "16",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2999.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 290,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1805.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 291,
+     "label": "63",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3878.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 292,
+     "label": "898",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 6696.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 293,
+     "label": "\\left(\\frac{3}{5},\\frac{8}{3}\\right]",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 1745.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 294,
+     "label": "58",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 9558.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 295,
+     "label": "11",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 15874.75,
+     "truncated": 1
+    },
+    {
+     "problem_index": 296,
+     "label": "\\text{(B)}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 6543.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 297,
+     "label": "103",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1634.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 298,
+     "label": "\\begin{pmatrix} -18 \\\\ -49 \\\\ 96 \\end{pmatrix}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 10227.75,
+     "truncated": 1
+    },
+    {
+     "problem_index": 299,
+     "label": "63",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3397.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 300,
+     "label": "12",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1724.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 301,
+     "label": "5.4 \\text{ cents}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 565.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 302,
+     "label": "5",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 12801.5,
+     "truncated": 1
+    },
+    {
+     "problem_index": 303,
+     "label": "28",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 22776.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 304,
+     "label": "9",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4551.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 305,
+     "label": "\\frac9{19}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1742.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 306,
+     "label": "6",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 19705.25,
+     "truncated": 2
+    },
+    {
+     "problem_index": 307,
+     "label": "(-\\infty, 0]",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3125.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 308,
+     "label": "1+2\\sqrt{3}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 21183.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 309,
+     "label": "14",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 13731.75,
+     "truncated": 1
+    },
+    {
+     "problem_index": 310,
+     "label": "49",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3175.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 311,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 5872.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 312,
+     "label": "(5,\\infty)",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1118.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 313,
+     "label": "12\\pi",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1708.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 314,
+     "label": "(2,4)",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2907.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 315,
+     "label": "41",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3350.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 316,
+     "label": "12",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2047.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 317,
+     "label": "0",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 8191.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 318,
+     "label": "\\frac{11+9a}{20}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 1577.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 319,
+     "label": "-128",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1038.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 320,
+     "label": "-\\frac{24}{25}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 8675.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 321,
+     "label": "10",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2509.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 322,
+     "label": "-1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1190.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 323,
+     "label": "\\frac{1}{3}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 7661.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 324,
+     "label": "120",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 17863.0,
+     "truncated": 1
+    },
+    {
+     "problem_index": 325,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2206.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 326,
+     "label": "\\frac{9}{100}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 5098.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 327,
+     "label": "15",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 14261.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 328,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4052.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 329,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 629.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 330,
+     "label": "1940",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2247.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 331,
+     "label": "\\frac{13}{6}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2122.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 332,
+     "label": "2",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 13139.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 333,
+     "label": "3",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 14459.25,
+     "truncated": 1
+    },
+    {
+     "problem_index": 334,
+     "label": "-120",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1710.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 335,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3211.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 336,
+     "label": "26000",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2201.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 337,
+     "label": "6",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2106.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 338,
+     "label": "4343_6",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2554.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 339,
+     "label": "2k",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4665.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 340,
+     "label": "55^\\circ",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 17550.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 341,
+     "label": "-2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1712.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 342,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2066.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 343,
+     "label": "58,500",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1529.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 344,
+     "label": "5",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1541.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 345,
+     "label": "1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1818.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 346,
+     "label": "66",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2251.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 347,
+     "label": "6r^2-4r-24",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1892.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 348,
+     "label": "4495",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2282.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 349,
+     "label": "10080",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 9215.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 350,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2273.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 351,
+     "label": "\\frac{1}{16}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 18366.75,
+     "truncated": 1
+    },
+    {
+     "problem_index": 352,
+     "label": "11 \\sqrt{5} + 11",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 22438.5,
+     "truncated": 1
+    },
+    {
+     "problem_index": 353,
+     "label": "480",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 5008.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 354,
+     "label": "81",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1642.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 355,
+     "label": "100",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 14847.5,
+     "truncated": 1
+    },
+    {
+     "problem_index": 356,
+     "label": "(-\\sqrt{3}, \\sqrt{3})",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2743.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 357,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1937.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 358,
+     "label": "\\text{ellipse}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 3016.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 359,
+     "label": "6",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3573.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 360,
+     "label": "\\frac{7}{4}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2680.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 361,
+     "label": "16 \\sqrt{3}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 7371.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 362,
+     "label": "\\frac14",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2845.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 363,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1294.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 364,
+     "label": "(1,-16,-4,43)",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3046.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 365,
+     "label": "8",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 8643.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 366,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2140.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 367,
+     "label": "1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1682.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 368,
+     "label": "31",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 1304.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 369,
+     "label": "21",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 6881.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 370,
+     "label": "-41",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1533.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 371,
+     "label": "17",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 9866.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 372,
+     "label": "90^\\circ",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 9072.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 373,
+     "label": "1+2i",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3095.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 374,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 534.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 375,
+     "label": "25",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2284.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 376,
+     "label": "(8,-2)",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2086.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 377,
+     "label": "6",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3115.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 378,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3621.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 379,
+     "label": "12",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 4433.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 380,
+     "label": "(0,9) \\cup (9,36)",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 5035.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 381,
+     "label": "\\frac{1}{2}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 17797.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 382,
+     "label": "\\frac{20000}{\\pi}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4178.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 383,
+     "label": "x \\in [-2,7]",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 1980.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 384,
+     "label": "15x - 80",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 921.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 385,
+     "label": "22",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 601.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 386,
+     "label": "11",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1821.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 387,
+     "label": "18",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 1750.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 388,
+     "label": "\\frac{11}{2}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1458.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 389,
+     "label": "\\frac{\\sqrt{21}}{5}",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 674.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 390,
+     "label": "12",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3823.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 391,
+     "label": "0",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3082.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 392,
+     "label": "\\sqrt{66}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 26725.25,
+     "truncated": 1
+    },
+    {
+     "problem_index": 393,
+     "label": "\\frac 34",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2138.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 394,
+     "label": "-\\frac{3}{8}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3352.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 395,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3819.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 396,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 8601.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 397,
+     "label": "23",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2613.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 398,
+     "label": "\\text{Navin}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 746.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 399,
+     "label": "326.5",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 319.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 400,
+     "label": "\\frac{14}{3}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 12969.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 401,
+     "label": "\\frac{13}{4}",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 14940.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 402,
+     "label": "1 - 12i",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 17519.0,
+     "truncated": 2
+    },
+    {
+     "problem_index": 403,
+     "label": "3",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 10404.25,
+     "truncated": 1
+    },
+    {
+     "problem_index": 404,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1031.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 405,
+     "label": "60",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3745.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 406,
+     "label": "0",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 358.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 407,
+     "label": "9",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1801.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 408,
+     "label": "\\begin{pmatrix} 1/5 \\\\ -18/5 \\end{pmatrix}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 11156.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 409,
+     "label": "2 \\sqrt{5}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 3669.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 410,
+     "label": "6",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1509.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 411,
+     "label": "60",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2160.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 412,
+     "label": "406",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 13618.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 413,
+     "label": "5r^5",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1024.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 414,
+     "label": "10",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1622.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 415,
+     "label": "9",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2887.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 416,
+     "label": "\\frac{1}{8}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4764.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 417,
+     "label": "-2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2216.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 418,
+     "label": "2\\sqrt{5}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2083.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 419,
+     "label": "\\begin{pmatrix} -7 \\\\ 16 \\\\ 5 \\end{pmatrix}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 6816.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 420,
+     "label": "\\begin{pmatrix} 16/49 \\\\ 48/49 \\\\ 24/49 \\end{pmatrix}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1813.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 421,
+     "label": "27",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 12678.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 422,
+     "label": "\\{1\\pm\\sqrt{5},-2\\}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 28749.75,
+     "truncated": 1
+    },
+    {
+     "problem_index": 423,
+     "label": "1440",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 11510.25,
+     "truncated": 1
+    },
+    {
+     "problem_index": 424,
+     "label": "600",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1794.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 425,
+     "label": "3R^2",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 22867.5,
+     "truncated": 1
+    },
+    {
+     "problem_index": 426,
+     "label": "6\\sqrt{2}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1192.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 427,
+     "label": "29",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1421.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 428,
+     "label": "64",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 5469.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 429,
+     "label": "50",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 5046.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 430,
+     "label": "4.5",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1111.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 431,
+     "label": "\\left[ \\frac{\\pi^2}{8}, \\frac{5 \\pi^2}{4} \\right]",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3845.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 432,
+     "label": "331",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 10508.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 433,
+     "label": ".35625",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2714.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 434,
+     "label": "32",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3053.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 435,
+     "label": "(-\\infty, 2) \\cup (3, \\infty)",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1770.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 436,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2446.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 437,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2598.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 438,
+     "label": "4",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4906.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 439,
+     "label": "x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 12284.0,
+     "truncated": 1
+    },
+    {
+     "problem_index": 440,
+     "label": "14",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1751.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 441,
+     "label": "550",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1557.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 442,
+     "label": "256",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3023.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 443,
+     "label": "45",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1960.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 444,
+     "label": "\\frac{1}{2}",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 19010.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 445,
+     "label": "15",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 12577.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 446,
+     "label": "8",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3342.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 447,
+     "label": "9",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1659.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 448,
+     "label": "44",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 1759.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 449,
+     "label": "47",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 9613.0,
+     "truncated": 1
+    },
+    {
+     "problem_index": 450,
+     "label": "64",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2625.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 451,
+     "label": "\\frac{639}{40}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2513.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 452,
+     "label": "143",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1769.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 453,
+     "label": "10",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2000.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 454,
+     "label": "y = 2x + 3",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 3028.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 455,
+     "label": "6",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 580.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 456,
+     "label": "-2,1",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 2803.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 457,
+     "label": "0",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 230.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 458,
+     "label": "41",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1883.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 459,
+     "label": "\\$18.90",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3584.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 460,
+     "label": "75^\\circ",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 15500.5,
+     "truncated": 1
+    },
+    {
+     "problem_index": 461,
+     "label": "12",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 2215.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 462,
+     "label": "59",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3512.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 463,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 915.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 464,
+     "label": "9",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2349.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 465,
+     "label": "121",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2008.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 466,
+     "label": "8 \\pi",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 7970.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 467,
+     "label": "15\\mbox{ cm}^2",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 8575.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 468,
+     "label": "8",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1493.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 469,
+     "label": "25",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2713.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 470,
+     "label": "27648",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 6613.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 471,
+     "label": "84",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1326.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 472,
+     "label": "137 \\frac{1}{2}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1783.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 473,
+     "label": "7",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4464.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 474,
+     "label": "3",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1959.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 475,
+     "label": "29",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 10636.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 476,
+     "label": "200",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1498.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 477,
+     "label": "2",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 3402.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 478,
+     "label": "\\frac{2}{1005}",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 10741.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 479,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1497.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 480,
+     "label": "1",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4219.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 481,
+     "label": "8n^2 + 4n + 1",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 31212.75,
+     "truncated": 3
+    },
+    {
+     "problem_index": 482,
+     "label": "202",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 3361.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 483,
+     "label": "\\frac{8}{15}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3500.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 484,
+     "label": "10",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3831.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 485,
+     "label": "13",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 6360.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 486,
+     "label": "216",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 2912.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 487,
+     "label": "2",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2816.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 488,
+     "label": "\\$36",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 5283.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 489,
+     "label": "15",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 5042.5,
+     "truncated": 0
+    },
+    {
+     "problem_index": 490,
+     "label": "14",
+     "n": 4,
+     "correct": 0,
+     "mean_length": 23685.5,
+     "truncated": 1
+    },
+    {
+     "problem_index": 491,
+     "label": "64",
+     "n": 4,
+     "correct": 1,
+     "mean_length": 920.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 492,
+     "label": "y = -2x",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 1814.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 493,
+     "label": "20",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 7157.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 494,
+     "label": "\\frac{1}{4}",
+     "n": 4,
+     "correct": 2,
+     "mean_length": 15879.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 495,
+     "label": "(2,12) \\cup (12,102)",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 2493.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 496,
+     "label": "\\frac{5}{13}",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 3063.75,
+     "truncated": 0
+    },
+    {
+     "problem_index": 497,
+     "label": "\\frac{7}{2}",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 13711.0,
+     "truncated": 0
+    },
+    {
+     "problem_index": 498,
+     "label": "-1",
+     "n": 4,
+     "correct": 3,
+     "mean_length": 7919.25,
+     "truncated": 0
+    },
+    {
+     "problem_index": 499,
+     "label": "106^\\circ",
+     "n": 4,
+     "correct": 4,
+     "mean_length": 4931.5,
+     "truncated": 0
+    }
+   ]
+  }
+ }
+}

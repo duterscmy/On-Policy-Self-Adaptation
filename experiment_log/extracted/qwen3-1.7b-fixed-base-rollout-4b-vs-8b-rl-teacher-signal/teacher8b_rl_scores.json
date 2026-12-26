@@ -1,0 +1,8 @@
+{
+ "source": "qwen3-1.7b-fixed-base-rollout-4b-vs-8b-rl-teacher-signal/teacher8b_rl_scores.pt",
+ "bytes": 14624199,
+ "kind": "error",
+ "rollout_id": null,
+ "error": "AttributeError: 'Sample' object has no attribute 'keys'",
+ "traceback_tail": "Traceback (most recent call last):\n  File \"<WORKSPACE>/slime-upstream/scripts/extract_eval_dump_summaries.py\", line 168, in main\n    record[\"sample_keys\"] = sorted(str(k) for k in samples[0].keys()) if samples else []\n                                                   ^^^^^^^^^^^^^^^\nAttributeError: 'Sample' object has no attribute 'keys'\n"
+}

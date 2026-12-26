@@ -1,0 +1,8 @@
+{
+ "source": "qwen3-1.7b-4b-best-vanilla-vs-bernoulli-fixed/fixed_base_scored_by_power_a5_update_matched_step119.pt",
+ "bytes": 37711565,
+ "kind": "error",
+ "rollout_id": null,
+ "error": "AttributeError: 'Sample' object has no attribute 'keys'",
+ "traceback_tail": "Traceback (most recent call last):\n  File \"<WORKSPACE>/slime-upstream/scripts/extract_eval_dump_summaries.py\", line 168, in main\n    record[\"sample_keys\"] = sorted(str(k) for k in samples[0].keys()) if samples else []\n                                                   ^^^^^^^^^^^^^^^\nAttributeError: 'Sample' object has no attribute 'keys'\n"
+}

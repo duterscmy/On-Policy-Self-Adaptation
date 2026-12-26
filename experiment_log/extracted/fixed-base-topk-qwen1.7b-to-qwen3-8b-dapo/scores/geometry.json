@@ -1,0 +1,18 @@
+{
+ "source": "fixed-base-topk-qwen1.7b-to-qwen3-8b-dapo/scores/geometry.pt",
+ "bytes": 2103685,
+ "kind": "not_a_sample_dump",
+ "structure": {
+  "type": "dict",
+  "keys": [
+   "model_label",
+   "model_path",
+   "source_dump",
+   "top_k",
+   "top_k_positions",
+   "top_k_blocks",
+   "records",
+   "num_samples"
+  ]
+ }
+}

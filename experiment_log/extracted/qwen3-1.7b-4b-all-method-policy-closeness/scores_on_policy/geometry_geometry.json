@@ -1,0 +1,18 @@
+{
+ "source": "qwen3-1.7b-4b-all-method-policy-closeness/scores_on_policy/geometry_geometry.pt",
+ "bytes": 24323067,
+ "kind": "not_a_sample_dump",
+ "structure": {
+  "type": "dict",
+  "keys": [
+   "model_label",
+   "source_dump",
+   "records",
+   "model_path",
+   "top_k",
+   "top_k_positions",
+   "top_k_blocks",
+   "num_samples"
+  ]
+ }
+}

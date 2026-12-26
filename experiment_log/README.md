@@ -23,6 +23,7 @@ Qwen 设置的评测解码为 T=0.7、top-p 0.8、top-k 20，non-thinking；训�
 | [09_paper_table_and_open_issues.md](09_paper_table_and_open_issues.md) | 11-01 至 11-09 | arXiv v1 的主表，以及记录与论文不一致的地方 |
 | [10_td_opd.md](10_td_opd.md) | 12-03 前后 | 与 TD-OPD（Trajectory Dropout）和 Prefix OPD 结合 |
 | [11_topk_and_highconf_bernoulli.md](11_topk_and_highconf_bernoulli.md) | 12-25 至 12-26 | Top-K forward/reverse KL、高置信 Bernoulli、T=1 重打分 |
+| [12_extracted_from_dumps.md](12_extracted_from_dumps.md) | 12-26 | 从全部 rollout 文件提取的准确率、长度、截断率（含此前只存在于 `.pt` 的结果） |
 
 ## 原始文件
 
@@ -52,3 +53,7 @@ Qwen 设置的评测解码为 T=0.7、top-p 0.8、top-k 20，non-thinking；训�
 - `../examples/opsa/ACTIVE_EXPERIMENTS.md`：2026-10 的实验日志，含任务号和配置。
 - `../examples/opsa/experiment_results.json`：主设置 11 个实验的登记文件。
 - `../proposal/`：后续研究想法。
+
+## 2026-12-26 补充
+
+此前"只存在于 `.pt`"的评测结果已由任务 7383072 提取成文本，见 `12_extracted_from_dumps.md` 和 `extracted/`。

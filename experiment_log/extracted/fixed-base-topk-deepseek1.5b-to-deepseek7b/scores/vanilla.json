@@ -1,0 +1,18 @@
+{
+ "source": "fixed-base-topk-deepseek1.5b-to-deepseek7b/scores/vanilla.pt",
+ "bytes": 2110527,
+ "kind": "not_a_sample_dump",
+ "structure": {
+  "type": "dict",
+  "keys": [
+   "model_label",
+   "model_path",
+   "source_dump",
+   "top_k",
+   "top_k_positions",
+   "top_k_blocks",
+   "records",
+   "num_samples"
+  ]
+ }
+}

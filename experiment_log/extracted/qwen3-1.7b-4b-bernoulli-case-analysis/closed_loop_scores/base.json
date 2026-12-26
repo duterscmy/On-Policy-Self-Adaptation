@@ -1,0 +1,14 @@
+{
+ "source": "qwen3-1.7b-4b-bernoulli-case-analysis/closed_loop_scores/base.pt",
+ "bytes": 611053,
+ "kind": "not_a_sample_dump",
+ "structure": {
+  "type": "dict",
+  "keys": [
+   "model_label",
+   "model_path",
+   "eos_token_ids",
+   "records"
+  ]
+ }
+}

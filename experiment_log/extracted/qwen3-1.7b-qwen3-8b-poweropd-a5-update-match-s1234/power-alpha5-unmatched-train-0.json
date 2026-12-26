@@ -1,0 +1,60 @@
+{
+ "source": "qwen3-1.7b-qwen3-8b-poweropd-a5-update-match-s1234/power-alpha5-unmatched-train-0.pt",
+ "bytes": 4489415,
+ "kind": "sample_dump",
+ "rollout_id": 0,
+ "sample_keys": [
+  "advantages",
+  "data_parallel_rank",
+  "kl",
+  "local_raw_reward",
+  "log_probs",
+  "loss_masks",
+  "opd_loss_mask",
+  "opd_reverse_kl",
+  "response_lengths",
+  "returns",
+  "rewards",
+  "rollout_ids",
+  "rollout_log_probs",
+  "rollout_mask_sums",
+  "rollout_position",
+  "sample_index",
+  "source_names",
+  "teacher_log_probs",
+  "tokens",
+  "total_lengths",
+  "truncated"
+ ],
+ "datasets": {
+  "unmatched": {
+   "samples": 64,
+   "problems": 1,
+   "samples_per_problem": [
+    64
+   ],
+   "graded_samples": 0,
+   "accuracy": null,
+   "mean_reward": null,
+   "pass_at_all": 0.0,
+   "response_length_mean": 0.0,
+   "response_length_median": 0.0,
+   "response_length_max": 0,
+   "response_length_min": 0,
+   "truncated_ratio": 0.0,
+   "status_counts": {
+    "unknown": 64
+   },
+   "per_problem": [
+    {
+     "problem_index": null,
+     "label": null,
+     "n": 64,
+     "correct": 0,
+     "mean_length": 0.0,
+     "truncated": 0
+    }
+   ]
+  }
+ }
+}
