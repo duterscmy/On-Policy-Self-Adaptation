@@ -36,7 +36,14 @@ from .cp_utils import (
     get_sum_of_sample_mean,
     slice_log_prob_with_cp,
 )
-from .opd import compute_opd_selection, compute_opd_token_loss, uses_direct_opd_objective
+from .opd import (
+    TOPK_KL_LOSS_TYPES,
+    compute_opd_selection,
+    compute_opd_token_loss,
+    compute_topk_kl_token_loss,
+    topk_student_log_probs,
+    uses_direct_opd_objective,
+)
 from .opsa import compute_opsa
 
 ROLLOUT_TOP_P_TOKEN_KEYS = (
@@ -1080,6 +1087,67 @@ def _slice_allgather_response_rows(
     return sliced
 
 
+def get_topk_opd_token_loss(
+    args: Namespace,
+    batch: RolloutBatch,
+    logits: torch.Tensor,
+) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
+    """Top-K (+ merged "other" class) KL between teacher and student per response token.
+
+    The student distribution comes from this training forward: the raw FP32
+    logits at temperature one with no top-p/top-k truncation, never from the
+    sampler-reported rollout log-probs.  Returns the unreduced loss and
+    diagnostics, both concatenated over samples in response order.
+    """
+    ids_list = batch.get("teacher_topk_token_ids")
+    teacher_list = batch.get("teacher_topk_log_probs")
+    if ids_list is None or teacher_list is None:
+        raise ValueError(f"--opd-loss-type={args.opd_loss_type} requires teacher top-K ids and log-probs in the batch.")
+    if mpu.get_context_parallel_world_size() != 1 or mpu.get_tensor_model_parallel_world_size() != 1:
+        raise ValueError("Top-K KL objectives require tensor- and context-parallel size 1.")
+    assert logits.dtype == torch.float32, f"{logits.dtype}"
+    assert logits.dim() == 3 and logits.size(0) == 1, f"{logits.shape}"
+    full_logits = logits.squeeze(0)
+    num_rows = full_logits.size(0)
+    top_k = args.opd_topk_k
+    device = full_logits.device
+
+    # Rows outside any response keep distinct placeholder ids; they are never
+    # read back, so they receive exactly zero gradient.
+    token_ids = torch.arange(top_k, device=device, dtype=torch.long).repeat(num_rows, 1)
+    row_slices = []
+    sampled_tokens = []
+    end = 0
+    for ids, tokens, total_length, response_length in zip(
+        ids_list, batch["unconcat_tokens"], batch["total_lengths"], batch["response_lengths"], strict=True
+    ):
+        end += total_length
+        start = end - response_length
+        if tuple(ids.shape) != (response_length, top_k):
+            raise ValueError(f"teacher top-K ids have shape {tuple(ids.shape)}, expected {(response_length, top_k)}.")
+        rows = slice(start - 1, end - 1)
+        token_ids[rows] = ids.to(device=device, dtype=torch.long, non_blocking=True)
+        row_slices.append(rows)
+        sampled_tokens.append(tokens[-response_length:] if response_length else tokens[:0])
+
+    chunk_size = args.log_probs_chunk_size if args.log_probs_chunk_size > 0 else 1024
+    student_in_full, student_other_full = topk_student_log_probs(full_logits, token_ids, chunk_size)
+    student_in = torch.cat([student_in_full[rows] for rows in row_slices], dim=0)
+    student_other = torch.cat([student_other_full[rows] for rows in row_slices], dim=0)
+    response_ids = torch.cat([token_ids[rows] for rows in row_slices], dim=0)
+    teacher_in = torch.cat([value.to(device=device, dtype=torch.float32) for value in teacher_list], dim=0)
+    token_loss, diagnostics = compute_topk_kl_token_loss(
+        student_in,
+        student_other,
+        teacher_in,
+        loss_type=args.opd_loss_type,
+        coef=args.opd_kl_coef,
+    )
+    sampled = torch.cat(sampled_tokens, dim=0).to(device=device, dtype=torch.long)
+    diagnostics["sampled_in_set"] = (response_ids == sampled[:, None]).any(dim=-1).to(torch.float32)
+    return token_loss, diagnostics
+
+
 def get_score_centering_terms(args, batch, logits):
     """Compute per-token centering corrections and head-mass diagnostics.
 
@@ -1310,6 +1378,7 @@ def policy_loss_function(
         ppo_kl = old_log_probs - log_probs
 
     opd_token_loss = None
+    opd_topk_diagnostics = None
     if direct_opd_objective:
         if opd_loss_mask is None:
             raise ValueError("Direct OPD objective requires opd_loss_mask in the training batch.")
@@ -1334,22 +1403,25 @@ def policy_loss_function(
         # current one, so its detached value is r(theta_bar).
         trajectory_dropout = getattr(args, "opd_trajectory_dropout_ratio", 0.0) > 0
         opd_student_log_probs = log_probs.detach() if trajectory_dropout else old_log_probs
-        opd_token_loss = compute_opd_token_loss(
-            log_probs,
-            opd_student_log_probs,
-            teacher_log_probs,
-            loss_type=args.opd_loss_type,
-            coef=args.opd_kl_coef,
-            geometry_alpha=args.opd_geometry_alpha,
-            power_alpha=args.opd_power_alpha,
-            sure_alpha=args.opd_sure_alpha,
-            bernoulli_clip=args.opd_bernoulli_clip,
-            hybrid_threshold=args.opd_hybrid_threshold,
-            balance_alpha=args.opd_balance_alpha,
-            balance_bins=args.opd_balance_bins,
-            balance_max_weight=args.opd_balance_max_weight,
-            valid_mask=direct_opd_mask,
-        )
+        if args.opd_loss_type in TOPK_KL_LOSS_TYPES:
+            opd_token_loss, opd_topk_diagnostics = get_topk_opd_token_loss(args, batch, logits)
+        else:
+            opd_token_loss = compute_opd_token_loss(
+                log_probs,
+                opd_student_log_probs,
+                teacher_log_probs,
+                loss_type=args.opd_loss_type,
+                coef=args.opd_kl_coef,
+                geometry_alpha=args.opd_geometry_alpha,
+                power_alpha=args.opd_power_alpha,
+                sure_alpha=args.opd_sure_alpha,
+                bernoulli_clip=args.opd_bernoulli_clip,
+                hybrid_threshold=args.opd_hybrid_threshold,
+                balance_alpha=args.opd_balance_alpha,
+                balance_bins=args.opd_balance_bins,
+                balance_max_weight=args.opd_balance_max_weight,
+                valid_mask=direct_opd_mask,
+            )
 
     if pg_loss_type == "reinforce":
         pg_loss = -advantages.detach() * log_probs
@@ -1538,6 +1610,9 @@ def policy_loss_function(
 
     if opd_objective_loss is not None:
         reported_loss["opd/objective_loss"] = opd_objective_loss.clone().detach()
+    if opd_topk_diagnostics is not None:
+        for key, value in opd_topk_diagnostics.items():
+            reported_loss[f"opd/topk_{key}"] = sum_of_sample_mean(value.detach()).clone().detach()
     if opd_token_loss is not None and getattr(args, "opd_trajectory_dropout_ratio", 0.0) > 0:
         # delta_t = log q_t (full view) - log r_t (masked view), paper Eq. 5.
         td_delta = (old_log_probs.detach() - log_probs.detach()).to(torch.float32)

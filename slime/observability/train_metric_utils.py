@@ -168,6 +168,8 @@ def log_rollout_data(
             "rollout_mask_sums",
             "rollout_topk_token_ids",
             "rollout_topk_log_probs",
+            "teacher_topk_token_ids",
+            "teacher_topk_log_probs",
             "rollout_top_p_token_ids",
             "rollout_top_p_token_offsets",
             "rollout_top_p_log_probs",

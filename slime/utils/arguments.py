@@ -1220,9 +1220,20 @@ def get_slime_extra_args_provider(add_custom_arguments=None):
                     "power_log",
                     "power_opd",
                     "sure",
+                    "topk_forward_kl",
+                    "topk_reverse_kl",
                 ],
                 default="vanilla",
                 help="Token-level OPD objective. The vanilla default preserves the original implementation.",
+            )
+            parser.add_argument(
+                "--opd-topk-k",
+                type=int,
+                default=32,
+                help=(
+                    "Number of highest-probability teacher tokens per position used by the "
+                    "topk_forward_kl / topk_reverse_kl objectives. All remaining tokens form one extra class."
+                ),
             )
             parser.add_argument(
                 "--opd-token-filter",

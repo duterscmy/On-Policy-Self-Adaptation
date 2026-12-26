@@ -16,7 +16,12 @@ _LOSS_TYPES = {
     "power_log",
     "power_opd",
     "sure",
+    "topk_forward_kl",
+    "topk_reverse_kl",
 }
+# Objectives that compare the teacher's top-K tokens plus one merged "other"
+# class at every response position instead of only the sampled token.
+TOPK_KL_LOSS_TYPES = frozenset({"topk_forward_kl", "topk_reverse_kl"})
 _TOKEN_FILTERS = {"all", "high_conf", "bottom_percent", "top_percent"}
 
 
@@ -75,6 +80,19 @@ def validate_opd_args(args) -> None:
             raise ValueError("Trajectory dropout currently requires --pipeline-model-parallel-size 1.")
     if args.opd_diagnostics_interval < 0:
         raise ValueError("--opd-diagnostics-interval must be non-negative.")
+    if args.opd_loss_type in TOPK_KL_LOSS_TYPES:
+        if getattr(args, "opd_topk_k", 32) < 1:
+            raise ValueError("--opd-topk-k must be at least 1.")
+        if getattr(args, "opd_type", None) != "sglang":
+            raise ValueError("Top-K KL objectives need the SGLang teacher scorer (--opd-type sglang).")
+        if getattr(args, "tensor_model_parallel_size", 1) != 1:
+            raise ValueError("Top-K KL objectives currently require --tensor-model-parallel-size 1.")
+        if getattr(args, "context_parallel_size", 1) != 1:
+            raise ValueError("Top-K KL objectives currently require --context-parallel-size 1.")
+        if td_ratio > 0:
+            raise ValueError("Top-K KL objectives do not support trajectory dropout.")
+        if args.opd_diagnostics_interval:
+            raise ValueError("Top-K KL objectives do not support --opd-diagnostics-interval.")
 
     if not args.use_opd:
         if (
@@ -645,6 +663,8 @@ def compute_opd_token_loss(
     """Return an unreduced direct OPD loss over sampled response tokens."""
     if loss_type not in _LOSS_TYPES:
         raise ValueError(f"Unsupported OPD loss type: {loss_type!r}.")
+    if loss_type in TOPK_KL_LOSS_TYPES:
+        raise ValueError(f"{loss_type!r} needs full logits; use compute_topk_kl_token_loss.")
 
     current_lp = current_log_probs.to(torch.float32)
     student_lp = student_log_probs.detach().to(device=current_lp.device, dtype=torch.float32)
@@ -740,3 +760,141 @@ def compute_opd_token_loss(
         raise AssertionError(f"Unhandled OPD loss type: {loss_type!r}.")
 
     return coef * token_loss
+
+
+class _TopKStudentLogProbs(torch.autograd.Function):
+    """Student log-probs on a token set and on its complement, from raw logits.
+
+    For every row the function returns ``log p(k)`` for the K listed token ids
+    and ``log p(other)``, the log of the total probability of all remaining
+    tokens.  Both are normalized over the full vocabulary at temperature one.
+    ``log p(other)`` is ``logsumexp`` over the complement minus ``logsumexp``
+    over the vocabulary, never ``log(1 - sum)``; it is ``-inf`` when the set
+    covers the whole vocabulary.
+
+    The backward pass is analytic and chunked, so the autograd graph keeps only
+    the logits themselves plus O(N * K) state instead of vocabulary-sized
+    intermediates.
+    """
+
+    @staticmethod
+    def forward(ctx, logits, token_ids, chunk_size):
+        if logits.dim() != 2 or token_ids.dim() != 2 or logits.size(0) != token_ids.size(0):
+            raise ValueError(f"Expected logits [N, V] and token_ids [N, K], got {logits.shape} and {token_ids.shape}.")
+        n, vocab_size = logits.shape
+        if token_ids.numel() and ((token_ids < 0) | (token_ids >= vocab_size)).any():
+            raise ValueError("Top-K token ids are outside the model vocabulary.")
+        step = chunk_size if chunk_size and chunk_size > 0 else max(n, 1)
+        # FP32 math for half/bfloat16/float32 logits; float64 is kept for tests.
+        work = torch.float64 if logits.dtype == torch.float64 else torch.float32
+        log_in = logits.new_empty((n, token_ids.size(1)), dtype=work)
+        log_other = logits.new_empty((n,), dtype=work)
+        normalizer = logits.new_empty((n,), dtype=work)
+        other_normalizer = logits.new_empty((n,), dtype=work)
+        for start in range(0, n, step):
+            rows = slice(start, start + step)
+            z = logits[rows].to(work)
+            ids = token_ids[rows]
+            full = torch.logsumexp(z, dim=-1)
+            rest = torch.logsumexp(z.scatter(1, ids, float("-inf")), dim=-1)
+            log_in[rows] = z.gather(1, ids) - full[:, None]
+            log_other[rows] = rest - full
+            normalizer[rows] = full
+            other_normalizer[rows] = rest
+        ctx.save_for_backward(logits, token_ids, normalizer, other_normalizer)
+        ctx.chunk_size = step
+        return log_in, log_other
+
+    @staticmethod
+    def backward(ctx, grad_in, grad_other):
+        logits, token_ids, normalizer, other_normalizer = ctx.saved_tensors
+        n = logits.size(0)
+        if grad_in is None:
+            grad_in = normalizer.new_zeros(token_ids.shape)
+        has_other = torch.isfinite(other_normalizer)
+        if grad_other is None:
+            grad_other = normalizer.new_zeros(n)
+        grad_other = torch.where(has_other, grad_other, torch.zeros_like(grad_other))
+        safe_other = torch.where(has_other, other_normalizer, torch.zeros_like(other_normalizer))
+        grad_logits = torch.empty_like(logits)
+        for start in range(0, n, ctx.chunk_size):
+            rows = slice(start, start + ctx.chunk_size)
+            z = logits[rows].to(normalizer.dtype)
+            ids = token_ids[rows]
+            g_in = grad_in[rows].to(normalizer.dtype)
+            g_other = grad_other[rows].to(normalizer.dtype)
+            total = g_in.sum(dim=-1) + g_other
+            prob = torch.exp(z - normalizer[rows, None])
+            # d log p(k) / dz_j = 1[j = k] - p_j, and for j outside the set
+            # d log p(other) / dz_j = p_j / p(other) - p_j.
+            rest_prob = torch.exp(z.scatter(1, ids, float("-inf")) - safe_other[rows, None])
+            chunk_grad = rest_prob * g_other[:, None] - prob * total[:, None]
+            chunk_grad.scatter_(1, ids, g_in - prob.gather(1, ids) * total[:, None])
+            grad_logits[rows] = chunk_grad.to(logits.dtype)
+        return grad_logits, None, None
+
+
+def topk_student_log_probs(
+    logits: torch.Tensor,
+    token_ids: torch.Tensor,
+    chunk_size: int = 1024,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Return ``(log p_S on token_ids [N, K], log p_S(other) [N])`` in FP32.
+
+    ``token_ids`` must not repeat a token within a row.
+    """
+    return _TopKStudentLogProbs.apply(logits, token_ids.to(dtype=torch.long), chunk_size)
+
+
+def compute_topk_kl_token_loss(
+    student_log_probs: torch.Tensor,
+    student_log_other: torch.Tensor,
+    teacher_log_probs: torch.Tensor,
+    *,
+    loss_type: str,
+    coef: float = 1.0,
+    teacher_other_floor: float = 1e-6,
+) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
+    """Per-position KL between teacher and student on K listed tokens + "other".
+
+    Args:
+        student_log_probs: ``[N, K]`` full-vocabulary student log-probs on the
+            teacher's top-K tokens (differentiable).
+        student_log_other: ``[N]`` student log-probability of all other tokens;
+            ``-inf`` marks an empty complement, whose class is then dropped.
+        teacher_log_probs: ``[N, K]`` raw teacher log-probs on the same tokens.
+            They are used as given, without renormalizing inside the set.
+        loss_type: ``topk_forward_kl`` for ``sum p_T (log p_T - log p_S)`` or
+            ``topk_reverse_kl`` for ``sum p_S (log p_S - log p_T)``.
+
+    The teacher never receives gradients.  Returns the unreduced loss ``[N]``
+    and per-position diagnostics.
+    """
+    if loss_type not in TOPK_KL_LOSS_TYPES:
+        raise ValueError(f"Unsupported Top-K KL loss type: {loss_type!r}.")
+    work = torch.float64 if student_log_probs.dtype == torch.float64 else torch.float32
+    student_in = student_log_probs.to(work)
+    # A finite floor keeps 0 * (-inf) out of the forward term if a teacher
+    # entry underflowed; exp(-100) is far below FP32 resolution of the mass.
+    teacher_in = teacher_log_probs.detach().to(device=student_in.device, dtype=work).clamp(min=-100.0, max=0.0)
+    if student_in.shape != teacher_in.shape:
+        raise ValueError(f"Student/teacher Top-K shapes differ: {student_in.shape} vs {teacher_in.shape}.")
+    teacher_prob = teacher_in.exp()
+    teacher_mass = teacher_prob.sum(dim=-1)
+    teacher_other = (1.0 - teacher_mass).clamp_min(teacher_other_floor)
+    teacher_log_other = teacher_other.log()
+
+    has_other = torch.isfinite(student_log_other)
+    student_other = torch.where(has_other, student_log_other.to(work), torch.zeros_like(teacher_log_other))
+    if loss_type == "topk_forward_kl":
+        in_term = (teacher_prob * (teacher_in - student_in)).sum(dim=-1)
+        other_term = teacher_other * (teacher_log_other - student_other)
+    else:
+        in_term = (student_in.exp() * (student_in - teacher_in)).sum(dim=-1)
+        other_term = student_other.exp() * (student_other - teacher_log_other)
+    token_loss = in_term + torch.where(has_other, other_term, torch.zeros_like(other_term))
+    diagnostics = {
+        "teacher_mass": teacher_mass.detach(),
+        "student_mass": student_in.detach().exp().sum(dim=-1),
+    }
+    return coef * token_loss, diagnostics

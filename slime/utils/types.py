@@ -134,6 +134,10 @@ class Sample:
     )
     remove_sample: bool = False
     teacher_log_probs: list[float] | None = None  # Log probabilities from teacher model for OPD
+    # Teacher's K most likely tokens at every response position and their raw
+    # (temperature-one, untruncated) log-probabilities; shape [response_length, K].
+    teacher_topk_token_ids: np.ndarray | torch.Tensor | None = None
+    teacher_topk_log_probs: np.ndarray | torch.Tensor | None = None
 
     class Status(Enum):
         PENDING = "pending"
@@ -527,7 +531,12 @@ class Sample:
         return tensor
 
     def _validate_response_metadata_lengths(self):
-        for key in ("rollout_topk_token_ids", "rollout_topk_log_probs"):
+        for key in (
+            "rollout_topk_token_ids",
+            "rollout_topk_log_probs",
+            "teacher_topk_token_ids",
+            "teacher_topk_log_probs",
+        ):
             value = getattr(self, key)
             if value is not None and len(value) != self.response_length:
                 raise ValueError(f"{key} length {len(value)} != response_length {self.response_length}")

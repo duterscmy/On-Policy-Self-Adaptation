@@ -508,6 +508,10 @@ if [[ "$METHOD" == "opd" ]]; then
     --kl-coef 0
     --entropy-coef 0
   )
+  if [[ "$OPD_LOSS_TYPE" == topk_* ]]; then
+    # Only the Top-K KL objectives read K; other runs keep their exact command line.
+    ALGORITHM_ARGS+=(--opd-topk-k "${OPD_TOPK_K:-32}")
+  fi
   RM_ARGS=(
     --custom-rm-path slime.rollout.on_policy_distillation.reward_func
     --custom-reward-post-process-path slime.rollout.on_policy_distillation.post_process_rewards

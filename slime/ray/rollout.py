@@ -528,6 +528,9 @@ class RolloutManager:
 
         if samples[0].teacher_log_probs is not None:
             train_data["teacher_log_probs"] = [sample.teacher_log_probs for sample in samples]
+        if samples[0].teacher_topk_token_ids is not None:
+            train_data["teacher_topk_token_ids"] = [sample.teacher_topk_token_ids for sample in samples]
+            train_data["teacher_topk_log_probs"] = [sample.teacher_topk_log_probs for sample in samples]
 
         if samples[0].metadata is not None:
             train_data["source_names"] = [get_source(sample) for sample in samples]
@@ -587,6 +590,8 @@ class RolloutManager:
                 "source_names",
                 "prompt",
                 "teacher_log_probs",
+                "teacher_topk_token_ids",
+                "teacher_topk_log_probs",
             ]:
                 if key not in data:
                     continue

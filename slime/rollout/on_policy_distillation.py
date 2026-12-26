@@ -4,7 +4,13 @@ import asyncio
 import logging
 import math
 
+import numpy as np
+
 from slime.utils.types import Sample
+
+# Kept in sync with slime.backends.megatron_utils.opd.TOPK_KL_LOSS_TYPES; not
+# imported from there so the rollout process stays free of trainer imports.
+TOPK_KL_LOSS_TYPES = frozenset({"topk_forward_kl", "topk_reverse_kl"})
 
 
 TEACHER_SCORING_MAX_ATTEMPTS = 3
@@ -20,8 +26,13 @@ async def reward_func(args, sample, **kwargs):
 
     from slime.utils.processing_utils import encode_image_for_rollout_engine
 
+    top_k = args.opd_topk_k if getattr(args, "opd_loss_type", None) in TOPK_KL_LOSS_TYPES else 0
+
     if sample.response_length == 0:
         sample.teacher_log_probs = []
+        if top_k:
+            sample.teacher_topk_token_ids = np.empty((0, top_k), dtype=np.int32)
+            sample.teacher_topk_log_probs = np.empty((0, top_k), dtype=np.float32)
         return 0.0
 
     response_start = len(sample.tokens) - sample.response_length
@@ -39,6 +50,10 @@ async def reward_func(args, sample, **kwargs):
         # available while still avoiding serialization of the full prompt.
         "logprob_start_len": max(0, response_start - 1),
     }
+    if top_k:
+        # Prefill top log-probs are a plain log_softmax of the teacher logits:
+        # sampling temperature and top-p/top-k truncation do not apply to them.
+        payload["top_logprobs_num"] = top_k
 
     if sample.multimodal_inputs and sample.multimodal_inputs.get("images"):
         image_data = sample.multimodal_inputs["images"]
@@ -58,6 +73,10 @@ async def reward_func(args, sample, **kwargs):
             sample.teacher_log_probs = _extract_teacher_response_log_probs(
                 sample, teacher_response, sample_index
             )
+            if top_k:
+                sample.teacher_topk_token_ids, sample.teacher_topk_log_probs = _extract_teacher_response_top_k(
+                    sample, teacher_response, sample_index, top_k
+                )
             break
         except ValueError as exc:
             if attempt == TEACHER_SCORING_MAX_ATTEMPTS:
@@ -68,6 +87,10 @@ async def reward_func(args, sample, **kwargs):
                         sample_index,
                         mask_token_mismatches=True,
                     )
+                    if top_k:
+                        sample.teacher_topk_token_ids, sample.teacher_topk_log_probs = (
+                            _extract_teacher_response_top_k(sample, teacher_response, sample_index, top_k)
+                        )
                     break
                 raise
             logging.warning(
@@ -192,6 +215,43 @@ def _extract_teacher_response_log_probs(
         )
 
     return values
+
+
+def _extract_teacher_response_top_k(
+    sample: Sample,
+    reward: dict,
+    sample_index: int,
+    top_k: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return the teacher's top-K ``(token ids, log-probs)`` per response token."""
+    context = f"teacher response for sample {sample_index}"
+    meta_info = reward.get("meta_info") if isinstance(reward, dict) else None
+    entries = meta_info.get("input_top_logprobs") if isinstance(meta_info, dict) else None
+    if not isinstance(entries, (list, tuple)):
+        raise ValueError(f"{context} is missing list field 'meta_info.input_top_logprobs'.")
+    response_length = sample.response_length
+    if len(entries) < response_length:
+        raise ValueError(f"{context} contains {len(entries)} top-k rows, expected at least {response_length}.")
+    token_ids = np.empty((response_length, top_k), dtype=np.int32)
+    log_probs = np.empty((response_length, top_k), dtype=np.float32)
+    for position, row in enumerate(entries[-response_length:] if response_length else []):
+        if not isinstance(row, (list, tuple)) or len(row) < top_k:
+            raise ValueError(
+                f"{context} has {len(row) if isinstance(row, (list, tuple)) else 'no'} top-k entries "
+                f"at response position {position}, expected {top_k}."
+            )
+        for rank in range(top_k):
+            entry = row[rank]
+            if not isinstance(entry, (list, tuple)) or len(entry) < 2:
+                raise ValueError(f"{context} has a malformed top-k entry at response position {position}.")
+            log_probs[position, rank] = entry[0]
+            token_ids[position, rank] = entry[1]
+    if not np.isfinite(log_probs).all():
+        raise ValueError(f"{context} contains non-finite top-k log-probabilities.")
+    sorted_ids = np.sort(token_ids, axis=1)
+    if top_k > 1 and (sorted_ids[:, 1:] == sorted_ids[:, :-1]).any():
+        raise ValueError(f"{context} repeats a token inside one top-k row.")
+    return token_ids, log_probs
 
 
 def post_process_rewards(args, samples: list[Sample], **kwargs):
