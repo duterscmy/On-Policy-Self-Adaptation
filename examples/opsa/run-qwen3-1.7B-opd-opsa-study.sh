@@ -463,6 +463,9 @@ if [[ "$RUN_EVAL" == "1" ]]; then
     --eval-rm-type math
     --log-passrate
   )
+  if [[ "${SKIP_EVAL_BEFORE_TRAIN:-0}" == "1" ]]; then
+    EVAL_ARGS+=(--skip-eval-before-train)
+  fi
 fi
 
 PERF_ARGS=(

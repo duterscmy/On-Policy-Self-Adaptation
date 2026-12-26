@@ -40,9 +40,12 @@ case "$MODEL_KIND" in
 esac
 
 echo "Starting Avg@${EXPANDED_REPEAT} suite for $RUN_ID (rollout seed $ROLLOUT_SEED)"
-EVAL_SUITE="$SUITE32" N_SAMPLES_PER_EVAL_PROMPT="$EXPANDED_REPEAT" "$RUNNER"
+# Optional per-suite rollout dumps: the two runner calls share rollout ids, so
+# each suite gets its own directory under DEBUG_DUMP_DIR.
+dump_for() { [[ -z "${DEBUG_DUMP_DIR:-}" ]] || printf '%s/%s/{rollout_id}.pt' "$DEBUG_DUMP_DIR" "$1"; }
+DEBUG_DUMP="$(dump_for "$SUITE32")" EVAL_SUITE="$SUITE32" N_SAMPLES_PER_EVAL_PROMPT="$EXPANDED_REPEAT" "$RUNNER"
 
 echo "Starting MATH500 @${MATH500_REPEAT} suite for $RUN_ID (rollout seed $ROLLOUT_SEED)"
-EVAL_SUITE=math500 N_SAMPLES_PER_EVAL_PROMPT="$MATH500_REPEAT" "$RUNNER"
+DEBUG_DUMP="$(dump_for math500)" EVAL_SUITE=math500 N_SAMPLES_PER_EVAL_PROMPT="$MATH500_REPEAT" "$RUNNER"
 
 echo "EXPANDED SUITE FINISHED: $RUN_ID"
