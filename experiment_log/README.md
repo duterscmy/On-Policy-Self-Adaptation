@@ -21,7 +21,7 @@ Qwen 设置的评测解码为 T=0.7、top-p 0.8、top-k 20，non-thinking；训�
 | [07_deepseek_thinking.md](07_deepseek_thinking.md) | 10-20 至 10-29 | thinking 设置：DeepSeek-R1-Distill-1.5B 学生，DeepSeek-7B 和 Skywork 老师 |
 | [08_mbpp_plus.md](08_mbpp_plus.md) | 10-20 至 10-21 | 代码任务 MBPP+ 的迁移评测 |
 | [09_paper_table_and_open_issues.md](09_paper_table_and_open_issues.md) | 11-01 至 11-09 | arXiv v1 的主表，以及记录与论文不一致的地方 |
-| [10_td_opd.md](10_td_opd.md) | 12-03 | 与 TD-OPD（Trajectory Dropout）结合 |
+| [10_td_opd.md](10_td_opd.md) | 12-03 前后 | 与 TD-OPD（Trajectory Dropout）和 Prefix OPD 结合 |
 | [11_topk_and_highconf_bernoulli.md](11_topk_and_highconf_bernoulli.md) | 12-25 至 12-26 | Top-K forward/reverse KL、高置信 Bernoulli、T=1 重打分 |
 
 ## 原始文件
