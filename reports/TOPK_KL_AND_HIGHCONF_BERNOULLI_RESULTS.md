@@ -14,6 +14,7 @@ Vanilla 和 Bernoulli 两行取自已有结果，没有重跑；它们的 checkp
 | Vanilla OPD | 119 | 33.96 | 21.77 | 15.00 | 68.36 | 82.80 | 44.38 | 46.98 |
 | Top-K reverse KL（K=32） | 99 | 34.48 | 21.56 | 14.06 | 70.78 | 82.50 | 44.68 | 47.23 |
 | Top-K forward KL（K=32） | 79 | 39.90 | 27.81 | 14.58 | 74.84 | 84.25 | 48.28 | 50.37 |
+| Top-K forward KL，重跑到 step 39 | 39 | 38.75 | 33.54 | 19.69 | 78.44 | 87.40 | 51.56 | 54.77 |
 | Bernoulli OPD | — | 39.58 | 33.02 | 19.90 | 78.67 | 87.65 | 51.76 | 54.81 |
 
 最佳 checkpoint 上四项评测的平均长度和截断率：
@@ -104,5 +105,9 @@ Vanilla 一列来自 `results/paper-figures/high-confidence-causal/vanilla_vs_hi
 - Top-K 最佳 checkpoint 四项评测的逐条回答保存在工作区
   `results/qwen3-1.7b-opd-topk-{forward,reverse}-kl-k32-all-200-s1234-best-expanded-rollouts/`。
 - 训练中各评测点的逐条回答没有保存。
-- 进行中：forward KL 用相同 seed 重跑到 step 39 并做完整评测（训练 7380665，评测 7380666），
-  结果待补。
+**forward KL 重跑到 step 39（2026-12-26，训练 7380665，评测 7380666）。** 相同 seed 重新训练 40 步，只在 step 39 评测。
+五项平均 51.56，比同一方法 step 79 的 48.28 高 3.28，与 Bernoulli step 39 的 51.76 相差 0.20；除 AIME24 外四项都高于 step 79。
+AIME24 为 38.75（上次同一步 39.69，step 79 为 39.90），所以按 AIME24 选点会错过这个 checkpoint。
+step 39 的回答长度中位数 / 截断率：AIME24 20,956 / 26.1%，AIME25 20,369 / 20.4%，HMMT25 20,336 / 19.0%，AMC23 7,347 / 6.7%，MATH500 1,336 / 2.8%。
+第 0 步 loss 0.583、梯度范数 20.5，与原训练一致。checkpoint：`outputs/qwen3-1.7b-opd-topk-forward-kl-k32-all-40-s1234/iter_0000039`；
+40 步训练 rollout 和全部评测回答在 `results/qwen3-1.7b-opd-topk-forward-kl-k32-all-40-s1234-rollouts/`。
