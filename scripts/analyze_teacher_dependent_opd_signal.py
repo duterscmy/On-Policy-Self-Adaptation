@@ -40,6 +40,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--teacher-4b-scores", type=Path, required=True)
     parser.add_argument("--teacher-8b-rl-scores", type=Path, required=True)
     parser.add_argument("--tokenizer", type=Path, required=True)
+    parser.add_argument(
+        "--student-scores",
+        type=Path,
+        default=None,
+        help=(
+            "Optional fixed-token rescoring of the student (T=1, untruncated softmax). "
+            "When omitted, the sampler-reported rollout_log_probs are used, which include "
+            "the rollout temperature and top-p/top-k renormalization."
+        ),
+    )
+    parser.add_argument("--student-scores-label", default="student_t1")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--bootstrap-replicates", type=int, default=2000)
     return parser.parse_args()
@@ -166,13 +177,20 @@ def build_token_frame(
     source: list[Sample],
     teacher_scores: dict[str, dict[tuple[int | None, tuple[int, ...]], list[float]]],
     special_ids: set[int],
+    student_scores: dict[tuple[int | None, tuple[int, ...]], list[float]] | None = None,
 ) -> pd.DataFrame:
     pieces: list[pd.DataFrame] = []
     for sequence_number, sample in enumerate(source):
         length = int(sample.response_length)
-        student_logprob = sample.rollout_log_probs
-        if student_logprob is None or len(student_logprob) != length:
+        sampler_logprob = sample.rollout_log_probs
+        if sampler_logprob is None or len(sampler_logprob) != length:
             raise ValueError(f"Sample {sample.index}: missing/aligned rollout_log_probs")
+        if student_scores is None:
+            student_logprob = sampler_logprob
+        else:
+            student_logprob = student_scores.get(sample_key(sample))
+            if student_logprob is None or len(student_logprob) != length:
+                raise ValueError(f"Sample {sample.index}: missing/aligned student rescoring")
         response_tokens = np.asarray(sample.tokens[-length:], dtype=np.int64)
         keep = np.asarray([int(token) not in special_ids for token in response_tokens], dtype=bool)
         if sample.loss_mask is not None:
@@ -198,6 +216,7 @@ def build_token_frame(
             "relative_position": ((np.arange(length, dtype=float) + 0.5) / max(length, 1))[keep],
             "token_id": response_tokens[keep],
             "student_logprob": np.asarray(student_logprob, dtype=float)[keep],
+            "sampler_logprob": np.asarray(sampler_logprob, dtype=float)[keep],
         }
         for teacher_key, lookup in teacher_scores.items():
             values = lookup.get(key)
@@ -558,7 +577,10 @@ def main() -> None:
         "teacher4b": score_lookup(args.teacher_4b_scores, "teacher4b"),
         "teacher8b_rl": score_lookup(args.teacher_8b_rl_scores, "teacher8b_rl"),
     }
-    frame = build_token_frame(source, teacher_scores, special_ids)
+    student_scores = (
+        score_lookup(args.student_scores, args.student_scores_label) if args.student_scores else None
+    )
+    frame = build_token_frame(source, teacher_scores, special_ids, student_scores)
     scale_summary = {teacher_key: add_teacher_signals(frame, teacher_key) for teacher_key in TEACHERS}
 
     probability_rows: list[dict[str, Any]] = []
@@ -587,6 +609,14 @@ def main() -> None:
     summary: dict[str, Any] = {
         "source_dump": str(args.source_dump),
         "fixed_trajectory": True,
+        "student_probability_source": (
+            f"fixed-token rescoring ({args.student_scores})"
+            if args.student_scores
+            else "sampler rollout_log_probs (rollout temperature/top-p/top-k applied)"
+        ),
+        "student_high_conf_token_share_percent": float(100.0 * (frame["student_prob"] >= 0.9).mean()),
+        "mean_student_prob": float(frame["student_prob"].mean()),
+        "mean_sampler_prob": float(np.exp(frame["sampler_logprob"].clip(lower=-80.0, upper=0.0)).mean()),
         "num_sequences": len(sequence),
         "num_tokens": len(frame),
         "correct_sequences": int(sequence["correct"].sum()),
@@ -596,6 +626,7 @@ def main() -> None:
     }
     for teacher_key in TEACHERS:
         item = dict(scale_summary[teacher_key])
+        item["mean_abs_probability_gap"] = float(frame[f"{teacher_key}_abs_gap"].mean())
         high_bin = probability.loc[
             (probability["teacher_key"] == teacher_key) & (probability["bin"] == "0.9-1.0")
         ].iloc[0]
