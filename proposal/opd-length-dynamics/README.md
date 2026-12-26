@@ -147,7 +147,7 @@ Avg@32 从 39.69% 变为 36.88%，step 79 回到 39.90%，pass@32 维持在 76.7
 
 ## 复现信息
 
-- 代码：本仓库 `opsa-port` 分支，Top-K 目标见 `slime/backends/megatron_utils/opd.py`。
+- 代码：本仓库 `bernoulli_opd` 分支，Top-K 目标见 `slime/backends/megatron_utils/opd.py`。
 - 提交脚本：`examples/opsa/submit-qwen3-1.7B-opd-topk-kl.sh`、
   `examples/opsa/run-qwen3-1.7B-opd-highconf-p0p9-validnorm-bernoulli.sh`。
 - 共同设置：seed 1234、rollout_seed 42、lr 1e-6、每步 64 条 rollout、训练长度上限 12,000、

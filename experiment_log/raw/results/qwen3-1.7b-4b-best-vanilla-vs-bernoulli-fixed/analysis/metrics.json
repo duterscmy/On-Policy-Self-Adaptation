@@ -1,0 +1,663 @@
+{
+  "data": {
+    "source": "<WORKSPACE>/results/opd-fixed-probe-s5678/generated_base/rollout_data/eval_0.pt",
+    "vanilla_scores": "<WORKSPACE>/results/qwen3-1.7b-4b-best-vanilla-vs-bernoulli-fixed/fixed_base_scored_by_vanilla_step119.pt",
+    "bernoulli_scores": "<WORKSPACE>/results/qwen3-1.7b-4b-best-vanilla-vs-bernoulli-fixed/fixed_base_scored_by_bernoulli_step39.pt",
+    "fixed_rollouts_reused": true,
+    "dataset": "AIME24",
+    "generation_model": "untrained Qwen3-1.7B",
+    "teacher": "Qwen3-4B-Instruct-2507",
+    "vanilla_checkpoint": "seed 1234, step 119 (AIME24-best)",
+    "bernoulli_checkpoint": "seed 1234, step 39 (AIME24-best)",
+    "num_samples": 120,
+    "samples_with_answer_marker": 114,
+    "eos_token_count": 113
+  },
+  "definitions": {
+    "vanilla_gradient_proxy": "|log pT - log p0| * (1 - p0)",
+    "bernoulli_gradient_proxy": "|pT - p0|",
+    "direction_agreement": "sign(p_trained-p0) == sign(pT-p0)",
+    "gap_reduction": "|pT-p0| - |pT-p_trained|",
+    "gap_shrink": "|pT-p_trained| < |pT-p0|"
+  },
+  "analyses": {
+    "all_non_eos": {
+      "token_count": 616375,
+      "bins": [
+        {
+          "probability_bin": "0.0-0.1",
+          "count": 627,
+          "token_share_percent": 0.1017237882782397,
+          "mean_absolute_teacher_gap": 0.0796059645604338,
+          "vanilla_gradient_mass_percent": 2.3056107050227888,
+          "bernoulli_gradient_mass_percent": 0.1492903429001988,
+          "vanilla": {
+            "count": 627,
+            "direction_agreement_percent": 71.29186602870813,
+            "gap_shrink_percent": 63.47687400318979,
+            "mean_gap_reduction": 0.016239267008581346,
+            "mean_absolute_update": 0.05368453766282301,
+            "mean_teacher_gap_after": 0.06336669755185245
+          },
+          "bernoulli": {
+            "count": 627,
+            "direction_agreement_percent": 68.2615629984051,
+            "gap_shrink_percent": 65.55023923444976,
+            "mean_gap_reduction": 0.012716514285978895,
+            "mean_absolute_update": 0.030169395865124717,
+            "mean_teacher_gap_after": 0.0668894502744549
+          }
+        },
+        {
+          "probability_bin": "0.1-0.2",
+          "count": 3991,
+          "token_share_percent": 0.6474954370310282,
+          "mean_absolute_teacher_gap": 0.1418862840544936,
+          "vanilla_gradient_mass_percent": 13.022909437333443,
+          "bernoulli_gradient_mass_percent": 1.6937164611616724,
+          "vanilla": {
+            "count": 3991,
+            "direction_agreement_percent": 69.63167126033575,
+            "gap_shrink_percent": 62.214983713355046,
+            "mean_gap_reduction": 0.028317917307735772,
+            "mean_absolute_update": 0.10427541435957223,
+            "mean_teacher_gap_after": 0.11356836674675783
+          },
+          "bernoulli": {
+            "count": 3991,
+            "direction_agreement_percent": 69.73189676772739,
+            "gap_shrink_percent": 65.44725632673516,
+            "mean_gap_reduction": 0.024942373938378545,
+            "mean_absolute_update": 0.06016213766797909,
+            "mean_teacher_gap_after": 0.11694391011611506
+          }
+        },
+        {
+          "probability_bin": "0.2-0.3",
+          "count": 6471,
+          "token_share_percent": 1.049847901034273,
+          "mean_absolute_teacher_gap": 0.20324433200229944,
+          "vanilla_gradient_mass_percent": 17.15555200513379,
+          "bernoulli_gradient_mass_percent": 3.9337649698608455,
+          "vanilla": {
+            "count": 6471,
+            "direction_agreement_percent": 69.463761397002,
+            "gap_shrink_percent": 62.525112038324835,
+            "mean_gap_reduction": 0.041755325787980024,
+            "mean_absolute_update": 0.15066438707982416,
+            "mean_teacher_gap_after": 0.16148900621431944
+          },
+          "bernoulli": {
+            "count": 6471,
+            "direction_agreement_percent": 69.7882861999691,
+            "gap_shrink_percent": 65.73945294390357,
+            "mean_gap_reduction": 0.039589268408679656,
+            "mean_absolute_update": 0.09071478530780626,
+            "mean_teacher_gap_after": 0.16365506359361975
+          }
+        },
+        {
+          "probability_bin": "0.3-0.4",
+          "count": 8359,
+          "token_share_percent": 1.3561549381464206,
+          "mean_absolute_teacher_gap": 0.2525000239725717,
+          "vanilla_gradient_mass_percent": 18.28509288902735,
+          "bernoulli_gradient_mass_percent": 6.31297856477587,
+          "vanilla": {
+            "count": 8359,
+            "direction_agreement_percent": 68.14212226342865,
+            "gap_shrink_percent": 61.15564062686924,
+            "mean_gap_reduction": 0.052320059710225575,
+            "mean_absolute_update": 0.18165361881494338,
+            "mean_teacher_gap_after": 0.2001799642623461
+          },
+          "bernoulli": {
+            "count": 8359,
+            "direction_agreement_percent": 69.75714798420864,
+            "gap_shrink_percent": 64.8642182079196,
+            "mean_gap_reduction": 0.05159644080195734,
+            "mean_absolute_update": 0.12240727448206556,
+            "mean_teacher_gap_after": 0.20090358317061438
+          }
+        },
+        {
+          "probability_bin": "0.4-0.5",
+          "count": 9328,
+          "token_share_percent": 1.513364429121882,
+          "mean_absolute_teacher_gap": 0.2890226135570065,
+          "vanilla_gradient_mass_percent": 15.737620389710518,
+          "bernoulli_gradient_mass_percent": 8.06378476284844,
+          "vanilla": {
+            "count": 9328,
+            "direction_agreement_percent": 68.06389365351629,
+            "gap_shrink_percent": 61.20283018867924,
+            "mean_gap_reduction": 0.06322498691648569,
+            "mean_absolute_update": 0.20260920573917102,
+            "mean_teacher_gap_after": 0.22579762664052083
+          },
+          "bernoulli": {
+            "count": 9328,
+            "direction_agreement_percent": 70.46526586620926,
+            "gap_shrink_percent": 65.42667238421956,
+            "mean_gap_reduction": 0.06535949102230075,
+            "mean_absolute_update": 0.1509359544774013,
+            "mean_teacher_gap_after": 0.22366312253470583
+          }
+        },
+        {
+          "probability_bin": "0.5-0.6",
+          "count": 9356,
+          "token_share_percent": 1.517907118231596,
+          "mean_absolute_teacher_gap": 0.30549928238760893,
+          "vanilla_gradient_mass_percent": 11.446344573122046,
+          "bernoulli_gradient_mass_percent": 8.549071973532818,
+          "vanilla": {
+            "count": 9356,
+            "direction_agreement_percent": 67.58230012825994,
+            "gap_shrink_percent": 60.36767849508337,
+            "mean_gap_reduction": 0.06776155660514753,
+            "mean_absolute_update": 0.20197946901134592,
+            "mean_teacher_gap_after": 0.23773772578246144
+          },
+          "bernoulli": {
+            "count": 9356,
+            "direction_agreement_percent": 70.90637024369389,
+            "gap_shrink_percent": 64.51474989311671,
+            "mean_gap_reduction": 0.07440652633473994,
+            "mean_absolute_update": 0.18071754820996713,
+            "mean_teacher_gap_after": 0.231092756052869
+          }
+        },
+        {
+          "probability_bin": "0.6-0.7",
+          "count": 11176,
+          "token_share_percent": 1.8131819103630096,
+          "mean_absolute_teacher_gap": 0.3171361071676794,
+          "vanilla_gradient_mass_percent": 9.208014853419433,
+          "bernoulli_gradient_mass_percent": 10.601093131667474,
+          "vanilla": {
+            "count": 11176,
+            "direction_agreement_percent": 66.41016463851109,
+            "gap_shrink_percent": 59.681460272011456,
+            "mean_gap_reduction": 0.06782185870713918,
+            "mean_absolute_update": 0.19751131832584734,
+            "mean_teacher_gap_after": 0.24931424846054023
+          },
+          "bernoulli": {
+            "count": 11176,
+            "direction_agreement_percent": 68.02075876879026,
+            "gap_shrink_percent": 60.39727988546886,
+            "mean_gap_reduction": 0.06721777500899766,
+            "mean_absolute_update": 0.2063305389599921,
+            "mean_teacher_gap_after": 0.24991833215868176
+          }
+        },
+        {
+          "probability_bin": "0.7-0.8",
+          "count": 13643,
+          "token_share_percent": 2.2134252687081726,
+          "mean_absolute_teacher_gap": 0.31278075437584196,
+          "vanilla_gradient_mass_percent": 6.837437686880378,
+          "bernoulli_gradient_mass_percent": 12.763461352796833,
+          "vanilla": {
+            "count": 13643,
+            "direction_agreement_percent": 65.55237885785499,
+            "gap_shrink_percent": 58.733416404016715,
+            "mean_gap_reduction": 0.06017875385734705,
+            "mean_absolute_update": 0.17366241609498217,
+            "mean_teacher_gap_after": 0.2526020005184949
+          },
+          "bernoulli": {
+            "count": 13643,
+            "direction_agreement_percent": 65.91408884327811,
+            "gap_shrink_percent": 57.09887854577439,
+            "mean_gap_reduction": 0.060681325271715575,
+            "mean_absolute_update": 0.22192451732346594,
+            "mean_teacher_gap_after": 0.2520994291041264
+          }
+        },
+        {
+          "probability_bin": "0.8-0.9",
+          "count": 17502,
+          "token_share_percent": 2.8395051713648347,
+          "mean_absolute_teacher_gap": 0.2786952532685928,
+          "vanilla_gradient_mass_percent": 4.157481953466422,
+          "bernoulli_gradient_mass_percent": 14.58934576741184,
+          "vanilla": {
+            "count": 17502,
+            "direction_agreement_percent": 65.36351165980795,
+            "gap_shrink_percent": 58.536167295166265,
+            "mean_gap_reduction": 0.050415957994415776,
+            "mean_absolute_update": 0.13441359194951497,
+            "mean_teacher_gap_after": 0.228279295274177
+          },
+          "bernoulli": {
+            "count": 17502,
+            "direction_agreement_percent": 63.310092582009375,
+            "gap_shrink_percent": 52.05690778196777,
+            "mean_gap_reduction": 0.04073461445700603,
+            "mean_absolute_update": 0.2259740527232222,
+            "mean_teacher_gap_after": 0.23796063881158674
+          }
+        },
+        {
+          "probability_bin": "0.9-1.0",
+          "count": 535922,
+          "token_share_percent": 86.94739403772054,
+          "mean_absolute_teacher_gap": 0.020801322062523706,
+          "vanilla_gradient_mass_percent": 1.8439355068838332,
+          "bernoulli_gradient_mass_percent": 33.343492673044004,
+          "vanilla": {
+            "count": 535922,
+            "direction_agreement_percent": 62.469147462536206,
+            "gap_shrink_percent": 34.43075671459653,
+            "mean_gap_reduction": 0.0014490400991839058,
+            "mean_absolute_update": 0.006715416081447737,
+            "mean_teacher_gap_after": 0.019352281963339803
+          },
+          "bernoulli": {
+            "count": 535922,
+            "direction_agreement_percent": 34.42795528973314,
+            "gap_shrink_percent": 7.735827228589235,
+            "mean_gap_reduction": -0.002320117346666986,
+            "mean_absolute_update": 0.021333031968441583,
+            "mean_teacher_gap_after": 0.023121439409190682
+          }
+        }
+      ],
+      "subsets": {
+        "all": {
+          "count": 616375,
+          "token_share_percent": 100.0,
+          "mean_absolute_teacher_gap": 0.054242090461564856,
+          "vanilla": {
+            "count": 616375,
+            "direction_agreement_percent": 63.382443448007336,
+            "gap_shrink_percent": 37.776678158588524,
+            "mean_gap_reduction": 0.00858637861508978,
+            "mean_absolute_update": 0.02798780378080226,
+            "mean_teacher_gap_after": 0.045655711846475086
+          },
+          "bernoulli": {
+            "count": 616375,
+            "direction_agreement_percent": 40.74408255721396,
+            "gap_shrink_percent": 14.592902048266073,
+            "mean_gap_reduction": 0.005109636720785207,
+            "mean_absolute_update": 0.041678313320290886,
+            "mean_teacher_gap_after": 0.049132453740779666
+          }
+        },
+        "p0_gt_0.5": {
+          "count": 587599,
+          "token_share_percent": 95.33141350638816,
+          "mean_absolute_teacher_gap": 0.04543139572526979,
+          "vanilla": {
+            "count": 587599,
+            "direction_agreement_percent": 62.968950120359914,
+            "gap_shrink_percent": 36.60625698818412,
+            "mean_gap_reduction": 0.006589401139616703,
+            "mean_absolute_update": 0.02113316845666128,
+            "mean_teacher_gap_after": 0.03884199458565311
+          },
+          "bernoulli": {
+            "count": 587599,
+            "direction_agreement_percent": 38.61365312437435,
+            "gap_shrink_percent": 12.107746949875681,
+            "mean_gap_reduction": 0.0029693446179051624,
+            "mean_absolute_update": 0.03814216617738688,
+            "mean_teacher_gap_after": 0.042462051107364625
+          }
+        },
+        "p0_gt_0.9": {
+          "count": 535922,
+          "token_share_percent": 86.94739403772054,
+          "mean_absolute_teacher_gap": 0.020801322062523706,
+          "vanilla": {
+            "count": 535922,
+            "direction_agreement_percent": 62.469147462536206,
+            "gap_shrink_percent": 34.43075671459653,
+            "mean_gap_reduction": 0.0014490400991839058,
+            "mean_absolute_update": 0.006715416081447737,
+            "mean_teacher_gap_after": 0.019352281963339803
+          },
+          "bernoulli": {
+            "count": 535922,
+            "direction_agreement_percent": 34.42795528973314,
+            "gap_shrink_percent": 7.735827228589235,
+            "mean_gap_reduction": -0.002320117346666986,
+            "mean_absolute_update": 0.021333031968441583,
+            "mean_teacher_gap_after": 0.023121439409190682
+          }
+        }
+      }
+    },
+    "pre_answer_non_eos": {
+      "token_count": 577847,
+      "bins": [
+        {
+          "probability_bin": "0.0-0.1",
+          "count": 608,
+          "token_share_percent": 0.10521816328543715,
+          "mean_absolute_teacher_gap": 0.07809426076972596,
+          "vanilla_gradient_mass_percent": 2.3020581624411514,
+          "bernoulli_gradient_mass_percent": 0.14737424999043916,
+          "vanilla": {
+            "count": 608,
+            "direction_agreement_percent": 70.5592105263158,
+            "gap_shrink_percent": 63.1578947368421,
+            "mean_gap_reduction": 0.015109626928851696,
+            "mean_absolute_update": 0.05253246816313101,
+            "mean_teacher_gap_after": 0.06298463384087427
+          },
+          "bernoulli": {
+            "count": 608,
+            "direction_agreement_percent": 67.76315789473684,
+            "gap_shrink_percent": 65.13157894736842,
+            "mean_gap_reduction": 0.011947084341197605,
+            "mean_absolute_update": 0.029742929272008747,
+            "mean_teacher_gap_after": 0.06614717642852837
+          }
+        },
+        {
+          "probability_bin": "0.1-0.2",
+          "count": 3848,
+          "token_share_percent": 0.665920217635464,
+          "mean_absolute_teacher_gap": 0.14105134650881232,
+          "vanilla_gradient_mass_percent": 12.911386436966152,
+          "bernoulli_gradient_mass_percent": 1.6846559109520214,
+          "vanilla": {
+            "count": 3848,
+            "direction_agreement_percent": 69.25675675675676,
+            "gap_shrink_percent": 61.74636174636175,
+            "mean_gap_reduction": 0.027104132059767364,
+            "mean_absolute_update": 0.10369904655540646,
+            "mean_teacher_gap_after": 0.11394721444904493
+          },
+          "bernoulli": {
+            "count": 3848,
+            "direction_agreement_percent": 69.43866943866944,
+            "gap_shrink_percent": 65.17671517671518,
+            "mean_gap_reduction": 0.024328983811797655,
+            "mean_absolute_update": 0.05952531770885683,
+            "mean_teacher_gap_after": 0.11672236269701465
+          }
+        },
+        {
+          "probability_bin": "0.2-0.3",
+          "count": 6278,
+          "token_share_percent": 1.0864467583979842,
+          "mean_absolute_teacher_gap": 0.20312231527196037,
+          "vanilla_gradient_mass_percent": 17.20352786422049,
+          "bernoulli_gradient_mass_percent": 3.958018865400308,
+          "vanilla": {
+            "count": 6278,
+            "direction_agreement_percent": 69.16215355208665,
+            "gap_shrink_percent": 62.13762344695763,
+            "mean_gap_reduction": 0.040535543589715145,
+            "mean_absolute_update": 0.1501479563010426,
+            "mean_teacher_gap_after": 0.1625867716822452
+          },
+          "bernoulli": {
+            "count": 6278,
+            "direction_agreement_percent": 69.62408410321758,
+            "gap_shrink_percent": 65.57820962089838,
+            "mean_gap_reduction": 0.03889295745594831,
+            "mean_absolute_update": 0.09015099457109964,
+            "mean_teacher_gap_after": 0.16422935781601206
+          }
+        },
+        {
+          "probability_bin": "0.3-0.4",
+          "count": 8117,
+          "token_share_percent": 1.4046970910985088,
+          "mean_absolute_teacher_gap": 0.2523459481141333,
+          "vanilla_gradient_mass_percent": 18.29341750609261,
+          "bernoulli_gradient_mass_percent": 6.357564750090492,
+          "vanilla": {
+            "count": 8117,
+            "direction_agreement_percent": 68.0054207219416,
+            "gap_shrink_percent": 60.98312184304546,
+            "mean_gap_reduction": 0.051287819963520415,
+            "mean_absolute_update": 0.181464897606323,
+            "mean_teacher_gap_after": 0.20105812815061289
+          },
+          "bernoulli": {
+            "count": 8117,
+            "direction_agreement_percent": 69.63163730442281,
+            "gap_shrink_percent": 64.67906862141186,
+            "mean_gap_reduction": 0.05066306138415975,
+            "mean_absolute_update": 0.12161270570310362,
+            "mean_teacher_gap_after": 0.20168288672997356
+          }
+        },
+        {
+          "probability_bin": "0.4-0.5",
+          "count": 9080,
+          "token_share_percent": 1.571350201696989,
+          "mean_absolute_teacher_gap": 0.2887595842234127,
+          "vanilla_gradient_mass_percent": 15.849482191151091,
+          "bernoulli_gradient_mass_percent": 8.13806523208565,
+          "vanilla": {
+            "count": 9080,
+            "direction_agreement_percent": 68.07268722466961,
+            "gap_shrink_percent": 61.16740088105727,
+            "mean_gap_reduction": 0.06232901867634782,
+            "mean_absolute_update": 0.2021195347793304,
+            "mean_teacher_gap_after": 0.22643056554706492
+          },
+          "bernoulli": {
+            "count": 9080,
+            "direction_agreement_percent": 70.35242290748899,
+            "gap_shrink_percent": 65.23127753303964,
+            "mean_gap_reduction": 0.06433411667423669,
+            "mean_absolute_update": 0.15001495318500532,
+            "mean_teacher_gap_after": 0.22442546754917603
+          }
+        },
+        {
+          "probability_bin": "0.5-0.6",
+          "count": 9078,
+          "token_share_percent": 1.5710040893177606,
+          "mean_absolute_teacher_gap": 0.3051286762303116,
+          "vanilla_gradient_mass_percent": 11.410802084555776,
+          "bernoulli_gradient_mass_percent": 8.597498597742321,
+          "vanilla": {
+            "count": 9078,
+            "direction_agreement_percent": 67.43776162150253,
+            "gap_shrink_percent": 60.24454725710509,
+            "mean_gap_reduction": 0.06631501011902376,
+            "mean_absolute_update": 0.2011582216663152,
+            "mean_teacher_gap_after": 0.23881366611128788
+          },
+          "bernoulli": {
+            "count": 9078,
+            "direction_agreement_percent": 70.75346992729676,
+            "gap_shrink_percent": 64.32033487552324,
+            "mean_gap_reduction": 0.07320923807512528,
+            "mean_absolute_update": 0.18003477731969736,
+            "mean_teacher_gap_after": 0.2319194381551863
+          }
+        },
+        {
+          "probability_bin": "0.6-0.7",
+          "count": 10859,
+          "token_share_percent": 1.879217163020661,
+          "mean_absolute_teacher_gap": 0.31670242867597387,
+          "vanilla_gradient_mass_percent": 9.223603505959378,
+          "bernoulli_gradient_mass_percent": 10.674318013154314,
+          "vanilla": {
+            "count": 10859,
+            "direction_agreement_percent": 66.21235841237683,
+            "gap_shrink_percent": 59.40694354912976,
+            "mean_gap_reduction": 0.0665646596013343,
+            "mean_absolute_update": 0.19599290269507857,
+            "mean_teacher_gap_after": 0.2501377690746396
+          },
+          "bernoulli": {
+            "count": 10859,
+            "direction_agreement_percent": 68.02652177916936,
+            "gap_shrink_percent": 60.32783865917672,
+            "mean_gap_reduction": 0.06658225037104422,
+            "mean_absolute_update": 0.20516920336404537,
+            "mean_teacher_gap_after": 0.25012017830492966
+          }
+        },
+        {
+          "probability_bin": "0.7-0.8",
+          "count": 13205,
+          "token_share_percent": 2.285206983855588,
+          "mean_absolute_teacher_gap": 0.31241661288902967,
+          "vanilla_gradient_mass_percent": 6.824208816341141,
+          "bernoulli_gradient_mass_percent": 12.804759782805066,
+          "vanilla": {
+            "count": 13205,
+            "direction_agreement_percent": 65.40937665682041,
+            "gap_shrink_percent": 58.515713744793636,
+            "mean_gap_reduction": 0.058635022006664324,
+            "mean_absolute_update": 0.1723685091268,
+            "mean_teacher_gap_after": 0.25378159088236535
+          },
+          "bernoulli": {
+            "count": 13205,
+            "direction_agreement_percent": 65.87397758255074,
+            "gap_shrink_percent": 57.001135933358576,
+            "mean_gap_reduction": 0.05964485444119544,
+            "mean_absolute_update": 0.22103646625191875,
+            "mean_teacher_gap_after": 0.2527717584478342
+          }
+        },
+        {
+          "probability_bin": "0.8-0.9",
+          "count": 16976,
+          "token_share_percent": 2.9378018748907584,
+          "mean_absolute_teacher_gap": 0.2779182451677091,
+          "vanilla_gradient_mass_percent": 4.161619269752283,
+          "bernoulli_gradient_mass_percent": 14.643717288529439,
+          "vanilla": {
+            "count": 16976,
+            "direction_agreement_percent": 65.24454920447849,
+            "gap_shrink_percent": 58.40009425070688,
+            "mean_gap_reduction": 0.04933823955574053,
+            "mean_absolute_update": 0.13265997571570534,
+            "mean_teacher_gap_after": 0.22858000561196856
+          },
+          "bernoulli": {
+            "count": 16976,
+            "direction_agreement_percent": 63.27480556210229,
+            "gap_shrink_percent": 52.014608859566444,
+            "mean_gap_reduction": 0.0397765310699962,
+            "mean_absolute_update": 0.22428430317220038,
+            "mean_teacher_gap_after": 0.2381417140977129
+          }
+        },
+        {
+          "probability_bin": "0.9-1.0",
+          "count": 499798,
+          "token_share_percent": 86.49313745680085,
+          "mean_absolute_teacher_gap": 0.021268747003767678,
+          "vanilla_gradient_mass_percent": 1.8198941625199363,
+          "bernoulli_gradient_mass_percent": 32.99402730924995,
+          "vanilla": {
+            "count": 499798,
+            "direction_agreement_percent": 61.56011379953568,
+            "gap_shrink_percent": 34.069564103897974,
+            "mean_gap_reduction": 0.0012414117839197052,
+            "mean_absolute_update": 0.006639091098197606,
+            "mean_teacher_gap_after": 0.020027335219847973
+          },
+          "bernoulli": {
+            "count": 499798,
+            "direction_agreement_percent": 34.68777292576419,
+            "gap_shrink_percent": 7.719718766381618,
+            "mean_gap_reduction": -0.0026286543072440707,
+            "mean_absolute_update": 0.02159500166091276,
+            "mean_teacher_gap_after": 0.02389740131101175
+          }
+        }
+      ],
+      "subsets": {
+        "all": {
+          "count": 577847,
+          "token_share_percent": 100.0,
+          "mean_absolute_teacher_gap": 0.055755565723710945,
+          "vanilla": {
+            "count": 577847,
+            "direction_agreement_percent": 62.654177379429896,
+            "gap_shrink_percent": 37.554058427230736,
+            "mean_gap_reduction": 0.008492466116060537,
+            "mean_absolute_update": 0.028524100880046137,
+            "mean_teacher_gap_after": 0.0472630996076504
+          },
+          "bernoulli": {
+            "count": 577847,
+            "direction_agreement_percent": 41.12717111006312,
+            "gap_shrink_percent": 14.80045756056534,
+            "mean_gap_reduction": 0.004979013893758051,
+            "mean_absolute_update": 0.04247497135061267,
+            "mean_teacher_gap_after": 0.0507765518299529
+          }
+        },
+        "p0_gt_0.5": {
+          "count": 549916,
+          "token_share_percent": 95.16636756788562,
+          "mean_absolute_teacher_gap": 0.04670260278654723,
+          "vanilla": {
+            "count": 549916,
+            "direction_agreement_percent": 62.18399784018519,
+            "gap_shrink_percent": 36.340095578233765,
+            "mean_gap_reduction": 0.006468496729586226,
+            "mean_absolute_update": 0.021459218553595165,
+            "mean_teacher_gap_after": 0.04023410605696102
+          },
+          "bernoulli": {
+            "count": 549916,
+            "direction_agreement_percent": 38.96707156209791,
+            "gap_shrink_percent": 12.243688126913929,
+            "mean_gap_reduction": 0.0027943734114181545,
+            "mean_absolute_update": 0.03888169028627484,
+            "mean_teacher_gap_after": 0.043908229375129094
+          }
+        },
+        "p0_gt_0.9": {
+          "count": 499798,
+          "token_share_percent": 86.49313745680085,
+          "mean_absolute_teacher_gap": 0.021268747003767678,
+          "vanilla": {
+            "count": 499798,
+            "direction_agreement_percent": 61.56011379953568,
+            "gap_shrink_percent": 34.069564103897974,
+            "mean_gap_reduction": 0.0012414117839197052,
+            "mean_absolute_update": 0.006639091098197606,
+            "mean_teacher_gap_after": 0.020027335219847973
+          },
+          "bernoulli": {
+            "count": 499798,
+            "direction_agreement_percent": 34.68777292576419,
+            "gap_shrink_percent": 7.719718766381618,
+            "mean_gap_reduction": -0.0026286543072440707,
+            "mean_absolute_update": 0.02159500166091276,
+            "mean_teacher_gap_after": 0.02389740131101175
+          }
+        }
+      }
+    }
+  },
+  "eos_probability_control": {
+    "vanilla": {
+      "q1": 4.413642513009425e-11,
+      "q2": 1.797652780406628e-10,
+      "q3": 2.5325371829070794e-10,
+      "q4": 0.00035651093835925546,
+      "last_128": 0.003576130741044346,
+      "last_token": 0.45763676274267007
+    },
+    "bernoulli": {
+      "q1": 7.225113527409017e-11,
+      "q2": 1.2283825800330727e-09,
+      "q3": 7.572345298382106e-10,
+      "q4": 0.0002918723582790797,
+      "last_128": 0.002927745295415651,
+      "last_token": 0.3733420532887541
+    }
+  }
+}

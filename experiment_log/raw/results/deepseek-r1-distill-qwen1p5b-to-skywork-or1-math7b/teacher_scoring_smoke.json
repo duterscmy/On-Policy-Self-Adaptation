@@ -1,0 +1,14 @@
+{
+  "student": "<WORKSPACE>/models/DeepSeek-R1-Distill-Qwen-1.5B",
+  "teacher": "<WORKSPACE>/models/Skywork-OR1-Math-7B",
+  "server_url": "http://127.0.0.1:36396",
+  "teacher_cuda_graph_disabled": true,
+  "teacher_mem_fraction_static": 0.25,
+  "prompt_tokens": 20,
+  "response_tokens": 16,
+  "all_returned_token_ids_match": true,
+  "all_logprobs_finite": true,
+  "response_logprob_min": -17.687551498413086,
+  "response_logprob_max": -0.00021109737281221896,
+  "response_logprob_mean": -4.4898741898441585
+}

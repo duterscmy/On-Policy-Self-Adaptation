@@ -1,0 +1,121 @@
+{
+  "method": "bernoulli-s1234-aime24-maxlen38912",
+  "step": 39,
+  "max_response_len": 38912,
+  "sample_count": 960,
+  "all": {
+    "count": 960,
+    "extractable_by_eval_rm": 822,
+    "extractable_by_eval_rm_ratio": 0.85625,
+    "unextractable_by_eval_rm": 138,
+    "unextractable_by_eval_rm_ratio": 0.14375,
+    "has_answer_line": 213,
+    "has_answer_line_ratio": 0.221875,
+    "correct": 388,
+    "accuracy": 0.4041666666666667
+  },
+  "truncated": {
+    "count": 177,
+    "extractable_by_eval_rm": 39,
+    "extractable_by_eval_rm_ratio": 0.22033898305084745,
+    "unextractable_by_eval_rm": 138,
+    "unextractable_by_eval_rm_ratio": 0.7796610169491526,
+    "has_answer_line": 9,
+    "has_answer_line_ratio": 0.05084745762711865,
+    "correct": 1,
+    "accuracy": 0.005649717514124294
+  },
+  "not_truncated": {
+    "count": 783,
+    "extractable_by_eval_rm": 783,
+    "extractable_by_eval_rm_ratio": 1.0,
+    "unextractable_by_eval_rm": 0,
+    "unextractable_by_eval_rm_ratio": 0.0,
+    "has_answer_line": 204,
+    "has_answer_line_ratio": 0.26053639846743293,
+    "correct": 387,
+    "accuracy": 0.4942528735632184
+  },
+  "truncated_unextractable_examples": [
+    {
+      "index": 3,
+      "group_index": null,
+      "label": "73",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{22"
+    },
+    {
+      "index": 18,
+      "group_index": null,
+      "label": "73",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "\nThe number of people who own **exactly one** of A, B, C is $ w $\n\nThe number who own **exactly two** is $ z $\n\nThe number who own **exactly three** is $ y $\n\nThe number who own **exactly four** is $ x $\n\nSo, the total number of people who own **at least one** of A, B, C is:\n\n$$\nw + 437 + 234 + x\n$$\n\nBut we don't know $ w $ or $ x $\n\nHowever, we can use the fact that:\n\nThe number of people who own **exactly one** of A, B, C is $ w $\n\nThe number who own **exactly two** is $ z $\n\nThe number who own **exactly three** is $ y $\n\nThe number who own **exactly four** is $ x $\n\nSo, the total number of people who own **at least one** of A, B, C is:\n\n$$\nw + 437 + 234 + x\n$$\n\nBut we don't know $ w $ or $ x $\n\nHowever, we can use the fact that:\n\nThe number of people who own **exactly one** of A, B, C is $ w $\n\nThe number who own **exactly two** is $ z $\n\nThe number who own **exactly three** is $ y $\n\nThe number who own **exactly four** is $ x $\n\nSo, the total number of people who own **at least one"
+    },
+    {
+      "index": 23,
+      "group_index": null,
+      "label": "73",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{227}\n\n**Final Answer**\n\\boxed{"
+    },
+    {
+      "index": 26,
+      "group_index": null,
+      "label": "73",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "xed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12}\n$$\n\nBut I'm not sure.\n\nActually, the correct answer is:\n\n$$\n\\boxed{12"
+    },
+    {
+      "index": 62,
+      "group_index": null,
+      "label": "236",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": " 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "
+    },
+    {
+      "index": 65,
+      "group_index": null,
+      "label": "45",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "ed by reading top to bottom are the three single-digit numbers in the top row and the three single-digit numbers in the bottom row, and the sum is 99.\n\nBut this is not possible.\n\nI think the problem is miswritten, and the correct interpretation is:\n\n- The sum of the two numbers formed by reading left to right is 999.\n- The sum of the three numbers formed by reading top to bottom is 99.\n\nWhere the three numbers formed by reading top to bottom are the three single-digit numbers in the top row and the three single-digit numbers in the bottom row, and the sum is 99.\n\nBut this is not possible.\n\nGiven that, I think the problem is miswritten, and the correct interpretation is:\n\n- The sum of the two numbers formed by reading left to right is 999.\n- The sum of the three numbers formed by reading top to bottom is 99.\n\nWhere the three numbers formed by reading top to bottom are the three single-digit numbers in the top row and the three single-digit numbers in the bottom row, and the sum is 99.\n\n"
+    },
+    {
+      "index": 69,
+      "group_index": null,
+      "label": "45",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "lid, I will proceed to solve the problem with the following assumption:\n\nThe three numbers formed by reading top to bottom are:\n\n- 9 (from the top row: 008 = 8 → no)\n- 9 (from the bottom row: 991 = 991 → no)\n- 81 (from the bottom row: 991 = 991 → no)\n\nBut this is not possible.\n\nThus, I must conclude that the problem is misworded.\n\nBut since the example is given, and the problem says it is valid, I will proceed to solve the problem with the following assumption:\n\nThe three numbers formed by reading top to bottom are:\n\n- 9 (from the top row: 008 = 8 → no)\n- 9 (from the bottom row: 991 = 991 → no)\n- 81 (from the bottom row: 991 = 991 → no)\n\nBut this is not possible.\n\nThus, I must conclude that the problem is misworded.\n\nBut since the example is given, and the problem says it is valid, I will proceed to solve the problem with the following assumption:\n\nThe three numbers formed by reading top to bottom are:\n\n- 9 (from the top row: 008 = 8 → no)\n- 9 (from the bottom row: 991 = 991 → no)\n- 81"
+    },
+    {
+      "index": 70,
+      "group_index": null,
+      "label": "45",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "t possible.\n\nGiven that, I will proceed with the assumption that the three numbers formed by reading top to bottom are the top row (as a number), the bottom row (as a number), and the middle row (as a single digit), and the sum is 99.\n\nBut this is not possible.\n\nI think the problem is misworded, and the correct interpretation is:\n\n- The sum of the two numbers formed by reading left to right is 999.\n\n- The sum of the three numbers formed by reading top to bottom is 99, where the three numbers are the top row (as a number), the bottom row (as a number), and the middle row (as a single digit).\n\nBut this is not possible.\n\nGiven that, I will proceed with the assumption that the three numbers formed by reading top to bottom are the top row (as a number), the bottom row (as a number), and the middle row (as a single digit), and the sum is 99.\n\nBut this is not possible.\n\nI think the problem is misworded, and the correct interpretation is:\n\n- The sum of the two numbers formed by reading left to"
+    },
+    {
+      "index": 71,
+      "group_index": null,
+      "label": "45",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": " bottom: sum of the three numbers formed by reading top to bottom is 99\n\nWhere the three numbers are:\n\n- $a + b + c = 99$\n- $d + e + f = 99$\n\nBut this is impossible.\n\nAt this point, I think the problem is impossible to solve.\n\nBut since the example is given, and the user wants an answer, I will assume that the problem is:\n\n- Left to right: two numbers, sum 999\n- Top to bottom: sum of the three numbers formed by reading top to bottom is 99\n\nWhere the three numbers are:\n\n- $a + b + c = 99$\n- $d + e + f = 99$\n\nBut this is impossible.\n\nAt this point, I think the problem is impossible to solve.\n\nBut since the example is given, and the user wants an answer, I will assume that the problem is:\n\n- Left to right: two numbers, sum 999\n- Top to bottom: sum of the three numbers formed by reading top to bottom is 99\n\nWhere the three numbers are:\n\n- $a + b + c = 99$\n- $d + e + f = 99$\n\nBut this is impossible.\n\nAt this point, I think the problem is impossible to solve.\n\nBut since the example is given,"
+    },
+    {
+      "index": 128,
+      "group_index": null,
+      "label": "80",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "9, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 1"
+    }
+  ]
+}

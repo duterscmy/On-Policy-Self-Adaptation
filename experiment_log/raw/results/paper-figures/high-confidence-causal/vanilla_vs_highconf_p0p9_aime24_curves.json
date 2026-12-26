@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "title": "Full-token Vanilla OPD vs. High-confidence-only Vanilla OPD",
+  "benchmark": "AIME24",
+  "student": "Qwen3-1.7B",
+  "teacher": "Qwen3-4B-Instruct-2507",
+  "mode": "no-thinking",
+  "evaluation": {
+    "max_response_length": 32768,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "rollout_seed": 42
+  },
+  "comparison_note": "The full-token Vanilla run retained only aggregate Avg@32 metrics, not per-sample correctness. Its Avg@8 values below are expectation-equivalent estimates equal to the observed Avg@32 means; they are not a post-hoc first-eight-sample subsample. The high-confidence curve is directly observed Avg@8.",
+  "avg8_recalculation": {
+    "exact_first_8_recoverable": false,
+    "reason": "The historical training log contains aggregate evaluation metrics but no per-sample reward array or evaluation rollout dump for every checkpoint.",
+    "method": "For average sample accuracy, E[Avg@8] = E[Avg@32]. Use the Avg@32 point estimate as the Avg@8 expectation while retaining the source repeat count and uncertainty warning.",
+    "caution": "Do not describe the converted Vanilla series as a newly observed Avg@8 run. Avg@8 would have higher sampling variance than Avg@32."
+  },
+  "series": [
+    {
+      "id": "vanilla_all_observed_avg32",
+      "label": "Full-token Vanilla OPD (observed Avg@32)",
+      "token_filter": "all",
+      "loss": "vanilla_opd",
+      "normalization": "all valid response tokens",
+      "source_samples_per_prompt": 32,
+      "metric_status": "observed",
+      "seed": 1234,
+      "source_log": "<WORKSPACE>/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log",
+      "points": [
+        {"step": 0, "accuracy": 0.13958333333333334, "accuracy_percent": 13.958333333333334},
+        {"step": 19, "accuracy": 0.21666666666666667, "accuracy_percent": 21.666666666666668},
+        {"step": 39, "accuracy": 0.33229166666666665, "accuracy_percent": 33.229166666666664},
+        {"step": 59, "accuracy": 0.33645833333333336, "accuracy_percent": 33.645833333333336},
+        {"step": 79, "accuracy": 0.31979166666666664, "accuracy_percent": 31.979166666666664},
+        {"step": 99, "accuracy": 0.33645833333333336, "accuracy_percent": 33.645833333333336}
+      ]
+    },
+    {
+      "id": "vanilla_all_avg8_expectation_from_avg32",
+      "label": "Full-token Vanilla OPD (Avg@8 expectation from Avg@32)",
+      "token_filter": "all",
+      "loss": "vanilla_opd",
+      "normalization": "all valid response tokens",
+      "source_samples_per_prompt": 32,
+      "target_samples_per_prompt": 8,
+      "metric_status": "expectation_equivalent_not_observed",
+      "seed": 1234,
+      "derivation": "The mean is unchanged because Avg@k is a linear sample mean; only estimator variance changes with k.",
+      "points": [
+        {"step": 0, "accuracy": 0.13958333333333334, "accuracy_percent": 13.958333333333334},
+        {"step": 19, "accuracy": 0.21666666666666667, "accuracy_percent": 21.666666666666668},
+        {"step": 39, "accuracy": 0.33229166666666665, "accuracy_percent": 33.229166666666664},
+        {"step": 59, "accuracy": 0.33645833333333336, "accuracy_percent": 33.645833333333336},
+        {"step": 79, "accuracy": 0.31979166666666664, "accuracy_percent": 31.979166666666664},
+        {"step": 99, "accuracy": 0.33645833333333336, "accuracy_percent": 33.645833333333336}
+      ]
+    },
+    {
+      "id": "vanilla_highconf_p0p9_observed_avg8",
+      "label": "Vanilla OPD on pS > 0.9 tokens (observed Avg@8)",
+      "token_filter": "student sampled-token probability pS(y_t) > 0.9",
+      "loss": "vanilla_opd",
+      "loss_rescaling": "none",
+      "normalization": "all valid response tokens",
+      "source_samples_per_prompt": 8,
+      "metric_status": "observed",
+      "seed": 1234,
+      "source_log": "<WORKSPACE>/logs/qwen3-1.7b-opd-highconf-p0p9-validnorm-vanilla-100-s1234-avg8-3957467.log",
+      "points": [
+        {"step": 0, "accuracy": 0.12916666666666668, "accuracy_percent": 12.916666666666668},
+        {"step": 19, "accuracy": 0.16666666666666666, "accuracy_percent": 16.666666666666664},
+        {"step": 39, "accuracy": 0.20416666666666666, "accuracy_percent": 20.416666666666664},
+        {"step": 59, "accuracy": 0.23333333333333334, "accuracy_percent": 23.333333333333332},
+        {"step": 79, "accuracy": 0.24166666666666667, "accuracy_percent": 24.166666666666668},
+        {"step": 99, "accuracy": 0.25416666666666665, "accuracy_percent": 25.416666666666664}
+      ]
+    }
+  ],
+  "recommended_plot_series": [
+    "vanilla_all_avg8_expectation_from_avg32",
+    "vanilla_highconf_p0p9_observed_avg8"
+  ]
+}

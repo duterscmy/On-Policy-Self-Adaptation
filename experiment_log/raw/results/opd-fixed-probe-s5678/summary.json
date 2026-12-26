@@ -1,0 +1,251 @@
+{
+  "fixed_step39": {
+    "base": {
+      "chosen_logprob_mean": -0.22284374239689325,
+      "chosen_probability_mean": 0.8756728973415249,
+      "correct_chosen_probability_mean": 0.8561175631307927,
+      "eos_probability": {
+        "last_128": 0.00597844414813136,
+        "last_token": 0.673701459088568,
+        "q1": 5.141799104756945e-12,
+        "q2": 8.813798713244242e-11,
+        "q3": 7.986310942133825e-06,
+        "q4": 0.0004542077186967316
+      },
+      "incorrect_chosen_probability_mean": 0.8807397222220863,
+      "num_scored_samples": 120,
+      "teacher_chosen_probability_mean": 0.8427410827683097,
+      "teacher_minus_student_logprob_mean": -0.28736115896418357
+    },
+    "step199": {
+      "chosen_logprob_mean": -0.25616189717028404,
+      "chosen_probability_mean": 0.8504154273296066,
+      "correct_chosen_probability_mean": 0.8313891311471924,
+      "eos_probability": {
+        "last_128": 0.005036272401715251,
+        "last_token": 0.6278663378984567,
+        "q1": 2.342417003420146e-10,
+        "q2": 8.116536211788896e-09,
+        "q3": 2.653080190258725e-07,
+        "q4": 0.0003636656996820036
+      },
+      "incorrect_chosen_probability_mean": 0.8553451774347764,
+      "num_scored_samples": 120,
+      "teacher_chosen_probability_mean": 0.8427410827683097,
+      "teacher_minus_student_logprob_mean": -0.2540430041907928
+    },
+    "step39": {
+      "chosen_logprob_mean": -0.22909969863148633,
+      "chosen_probability_mean": 0.853482601317444,
+      "correct_chosen_probability_mean": 0.8313079463832762,
+      "eos_probability": {
+        "last_128": 0.005143660617896392,
+        "last_token": 0.64027741244604,
+        "q1": 2.2319333698668265e-11,
+        "q2": 6.519279019295561e-10,
+        "q3": 3.988936848318227e-07,
+        "q4": 0.00036882016334494473
+      },
+      "incorrect_chosen_probability_mean": 0.8592280972587327,
+      "num_scored_samples": 120,
+      "teacher_chosen_probability_mean": 0.8427410827683097,
+      "teacher_minus_student_logprob_mean": -0.2811052027295905
+    }
+  },
+  "fixed_step39_marker_tokens": {
+    "alternative": {
+      "base": {
+        "chosen_logprob_mean": -1.1230200981713252,
+        "chosen_probability_mean": 0.4971264714733654,
+        "num_marker_tokens": 6981
+      },
+      "step199": {
+        "chosen_logprob_mean": -1.0322474044363628,
+        "chosen_probability_mean": 0.5044435904222571,
+        "num_marker_tokens": 6981
+      },
+      "step39": {
+        "chosen_logprob_mean": -0.9304956451627922,
+        "chosen_probability_mean": 0.5115753588116771,
+        "num_marker_tokens": 6981
+      }
+    },
+    "answer": {
+      "base": {
+        "chosen_logprob_mean": -0.09364586341534663,
+        "chosen_probability_mean": 0.9385275102725104,
+        "num_marker_tokens": 4529
+      },
+      "step199": {
+        "chosen_logprob_mean": -0.11378762185153925,
+        "chosen_probability_mean": 0.926326282327035,
+        "num_marker_tokens": 4529
+      },
+      "step39": {
+        "chosen_logprob_mean": -0.1191485185116572,
+        "chosen_probability_mean": 0.9202173263931641,
+        "num_marker_tokens": 4529
+      }
+    },
+    "planning": {
+      "base": {
+        "chosen_logprob_mean": -1.02462676789146,
+        "chosen_probability_mean": 0.5162720427634881,
+        "num_marker_tokens": 6094
+      },
+      "step199": {
+        "chosen_logprob_mean": -0.9086128903514618,
+        "chosen_probability_mean": 0.5476471492569415,
+        "num_marker_tokens": 6094
+      },
+      "step39": {
+        "chosen_logprob_mean": -0.8188375941880904,
+        "chosen_probability_mean": 0.5433590706528604,
+        "num_marker_tokens": 6094
+      }
+    },
+    "transition": {
+      "base": {
+        "chosen_logprob_mean": -0.48061214290736354,
+        "chosen_probability_mean": 0.7067235510722241,
+        "num_marker_tokens": 21635
+      },
+      "step199": {
+        "chosen_logprob_mean": -0.7024140483637235,
+        "chosen_probability_mean": 0.5844079498373917,
+        "num_marker_tokens": 21635
+      },
+      "step39": {
+        "chosen_logprob_mean": -0.7127231427278554,
+        "chosen_probability_mean": 0.5525851651130034,
+        "num_marker_tokens": 21635
+      }
+    },
+    "verification": {
+      "base": {
+        "chosen_logprob_mean": -1.120713171877768,
+        "chosen_probability_mean": 0.45242365554903147,
+        "num_marker_tokens": 1177
+      },
+      "step199": {
+        "chosen_logprob_mean": -1.2061344377396623,
+        "chosen_probability_mean": 0.38576048389176343,
+        "num_marker_tokens": 1177
+      },
+      "step39": {
+        "chosen_logprob_mean": -0.9800103201438691,
+        "chosen_probability_mean": 0.4436571021738347,
+        "num_marker_tokens": 1177
+      }
+    }
+  },
+  "generation": {
+    "base": {
+      "accuracy": 0.125,
+      "markers_per_1000_tokens": {
+        "alternative": 0.37308106564929083,
+        "answer": 5.906035478387252,
+        "planning": 0.5612436900637158,
+        "transition": 7.307522611956761,
+        "verification": 0.6845226508869596
+      },
+      "num_samples": 120,
+      "response_tokens_max": 32768,
+      "response_tokens_mean": 5137.4,
+      "response_tokens_median": 2528.0,
+      "scores": {
+        "chosen_logprob_mean": -0.08632579447383795,
+        "chosen_probability_mean": 0.9428643861966148,
+        "correct_chosen_probability_mean": 0.9278654285203302,
+        "eos_probability": {
+          "last_128": 0.007148702500182175,
+          "last_token": 0.8711829337778275,
+          "q1": 1.8303203693128696e-08,
+          "q2": 1.0427233921371838e-09,
+          "q3": 7.505862581293534e-10,
+          "q4": 0.001814740510736642
+        },
+        "incorrect_chosen_probability_mean": 0.9435181044306484,
+        "num_scored_samples": 120,
+        "teacher_chosen_probability_mean": 0.9081986493848918,
+        "teacher_minus_student_logprob_mean": -0.18117496208842016
+      },
+      "status_counts": {
+        "completed": 113,
+        "truncated": 7
+      }
+    },
+    "step199": {
+      "accuracy": 0.3333333333333333,
+      "markers_per_1000_tokens": {
+        "alternative": 1.2155860041963626,
+        "answer": 2.719990485979562,
+        "planning": 1.5553724484161704,
+        "transition": 12.596732953338826,
+        "verification": 0.6804223545501652
+      },
+      "num_samples": 120,
+      "response_tokens_max": 32768,
+      "response_tokens_mean": 9810.083333333334,
+      "response_tokens_median": 9478.5,
+      "scores": {
+        "chosen_logprob_mean": -0.27167619182988906,
+        "chosen_probability_mean": 0.8294326930929191,
+        "correct_chosen_probability_mean": 0.8362664033825974,
+        "eos_probability": {
+          "last_128": 0.007361024305859406,
+          "last_token": 0.8854019579243287,
+          "q1": 4.961485545217759e-11,
+          "q2": 8.374202541079403e-07,
+          "q3": 5.075036611071141e-07,
+          "q4": 0.0007057177830401234
+        },
+        "incorrect_chosen_probability_mean": 0.827772876336305,
+        "num_scored_samples": 120,
+        "teacher_chosen_probability_mean": 0.827042013795501,
+        "teacher_minus_student_logprob_mean": -0.22383363428615147
+      },
+      "status_counts": {
+        "completed": 119,
+        "truncated": 1
+      }
+    },
+    "step39": {
+      "accuracy": 0.36666666666666664,
+      "markers_per_1000_tokens": {
+        "alternative": 2.7726772089367824,
+        "answer": 1.812643216385432,
+        "planning": 1.5366933458143077,
+        "transition": 10.420601914157626,
+        "verification": 0.5027798654834235
+      },
+      "num_samples": 120,
+      "response_tokens_max": 32768,
+      "response_tokens_mean": 20867.316666666666,
+      "response_tokens_median": 23981.5,
+      "scores": {
+        "chosen_logprob_mean": -0.22909969863148633,
+        "chosen_probability_mean": 0.853482601317444,
+        "correct_chosen_probability_mean": 0.8313079463832762,
+        "eos_probability": {
+          "last_128": 0.005143660617896392,
+          "last_token": 0.64027741244604,
+          "q1": 2.2319333698668265e-11,
+          "q2": 6.519279019295561e-10,
+          "q3": 3.988936848318227e-07,
+          "q4": 0.00036882016334494473
+        },
+        "incorrect_chosen_probability_mean": 0.8592280972587327,
+        "num_scored_samples": 120,
+        "teacher_chosen_probability_mean": 0.8427410827683097,
+        "teacher_minus_student_logprob_mean": -0.2811052027295905
+      },
+      "status_counts": {
+        "completed": 81,
+        "truncated": 39
+      }
+    }
+  },
+  "rollout_seed": 43,
+  "seed": 5678
+}

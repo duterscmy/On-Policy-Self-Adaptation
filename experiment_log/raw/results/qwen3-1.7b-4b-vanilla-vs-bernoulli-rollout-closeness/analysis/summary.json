@@ -1,0 +1,72 @@
+{
+  "dataset": "AIME24",
+  "rollouts_per_prompt": 4,
+  "comparison": "Qwen3-1.7B Vanilla step119 vs Bernoulli step39, Qwen3-4B-Instruct-2507 teacher",
+  "trajectory_metric": "mean_t(log p_teacher(y_t|prefix) - log p_base(y_t|prefix))",
+  "positive_trajectory_metric_means": "rollout is more likely under teacher than initial student",
+  "topk_values": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "summaries": [
+    {
+      "method": "vanilla",
+      "model": "Vanilla OPD",
+      "num_responses": 120,
+      "mean_response_length": 12883.383333333333,
+      "truncation_percent": 13.333333333333334,
+      "accuracy_percent": 36.666666666666664,
+      "mean_base_nll": 0.20281046090847615,
+      "mean_teacher_nll": 0.38746359080174003,
+      "mean_own_nll": 0.12524930835960207,
+      "mean_teacher_relative_loglikelihood": -0.18465312989326385,
+      "median_teacher_relative_loglikelihood": -0.1911847488631636,
+      "teacher_relative_loglikelihood_prompt_bootstrap_95ci": [
+        -0.19829897126808146,
+        -0.1721830879722305
+      ],
+      "teacher_preferred_response_percent": 0.0,
+      "analyzed_non_special_tokens": 1545902
+    },
+    {
+      "method": "bernoulli",
+      "model": "Bernoulli OPD",
+      "num_responses": 120,
+      "mean_response_length": 21012.858333333334,
+      "truncation_percent": 28.333333333333332,
+      "accuracy_percent": 40.0,
+      "mean_base_nll": 0.259207396170186,
+      "mean_teacher_nll": 0.5524279686969794,
+      "mean_own_nll": 0.26468591392728413,
+      "mean_teacher_relative_loglikelihood": -0.2932205725267935,
+      "median_teacher_relative_loglikelihood": -0.3011715831575244,
+      "teacher_relative_loglikelihood_prompt_bootstrap_95ci": [
+        -0.3106657699543789,
+        -0.27586744192195733
+      ],
+      "teacher_preferred_response_percent": 0.0,
+      "analyzed_non_special_tokens": 2521457
+    }
+  ],
+  "provenance": {
+    "vanilla": {
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/vanilla/rollout_data/eval_0.pt",
+      "score_files": {
+        "base": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/vanilla_base.pt",
+        "teacher": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/vanilla_teacher.pt",
+        "vanilla": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/vanilla_vanilla.pt"
+      }
+    },
+    "bernoulli": {
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/bernoulli/rollout_data/eval_0.pt",
+      "score_files": {
+        "base": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/bernoulli_base.pt",
+        "teacher": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/bernoulli_teacher.pt",
+        "bernoulli": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/bernoulli_bernoulli.pt"
+      }
+    }
+  },
+  "existing_fixed_base_rollout_analysis": "<WORKSPACE>/results/qwen3-1.7b-4b-best-vanilla-vs-bernoulli-fixed/analysis/metrics.json"
+}

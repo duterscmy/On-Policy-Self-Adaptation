@@ -1,0 +1,19 @@
+{
+  "input": "<WORKSPACE>/results/qwen3-1.7b-fixed-rollout-4b-vs-8b/token_level_teacher_comparison.parquet",
+  "teacher_prefix": "teacher4b",
+  "sure_alpha": 1.0,
+  "balance_alpha": 0.5,
+  "balance_bins": 10,
+  "balance_max_weight": 5.0,
+  "balanced_weight_mean": 0.9999999999999994,
+  "balanced_weight_min": 0.6470608221301584,
+  "balanced_weight_max": 3.3460312974479174,
+  "num_tokens": 327680,
+  "definitions": {
+    "vanilla": "abs(log pT - log pS) * (1 - pS)",
+    "bernoulli": "abs(pT - pS)",
+    "balanced_bernoulli": "abs(pT - pS) * detached probability-bin weight; alpha=0.5, valid-token mean weight=1, symmetric bound=[0.2, 5]",
+    "geometry": "abs(log pT - log pS)",
+    "sure": "abs(log pT - log pS) * (1 - pS) * (1 + alpha * (1 - pS))"
+  }
+}

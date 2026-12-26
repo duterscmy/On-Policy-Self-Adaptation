@@ -1,0 +1,18 @@
+{
+  "dataset": "AIME24",
+  "samples_per_problem": 4,
+  "models": {
+    "base": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/base/rollout_data/eval_0.pt",
+    "vanilla": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/vanilla/rollout_data/eval_0.pt",
+    "bernoulli": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/bernoulli/rollout_data/eval_0.pt"
+  },
+  "num_problems": 30,
+  "paired_case_counts": {
+    "vanilla_wrong_bernoulli_correct": 16,
+    "base_wrong_bernoulli_correct": 33
+  },
+  "strong_problem_counts": {
+    "vanilla_all_wrong_bernoulli_any_correct": 3,
+    "base_all_wrong_bernoulli_any_correct": 12
+  }
+}

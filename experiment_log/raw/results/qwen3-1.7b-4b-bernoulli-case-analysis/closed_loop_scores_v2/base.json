@@ -1,0 +1,40 @@
+{
+  "model_label": "base",
+  "model_path": "<WORKSPACE>/models/Qwen3-1.7B",
+  "eos_token_ids": [
+    151643,
+    151645
+  ],
+  "trajectories": {
+    "base_wrong_p02": {
+      "sample_index": 109,
+      "response_length": 8956,
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/base/rollout_data/eval_0.pt"
+    },
+    "vanilla_wrong_p02": {
+      "sample_index": 109,
+      "response_length": 6118,
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/vanilla/rollout_data/eval_0.pt"
+    },
+    "bernoulli_correct_p02": {
+      "sample_index": 109,
+      "response_length": 12080,
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/bernoulli/rollout_data/eval_0.pt"
+    },
+    "base_wrong_p19": {
+      "sample_index": 38,
+      "response_length": 3683,
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/base/rollout_data/eval_0.pt"
+    },
+    "vanilla_wrong_p19": {
+      "sample_index": 38,
+      "response_length": 20530,
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/vanilla/rollout_data/eval_0.pt"
+    },
+    "bernoulli_correct_p19": {
+      "sample_index": 38,
+      "response_length": 25398,
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/bernoulli/rollout_data/eval_0.pt"
+    }
+  }
+}

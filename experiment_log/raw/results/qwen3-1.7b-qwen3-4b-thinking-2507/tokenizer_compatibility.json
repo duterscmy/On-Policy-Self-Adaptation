@@ -1,0 +1,71 @@
+{
+  "student": "<WORKSPACE>/models/Qwen3-1.7B",
+  "teacher": "<WORKSPACE>/models/Qwen3-4B-Thinking-2507",
+  "teacher_hf_repo": "Qwen/Qwen3-4B-Thinking-2507",
+  "student_vocab_digest": "6e949d8fec10c504f4207a43cdeac7d7961f7fd9894d256f14a8153bb5479b63",
+  "teacher_vocab_digest": "6e949d8fec10c504f4207a43cdeac7d7961f7fd9894d256f14a8153bb5479b63",
+  "student_special_ids": [
+    151645,
+    151643,
+    151644,
+    151646,
+    151647,
+    151648,
+    151649,
+    151650,
+    151651,
+    151652,
+    151653,
+    151654,
+    151655,
+    151656
+  ],
+  "teacher_special_ids": [
+    151645,
+    151643,
+    151644,
+    151646,
+    151647,
+    151648,
+    151649,
+    151650,
+    151651,
+    151652,
+    151653,
+    151654,
+    151655,
+    151656
+  ],
+  "checks": {
+    "vocab_mapping_equal": true,
+    "tokenizer_length_equal": true,
+    "added_vocab_equal": true,
+    "all_special_ids_equal": true,
+    "eos_token_id_equal": true,
+    "pad_token_id_equal": true,
+    "vocab_size_equal": true,
+    "thinking_chat_template_ids_equal": true
+  },
+  "probe_checks": [
+    {
+      "text": "Solve 2+3 carefully.",
+      "equal": true
+    },
+    {
+      "text": "计算 $17\\times19$，并给出推理过程。",
+      "equal": true
+    },
+    {
+      "text": "<think>Check the arithmetic.</think>\\boxed{5}",
+      "equal": true
+    }
+  ],
+  "student_thinking_template_ids": [
+    "input_ids",
+    "attention_mask"
+  ],
+  "teacher_thinking_template_ids": [
+    "input_ids",
+    "attention_mask"
+  ]
+}

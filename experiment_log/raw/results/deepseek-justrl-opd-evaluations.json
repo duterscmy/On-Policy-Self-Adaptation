@@ -1,0 +1,3390 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-10-05T10:33:57.344484+00:00",
+  "description": "Canonical AIME24 AVG@32 validation curves for the three DeepSeek-R1-Distill-Qwen-1.5B -> JustRL-DeepSeek-1.5B OPD experiments.",
+  "snapshot_note": "Training jobs may still be active. Re-run the collector to append newly completed evaluations.",
+  "model_pair": {
+    "student": "DeepSeek-R1-Distill-Qwen-1.5B",
+    "teacher": "JustRL-DeepSeek-1.5B"
+  },
+  "evaluation_config": {
+    "dataset": "AIME24",
+    "samples_per_prompt": 32,
+    "metric": "AVG@32",
+    "max_response_length": 32768,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": -1,
+    "interval_steps": 20,
+    "step_label_note": "Slime uses zero-based labels: step 19 is the evaluation after 20 optimizer updates."
+  },
+  "experiments": {
+    "vanilla_opd": {
+      "display_name": "Vanilla OPD",
+      "loss_type": "vanilla",
+      "run_name": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234",
+      "token_filter": "all",
+      "summary": {
+        "num_evaluations": 46,
+        "first_step": 0,
+        "last_step": 899,
+        "latest_accuracy": 0.490625,
+        "latest_accuracy_percent": 49.0625,
+        "best_accuracy": 0.5104166666666666,
+        "best_accuracy_percent": 51.041666666666664,
+        "best_steps": [
+          759
+        ]
+      },
+      "evaluations": [
+        {
+          "step": 0,
+          "timestamp": "2026-10-03 11:39:22",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3311391.log",
+          "source_line": 6562,
+          "slurm_job_id": 3311391,
+          "accuracy": 0.31979166666666664,
+          "accuracy_percent": 31.979166666666664,
+          "pass_at_k": {
+            "1": 0.31979166666666664,
+            "2": 0.44099462365591396,
+            "4": 0.5663227660363367,
+            "8": 0.6829378955407877,
+            "16": 0.7708380737003693,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 16872.501041666666,
+            "median": 15362.5,
+            "min": 2233,
+            "max": 32768
+          },
+          "repetition_fraction": 0.07708333333333334,
+          "truncated_ratio": 0.16354166666666667,
+          "prefix_cache_hit_rate": 0.41965328230409965,
+          "average_cached_tokens_per_sample": 53.911458333333336
+        },
+        {
+          "step": 19,
+          "timestamp": "2026-10-03 12:41:25",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3311391.log",
+          "source_line": 17945,
+          "slurm_job_id": 3311391,
+          "accuracy": 0.3104166666666667,
+          "accuracy_percent": 31.041666666666668,
+          "pass_at_k": {
+            "1": 0.3104166666666666,
+            "2": 0.42412634408602146,
+            "4": 0.5491221727845755,
+            "8": 0.6690962037591627,
+            "16": 0.7561051109985472,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 15088.516666666666,
+            "median": 12879.0,
+            "min": 1707,
+            "max": 32768
+          },
+          "repetition_fraction": 0.08229166666666667,
+          "truncated_ratio": 0.11770833333333333,
+          "prefix_cache_hit_rate": 0.25908147379346136,
+          "average_cached_tokens_per_sample": 33.28333333333333
+        },
+        {
+          "step": 39,
+          "timestamp": "2026-10-03 13:34:36",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3311391.log",
+          "source_line": 28817,
+          "slurm_job_id": 3311391,
+          "accuracy": 0.3333333333333333,
+          "accuracy_percent": 33.33333333333333,
+          "pass_at_k": {
+            "1": 0.3333333333333333,
+            "2": 0.4512768817204301,
+            "4": 0.5671357063403782,
+            "8": 0.6674485420647824,
+            "16": 0.7463052523362695,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 11888.263541666667,
+            "median": 9484.5,
+            "min": 1341,
+            "max": 32768
+          },
+          "repetition_fraction": 0.06770833333333333,
+          "truncated_ratio": 0.07916666666666666,
+          "prefix_cache_hit_rate": 0.29064770368448367,
+          "average_cached_tokens_per_sample": 37.338541666666664
+        },
+        {
+          "step": 59,
+          "timestamp": "2026-10-03 14:24:53",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3311391.log",
+          "source_line": 39125,
+          "slurm_job_id": 3311391,
+          "accuracy": 0.35833333333333334,
+          "accuracy_percent": 35.833333333333336,
+          "pass_at_k": {
+            "1": 0.35833333333333334,
+            "2": 0.4723118279569892,
+            "4": 0.5851724137931035,
+            "8": 0.6875780655302346,
+            "16": 0.7620296114357238,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 11482.6625,
+            "median": 8983.0,
+            "min": 1448,
+            "max": 32768
+          },
+          "repetition_fraction": 0.075,
+          "truncated_ratio": 0.07916666666666666,
+          "prefix_cache_hit_rate": 0.34065256875973016,
+          "average_cached_tokens_per_sample": 43.7625
+        },
+        {
+          "step": 79,
+          "timestamp": "2026-10-03 15:06:07",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3311391.log",
+          "source_line": 49343,
+          "slurm_job_id": 3311391,
+          "accuracy": 0.37916666666666665,
+          "accuracy_percent": 37.916666666666664,
+          "pass_at_k": {
+            "1": 0.37916666666666665,
+            "2": 0.5076612903225806,
+            "4": 0.6271959584723766,
+            "8": 0.717800683887447,
+            "16": 0.7694177274690329,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9872.990625,
+            "median": 7859.5,
+            "min": 1867,
+            "max": 32768
+          },
+          "repetition_fraction": 0.07083333333333333,
+          "truncated_ratio": 0.07604166666666666,
+          "prefix_cache_hit_rate": 0.4421542553191489,
+          "average_cached_tokens_per_sample": 56.802083333333336
+        },
+        {
+          "step": 99,
+          "timestamp": "2026-10-03 15:44:22",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3311391.log",
+          "source_line": 59615,
+          "slurm_job_id": 3311391,
+          "accuracy": 0.3885416666666667,
+          "accuracy_percent": 38.854166666666664,
+          "pass_at_k": {
+            "1": 0.3885416666666667,
+            "2": 0.5114247311827957,
+            "4": 0.6229727474972192,
+            "8": 0.7037660711965495,
+            "16": 0.7558469783606372,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9917.726041666667,
+            "median": 7846.0,
+            "min": 1525,
+            "max": 32768
+          },
+          "repetition_fraction": 0.07708333333333334,
+          "truncated_ratio": 0.065625,
+          "prefix_cache_hit_rate": 0.3311089128178516,
+          "average_cached_tokens_per_sample": 42.536458333333336
+        },
+        {
+          "step": 119,
+          "timestamp": "2026-10-03 16:22:50",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3311391.log",
+          "source_line": 69746,
+          "slurm_job_id": 3311391,
+          "accuracy": 0.3958333333333333,
+          "accuracy_percent": 39.58333333333333,
+          "pass_at_k": {
+            "1": 0.3958333333333333,
+            "2": 0.5130376344086022,
+            "4": 0.627537078235076,
+            "8": 0.717919825447078,
+            "16": 0.7736138278719533,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10260.591666666667,
+            "median": 8219.5,
+            "min": 1455,
+            "max": 32768
+          },
+          "repetition_fraction": 0.08020833333333334,
+          "truncated_ratio": 0.07604166666666666,
+          "prefix_cache_hit_rate": 0.3098161001556824,
+          "average_cached_tokens_per_sample": 39.80104166666667
+        },
+        {
+          "step": 139,
+          "timestamp": "2026-10-03 17:00:25",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3311391.log",
+          "source_line": 79730,
+          "slurm_job_id": 3311391,
+          "accuracy": 0.37916666666666665,
+          "accuracy_percent": 37.916666666666664,
+          "pass_at_k": {
+            "1": 0.37916666666666665,
+            "2": 0.49475806451612897,
+            "4": 0.6124851687059696,
+            "8": 0.713724635476582,
+            "16": 0.7710809290695155,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10470.880208333334,
+            "median": 8261.0,
+            "min": 1831,
+            "max": 32768
+          },
+          "repetition_fraction": 0.07708333333333334,
+          "truncated_ratio": 0.078125,
+          "prefix_cache_hit_rate": 0.3946467955371043,
+          "average_cached_tokens_per_sample": 50.69895833333333
+        },
+        {
+          "step": 159,
+          "timestamp": "2026-10-03 17:37:59",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3311391.log",
+          "source_line": 89522,
+          "slurm_job_id": 3311391,
+          "accuracy": 0.4166666666666667,
+          "accuracy_percent": 41.66666666666667,
+          "pass_at_k": {
+            "1": 0.4166666666666667,
+            "2": 0.5456317204301074,
+            "4": 0.6630079718205414,
+            "8": 0.744079493200739,
+            "16": 0.783286601370132,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10451.979166666666,
+            "median": 8082.5,
+            "min": 1833,
+            "max": 32768
+          },
+          "repetition_fraction": 0.075,
+          "truncated_ratio": 0.07708333333333334,
+          "prefix_cache_hit_rate": 0.4142287234042553,
+          "average_cached_tokens_per_sample": 53.21458333333333
+        },
+        {
+          "step": 179,
+          "timestamp": "2026-10-03 18:16:47",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3311391.log",
+          "source_line": 99736,
+          "slurm_job_id": 3311391,
+          "accuracy": 0.425,
+          "accuracy_percent": 42.5,
+          "pass_at_k": {
+            "1": 0.425,
+            "2": 0.5438844086021504,
+            "4": 0.6542834631071561,
+            "8": 0.7382347876241091,
+            "16": 0.7784739350200173,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10707.739583333334,
+            "median": 8257.5,
+            "min": 1601,
+            "max": 32768
+          },
+          "repetition_fraction": 0.08854166666666667,
+          "truncated_ratio": 0.08541666666666667,
+          "prefix_cache_hit_rate": 0.37790282823040994,
+          "average_cached_tokens_per_sample": 48.547916666666666
+        },
+        {
+          "step": 199,
+          "timestamp": "2026-10-03 18:55:19",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3311391.log",
+          "source_line": 109621,
+          "slurm_job_id": 3311391,
+          "accuracy": 0.4322916666666667,
+          "accuracy_percent": 43.22916666666667,
+          "pass_at_k": {
+            "1": 0.4322916666666667,
+            "2": 0.5447580645161291,
+            "4": 0.6389645902855025,
+            "8": 0.707250921409987,
+            "16": 0.7468126868465409,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 10630.175,
+            "median": 8206.5,
+            "min": 1819,
+            "max": 32768
+          },
+          "repetition_fraction": 0.08541666666666667,
+          "truncated_ratio": 0.08333333333333333,
+          "prefix_cache_hit_rate": 0.4477572003113648,
+          "average_cached_tokens_per_sample": 57.521875
+        },
+        {
+          "step": 219,
+          "timestamp": "2026-10-03 22:56:21",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3322880.log",
+          "source_line": 11977,
+          "slurm_job_id": 3322880,
+          "accuracy": 0.4083333333333333,
+          "accuracy_percent": 40.833333333333336,
+          "pass_at_k": {
+            "1": 0.4083333333333333,
+            "2": 0.5261424731182796,
+            "4": 0.63575361512792,
+            "8": 0.7271724169621834,
+            "16": 0.783608240155697,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10931.127083333333,
+            "median": 8316.0,
+            "min": 2596,
+            "max": 32768
+          },
+          "repetition_fraction": 0.0875,
+          "truncated_ratio": 0.09270833333333334,
+          "prefix_cache_hit_rate": 0.41143130513751947,
+          "average_cached_tokens_per_sample": 52.85520833333333
+        },
+        {
+          "step": 239,
+          "timestamp": "2026-10-03 23:46:57",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3322880.log",
+          "source_line": 22511,
+          "slurm_job_id": 3322880,
+          "accuracy": 0.4270833333333333,
+          "accuracy_percent": 42.70833333333333,
+          "pass_at_k": {
+            "1": 0.4270833333333333,
+            "2": 0.5428091397849462,
+            "4": 0.640949202817946,
+            "8": 0.7101158076875541,
+            "16": 0.7493644858385748,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 11188.575,
+            "median": 8319.0,
+            "min": 1729,
+            "max": 32768
+          },
+          "repetition_fraction": 0.10625,
+          "truncated_ratio": 0.11458333333333333,
+          "prefix_cache_hit_rate": 0.25435424234561493,
+          "average_cached_tokens_per_sample": 32.67604166666667
+        },
+        {
+          "step": 259,
+          "timestamp": "2026-10-04 00:32:13",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3322880.log",
+          "source_line": 32871,
+          "slurm_job_id": 3322880,
+          "accuracy": 0.45416666666666666,
+          "accuracy_percent": 45.416666666666664,
+          "pass_at_k": {
+            "1": 0.45416666666666666,
+            "2": 0.5736559139784946,
+            "4": 0.6717491657397108,
+            "8": 0.7369281411127908,
+            "16": 0.7739516979861325,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 11328.011458333332,
+            "median": 8553.0,
+            "min": 2180,
+            "max": 32768
+          },
+          "repetition_fraction": 0.1,
+          "truncated_ratio": 0.1125,
+          "prefix_cache_hit_rate": 0.25972204203425014,
+          "average_cached_tokens_per_sample": 33.365625
+        },
+        {
+          "step": 279,
+          "timestamp": "2026-10-04 01:16:38",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3322880.log",
+          "source_line": 43427,
+          "slurm_job_id": 3322880,
+          "accuracy": 0.43125,
+          "accuracy_percent": 43.125,
+          "pass_at_k": {
+            "1": 0.43125,
+            "2": 0.5522849462365591,
+            "4": 0.6590387467556542,
+            "8": 0.7360943244947694,
+            "16": 0.7773878472949906,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10871.646875,
+            "median": 8675.0,
+            "min": 1839,
+            "max": 32768
+          },
+          "repetition_fraction": 0.08229166666666667,
+          "truncated_ratio": 0.08020833333333334,
+          "prefix_cache_hit_rate": 0.3397038790866632,
+          "average_cached_tokens_per_sample": 43.640625
+        },
+        {
+          "step": 299,
+          "timestamp": "2026-10-04 02:04:31",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3322880.log",
+          "source_line": 53585,
+          "slurm_job_id": 3322880,
+          "accuracy": 0.415625,
+          "accuracy_percent": 41.5625,
+          "pass_at_k": {
+            "1": 0.415625,
+            "2": 0.5322580645161291,
+            "4": 0.6345207638116427,
+            "8": 0.7129609284136537,
+            "16": 0.7622274516392058,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 11400.326041666667,
+            "median": 8669.5,
+            "min": 1846,
+            "max": 32768
+          },
+          "repetition_fraction": 0.11041666666666666,
+          "truncated_ratio": 0.11041666666666666,
+          "prefix_cache_hit_rate": 0.32081117021276595,
+          "average_cached_tokens_per_sample": 41.213541666666664
+        },
+        {
+          "step": 319,
+          "timestamp": "2026-10-04 02:55:16",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3322880.log",
+          "source_line": 63754,
+          "slurm_job_id": 3322880,
+          "accuracy": 0.459375,
+          "accuracy_percent": 45.9375,
+          "pass_at_k": {
+            "1": 0.4593749999999999,
+            "2": 0.5706989247311828,
+            "4": 0.658252688172043,
+            "8": 0.7220981464051541,
+            "16": 0.7690678137633692,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10315.451041666667,
+            "median": 8587.0,
+            "min": 2557,
+            "max": 32768
+          },
+          "repetition_fraction": 0.06354166666666666,
+          "truncated_ratio": 0.06770833333333333,
+          "prefix_cache_hit_rate": 0.3363794110015568,
+          "average_cached_tokens_per_sample": 43.213541666666664
+        },
+        {
+          "step": 339,
+          "timestamp": "2026-10-04 03:46:55",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3322880.log",
+          "source_line": 74222,
+          "slurm_job_id": 3322880,
+          "accuracy": 0.45,
+          "accuracy_percent": 45.0,
+          "pass_at_k": {
+            "1": 0.45,
+            "2": 0.5643145161290322,
+            "4": 0.6596468298109011,
+            "8": 0.7352652995255887,
+            "16": 0.7847224943849301,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10535.325,
+            "median": 8477.0,
+            "min": 2344,
+            "max": 32768
+          },
+          "repetition_fraction": 0.08125,
+          "truncated_ratio": 0.078125,
+          "prefix_cache_hit_rate": 0.29882103009859884,
+          "average_cached_tokens_per_sample": 38.38854166666667
+        },
+        {
+          "step": 359,
+          "timestamp": "2026-10-04 04:36:38",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3322880.log",
+          "source_line": 84621,
+          "slurm_job_id": 3322880,
+          "accuracy": 0.46979166666666666,
+          "accuracy_percent": 46.979166666666664,
+          "pass_at_k": {
+            "1": 0.46979166666666666,
+            "2": 0.5908602150537635,
+            "4": 0.6829959213941416,
+            "8": 0.7484520153763757,
+            "16": 0.7873154819884685,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10318.953125,
+            "median": 8486.5,
+            "min": 2196,
+            "max": 32768
+          },
+          "repetition_fraction": 0.06979166666666667,
+          "truncated_ratio": 0.06770833333333333,
+          "prefix_cache_hit_rate": 0.4616226647638817,
+          "average_cached_tokens_per_sample": 59.303125
+        },
+        {
+          "step": 379,
+          "timestamp": "2026-10-04 05:25:53",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3322880.log",
+          "source_line": 94981,
+          "slurm_job_id": 3322880,
+          "accuracy": 0.45416666666666666,
+          "accuracy_percent": 45.416666666666664,
+          "pass_at_k": {
+            "1": 0.45416666666666666,
+            "2": 0.5565860215053763,
+            "4": 0.6549137931034483,
+            "8": 0.7391599149418949,
+            "16": 0.7873341276918606,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10503.223958333334,
+            "median": 8609.5,
+            "min": 2118,
+            "max": 32768
+          },
+          "repetition_fraction": 0.07708333333333334,
+          "truncated_ratio": 0.07291666666666667,
+          "prefix_cache_hit_rate": 0.4440759600415153,
+          "average_cached_tokens_per_sample": 57.04895833333333
+        },
+        {
+          "step": 399,
+          "timestamp": "2026-10-04 06:16:33",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3322880.log",
+          "source_line": 105225,
+          "slurm_job_id": 3322880,
+          "accuracy": 0.46145833333333336,
+          "accuracy_percent": 46.145833333333336,
+          "pass_at_k": {
+            "1": 0.46145833333333336,
+            "2": 0.5875672043010752,
+            "4": 0.6879291805710047,
+            "8": 0.7599323718344854,
+            "16": 0.7943993688320681,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10377.159375,
+            "median": 8404.5,
+            "min": 2083,
+            "max": 32768
+          },
+          "repetition_fraction": 0.06875,
+          "truncated_ratio": 0.07916666666666666,
+          "prefix_cache_hit_rate": 0.34437435132330046,
+          "average_cached_tokens_per_sample": 44.240625
+        },
+        {
+          "step": 419,
+          "timestamp": "2026-10-04 10:27:14",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3333044.log",
+          "source_line": 11912,
+          "slurm_job_id": 3333044,
+          "accuracy": 0.4708333333333333,
+          "accuracy_percent": 47.083333333333336,
+          "pass_at_k": {
+            "1": 0.47083333333333327,
+            "2": 0.5887096774193546,
+            "4": 0.6839098998887655,
+            "8": 0.7507524409838091,
+            "16": 0.787442147630203,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9952.282291666666,
+            "median": 8255.5,
+            "min": 2601,
+            "max": 32768
+          },
+          "repetition_fraction": 0.057291666666666664,
+          "truncated_ratio": 0.06041666666666667,
+          "prefix_cache_hit_rate": 0.5226225998962117,
+          "average_cached_tokens_per_sample": 67.13958333333333
+        },
+        {
+          "step": 439,
+          "timestamp": "2026-10-04 11:17:16",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3333044.log",
+          "source_line": 21948,
+          "slurm_job_id": 3333044,
+          "accuracy": 0.4583333333333333,
+          "accuracy_percent": 45.83333333333333,
+          "pass_at_k": {
+            "1": 0.4583333333333333,
+            "2": 0.5649193548387096,
+            "4": 0.661887282165369,
+            "8": 0.7375290240184568,
+            "16": 0.782334647616769,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10268.290625,
+            "median": 8355.5,
+            "min": 1747,
+            "max": 32768
+          },
+          "repetition_fraction": 0.05416666666666667,
+          "truncated_ratio": 0.07604166666666666,
+          "prefix_cache_hit_rate": 0.3782839257913856,
+          "average_cached_tokens_per_sample": 48.596875
+        },
+        {
+          "step": 459,
+          "timestamp": "2026-10-04 12:08:07",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3333044.log",
+          "source_line": 32045,
+          "slurm_job_id": 3333044,
+          "accuracy": 0.4791666666666667,
+          "accuracy_percent": 47.91666666666667,
+          "pass_at_k": {
+            "1": 0.4791666666666667,
+            "2": 0.5935483870967742,
+            "4": 0.6888867259918426,
+            "8": 0.7549829186592256,
+            "16": 0.7893282730451413,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9794.535416666668,
+            "median": 8335.0,
+            "min": 2603,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04479166666666667,
+          "truncated_ratio": 0.052083333333333336,
+          "prefix_cache_hit_rate": 0.46088479501816293,
+          "average_cached_tokens_per_sample": 59.208333333333336
+        },
+        {
+          "step": 479,
+          "timestamp": "2026-10-04 12:58:16",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3333044.log",
+          "source_line": 42281,
+          "slurm_job_id": 3333044,
+          "accuracy": 0.4510416666666667,
+          "accuracy_percent": 45.104166666666664,
+          "pass_at_k": {
+            "1": 0.4510416666666667,
+            "2": 0.5565860215053764,
+            "4": 0.6429866518353726,
+            "8": 0.712432503351302,
+            "16": 0.7666068568631893,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10085.613541666668,
+            "median": 8291.5,
+            "min": 2088,
+            "max": 32768
+          },
+          "repetition_fraction": 0.06041666666666667,
+          "truncated_ratio": 0.0625,
+          "prefix_cache_hit_rate": 0.4356269460300986,
+          "average_cached_tokens_per_sample": 55.963541666666664
+        },
+        {
+          "step": 499,
+          "timestamp": "2026-10-04 13:49:44",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3333044.log",
+          "source_line": 52532,
+          "slurm_job_id": 3333044,
+          "accuracy": 0.48125,
+          "accuracy_percent": 48.125,
+          "pass_at_k": {
+            "1": 0.48125,
+            "2": 0.5931451612903226,
+            "4": 0.6905385613644791,
+            "8": 0.7633241683542019,
+            "16": 0.7965130705728065,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10050.598958333334,
+            "median": 8369.5,
+            "min": 2073,
+            "max": 32768
+          },
+          "repetition_fraction": 0.05625,
+          "truncated_ratio": 0.057291666666666664,
+          "prefix_cache_hit_rate": 0.4097933964711988,
+          "average_cached_tokens_per_sample": 52.64479166666667
+        },
+        {
+          "step": 519,
+          "timestamp": "2026-10-04 14:38:55",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3333044.log",
+          "source_line": 62871,
+          "slurm_job_id": 3333044,
+          "accuracy": 0.47291666666666665,
+          "accuracy_percent": 47.291666666666664,
+          "pass_at_k": {
+            "1": 0.47291666666666665,
+            "2": 0.5750672043010752,
+            "4": 0.6623952539859103,
+            "8": 0.7345862829544697,
+            "16": 0.7866872392892404,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9991.840625,
+            "median": 8465.0,
+            "min": 2515,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04895833333333333,
+          "truncated_ratio": 0.051041666666666666,
+          "prefix_cache_hit_rate": 0.4593604047742605,
+          "average_cached_tokens_per_sample": 59.0125
+        },
+        {
+          "step": 539,
+          "timestamp": "2026-10-04 15:30:29",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3333044.log",
+          "source_line": 73066,
+          "slurm_job_id": 3333044,
+          "accuracy": 0.4864583333333333,
+          "accuracy_percent": 48.645833333333336,
+          "pass_at_k": {
+            "1": 0.4864583333333333,
+            "2": 0.5971102150537635,
+            "4": 0.6926761216166111,
+            "8": 0.7595530995186166,
+            "16": 0.7936180022442588,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10167.944791666667,
+            "median": 8581.5,
+            "min": 2456,
+            "max": 32768
+          },
+          "repetition_fraction": 0.058333333333333334,
+          "truncated_ratio": 0.058333333333333334,
+          "prefix_cache_hit_rate": 0.48502367669953295,
+          "average_cached_tokens_per_sample": 62.309375
+        },
+        {
+          "step": 559,
+          "timestamp": "2026-10-04 16:20:39",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3333044.log",
+          "source_line": 83386,
+          "slurm_job_id": 3333044,
+          "accuracy": 0.4739583333333333,
+          "accuracy_percent": 47.39583333333333,
+          "pass_at_k": {
+            "1": 0.4739583333333333,
+            "2": 0.5760752688172043,
+            "4": 0.6624657026325547,
+            "8": 0.7327471517894211,
+            "16": 0.7870231550336665,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10344.235416666666,
+            "median": 8532.0,
+            "min": 1723,
+            "max": 32768
+          },
+          "repetition_fraction": 0.059375,
+          "truncated_ratio": 0.06666666666666667,
+          "prefix_cache_hit_rate": 0.39236831862999483,
+          "average_cached_tokens_per_sample": 50.40625
+        },
+        {
+          "step": 579,
+          "timestamp": "2026-10-04 17:10:20",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3333044.log",
+          "source_line": 93528,
+          "slurm_job_id": 3333044,
+          "accuracy": 0.475,
+          "accuracy_percent": 47.5,
+          "pass_at_k": {
+            "1": 0.475,
+            "2": 0.5801747311827957,
+            "4": 0.6641694475342973,
+            "8": 0.7365649518775215,
+            "16": 0.787963974890835,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10130.179166666667,
+            "median": 8558.0,
+            "min": 2374,
+            "max": 32768
+          },
+          "repetition_fraction": 0.052083333333333336,
+          "truncated_ratio": 0.06041666666666667,
+          "prefix_cache_hit_rate": 0.4369810586403736,
+          "average_cached_tokens_per_sample": 56.1375
+        },
+        {
+          "step": 599,
+          "timestamp": "2026-10-04 17:59:44",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3333044.log",
+          "source_line": 103662,
+          "slurm_job_id": 3333044,
+          "accuracy": 0.46770833333333334,
+          "accuracy_percent": 46.770833333333336,
+          "pass_at_k": {
+            "1": 0.46770833333333334,
+            "2": 0.5614247311827957,
+            "4": 0.6384964775676677,
+            "8": 0.699956697691959,
+            "16": 0.7528159745265799,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10028.626041666666,
+            "median": 8553.0,
+            "min": 1905,
+            "max": 32768
+          },
+          "repetition_fraction": 0.06145833333333333,
+          "truncated_ratio": 0.05625,
+          "prefix_cache_hit_rate": 0.39785774519979245,
+          "average_cached_tokens_per_sample": 51.11145833333333
+        },
+        {
+          "step": 619,
+          "timestamp": "2026-10-04 21:59:15",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3356530.log",
+          "source_line": 11795,
+          "slurm_job_id": 3356530,
+          "accuracy": 0.4822916666666667,
+          "accuracy_percent": 48.229166666666664,
+          "pass_at_k": {
+            "1": 0.4822916666666667,
+            "2": 0.5883064516129032,
+            "4": 0.6775685947348907,
+            "8": 0.7423309882141919,
+            "16": 0.7794376288003674,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9964.727083333333,
+            "median": 8495.0,
+            "min": 2030,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04895833333333333,
+          "truncated_ratio": 0.04895833333333333,
+          "prefix_cache_hit_rate": 0.6535498832381941,
+          "average_cached_tokens_per_sample": 83.959375
+        },
+        {
+          "step": 639,
+          "timestamp": "2026-10-04 22:46:29",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3356530.log",
+          "source_line": 21662,
+          "slurm_job_id": 3356530,
+          "accuracy": 0.49166666666666664,
+          "accuracy_percent": 49.166666666666664,
+          "pass_at_k": {
+            "1": 0.49166666666666664,
+            "2": 0.5975806451612903,
+            "4": 0.6867371153133112,
+            "8": 0.7570742578807095,
+            "16": 0.794839802265606,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9945.977083333333,
+            "median": 8616.5,
+            "min": 2738,
+            "max": 32768
+          },
+          "repetition_fraction": 0.041666666666666664,
+          "truncated_ratio": 0.05,
+          "prefix_cache_hit_rate": 0.44815451478982876,
+          "average_cached_tokens_per_sample": 57.572916666666664
+        },
+        {
+          "step": 659,
+          "timestamp": "2026-10-04 23:33:56",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3356530.log",
+          "source_line": 31769,
+          "slurm_job_id": 3356530,
+          "accuracy": 0.48541666666666666,
+          "accuracy_percent": 48.541666666666664,
+          "pass_at_k": {
+            "1": 0.48541666666666666,
+            "2": 0.5934811827956988,
+            "4": 0.6814849833147942,
+            "8": 0.7486918006395203,
+            "16": 0.7899222252118391,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9998.196875,
+            "median": 8381.5,
+            "min": 2605,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04895833333333333,
+          "truncated_ratio": 0.04895833333333333,
+          "prefix_cache_hit_rate": 0.49119421380384015,
+          "average_cached_tokens_per_sample": 63.10208333333333
+        },
+        {
+          "step": 679,
+          "timestamp": "2026-10-05 00:21:33",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3356530.log",
+          "source_line": 41952,
+          "slurm_job_id": 3356530,
+          "accuracy": 0.49166666666666664,
+          "accuracy_percent": 49.166666666666664,
+          "pass_at_k": {
+            "1": 0.49166666666666664,
+            "2": 0.604771505376344,
+            "4": 0.6981479421579533,
+            "8": 0.7619229374835604,
+            "16": 0.7939875458810647,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9809.820833333333,
+            "median": 8475.5,
+            "min": 2572,
+            "max": 32768
+          },
+          "repetition_fraction": 0.03958333333333333,
+          "truncated_ratio": 0.04375,
+          "prefix_cache_hit_rate": 0.47402049818370523,
+          "average_cached_tokens_per_sample": 60.895833333333336
+        },
+        {
+          "step": 699,
+          "timestamp": "2026-10-05 01:09:31",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3356530.log",
+          "source_line": 51993,
+          "slurm_job_id": 3356530,
+          "accuracy": 0.484375,
+          "accuracy_percent": 48.4375,
+          "pass_at_k": {
+            "1": 0.484375,
+            "2": 0.5864247311827957,
+            "4": 0.6741805710048202,
+            "8": 0.7488191152562677,
+            "16": 0.8027613433426655,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 9947.014583333334,
+            "median": 8654.0,
+            "min": 2108,
+            "max": 32768
+          },
+          "repetition_fraction": 0.042708333333333334,
+          "truncated_ratio": 0.04895833333333333,
+          "prefix_cache_hit_rate": 0.4272103658536585,
+          "average_cached_tokens_per_sample": 54.88229166666667
+        },
+        {
+          "step": 719,
+          "timestamp": "2026-10-05 02:28:37",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3364209.log",
+          "source_line": 11905,
+          "slurm_job_id": 3364209,
+          "accuracy": 0.465625,
+          "accuracy_percent": 46.5625,
+          "pass_at_k": {
+            "1": 0.465625,
+            "2": 0.5759408602150536,
+            "4": 0.6705376344086021,
+            "8": 0.7468832352503099,
+            "16": 0.8019073983875379,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10021.728125,
+            "median": 8688.5,
+            "min": 2211,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04479166666666667,
+          "truncated_ratio": 0.04791666666666667,
+          "prefix_cache_hit_rate": 0.6423358847950181,
+          "average_cached_tokens_per_sample": 82.51875
+        },
+        {
+          "step": 739,
+          "timestamp": "2026-10-05 03:18:42",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3364209.log",
+          "source_line": 22104,
+          "slurm_job_id": 3364209,
+          "accuracy": 0.4625,
+          "accuracy_percent": 46.25,
+          "pass_at_k": {
+            "1": 0.4625,
+            "2": 0.5624327956989248,
+            "4": 0.6503800519095291,
+            "8": 0.7247401005865968,
+            "16": 0.78062242883463,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10101.490625,
+            "median": 8705.0,
+            "min": 2733,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04375,
+          "truncated_ratio": 0.05,
+          "prefix_cache_hit_rate": 0.49311591852620656,
+          "average_cached_tokens_per_sample": 63.348958333333336
+        },
+        {
+          "step": 759,
+          "timestamp": "2026-10-05 04:05:42",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3364209.log",
+          "source_line": 31992,
+          "slurm_job_id": 3364209,
+          "accuracy": 0.5104166666666666,
+          "accuracy_percent": 51.041666666666664,
+          "pass_at_k": {
+            "1": 0.5104166666666666,
+            "2": 0.6206317204301075,
+            "4": 0.706003893214683,
+            "8": 0.7588698839166024,
+            "16": 0.7826215019258904,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9751.739583333334,
+            "median": 8603.5,
+            "min": 2211,
+            "max": 32768
+          },
+          "repetition_fraction": 0.041666666666666664,
+          "truncated_ratio": 0.040625,
+          "prefix_cache_hit_rate": 0.4696094966268812,
+          "average_cached_tokens_per_sample": 60.329166666666666
+        },
+        {
+          "step": 779,
+          "timestamp": "2026-10-05 04:54:51",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3364209.log",
+          "source_line": 42179,
+          "slurm_job_id": 3364209,
+          "accuracy": 0.5052083333333334,
+          "accuracy_percent": 50.520833333333336,
+          "pass_at_k": {
+            "1": 0.5052083333333334,
+            "2": 0.6073924731182794,
+            "4": 0.6936874304783093,
+            "8": 0.7586418179110058,
+            "16": 0.7934102746777902,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9992.309375,
+            "median": 8555.5,
+            "min": 2192,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04583333333333333,
+          "truncated_ratio": 0.04895833333333333,
+          "prefix_cache_hit_rate": 0.34984756097560976,
+          "average_cached_tokens_per_sample": 44.94375
+        },
+        {
+          "step": 799,
+          "timestamp": "2026-10-05 05:43:30",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3364209.log",
+          "source_line": 52237,
+          "slurm_job_id": 3364209,
+          "accuracy": 0.47604166666666664,
+          "accuracy_percent": 47.604166666666664,
+          "pass_at_k": {
+            "1": 0.47604166666666664,
+            "2": 0.5815860215053764,
+            "4": 0.6782573229514275,
+            "8": 0.7599788780823264,
+            "16": 0.8082954221813825,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 9994.645833333334,
+            "median": 8698.0,
+            "min": 2301,
+            "max": 32768
+          },
+          "repetition_fraction": 0.03958333333333333,
+          "truncated_ratio": 0.042708333333333334,
+          "prefix_cache_hit_rate": 0.43516476388168135,
+          "average_cached_tokens_per_sample": 55.90416666666667
+        },
+        {
+          "step": 819,
+          "timestamp": "2026-10-05 06:29:58",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3364209.log",
+          "source_line": 62362,
+          "slurm_job_id": 3364209,
+          "accuracy": 0.4791666666666667,
+          "accuracy_percent": 47.91666666666667,
+          "pass_at_k": {
+            "1": 0.4791666666666667,
+            "2": 0.5893817204301075,
+            "4": 0.6851167964404894,
+            "8": 0.7561968790900938,
+            "16": 0.7919047813221789,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9944.370833333332,
+            "median": 8686.5,
+            "min": 1550,
+            "max": 32768
+          },
+          "repetition_fraction": 0.03958333333333333,
+          "truncated_ratio": 0.04479166666666667,
+          "prefix_cache_hit_rate": 0.44063797353399065,
+          "average_cached_tokens_per_sample": 56.60729166666667
+        },
+        {
+          "step": 839,
+          "timestamp": "2026-10-05 07:18:26",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3364209.log",
+          "source_line": 72438,
+          "slurm_job_id": 3364209,
+          "accuracy": 0.48541666666666666,
+          "accuracy_percent": 48.541666666666664,
+          "pass_at_k": {
+            "1": 0.48541666666666666,
+            "2": 0.5948924731182795,
+            "4": 0.6814859102706712,
+            "8": 0.7413084972539924,
+            "16": 0.779962848175211,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9952.684375,
+            "median": 8640.5,
+            "min": 2671,
+            "max": 32768
+          },
+          "repetition_fraction": 0.041666666666666664,
+          "truncated_ratio": 0.04791666666666667,
+          "prefix_cache_hit_rate": 0.5240091463414634,
+          "average_cached_tokens_per_sample": 67.31770833333333
+        },
+        {
+          "step": 859,
+          "timestamp": "2026-10-05 08:06:58",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3364209.log",
+          "source_line": 82416,
+          "slurm_job_id": 3364209,
+          "accuracy": 0.47604166666666664,
+          "accuracy_percent": 47.604166666666664,
+          "pass_at_k": {
+            "1": 0.47604166666666664,
+            "2": 0.5868951612903224,
+            "4": 0.6784315906562848,
+            "8": 0.745132546767697,
+            "16": 0.7809323917554521,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10277.570833333333,
+            "median": 8802.0,
+            "min": 2077,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04791666666666667,
+          "truncated_ratio": 0.057291666666666664,
+          "prefix_cache_hit_rate": 0.48985631811105346,
+          "average_cached_tokens_per_sample": 62.93020833333333
+        },
+        {
+          "step": 879,
+          "timestamp": "2026-10-05 08:55:27",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3364209.log",
+          "source_line": 92137,
+          "slurm_job_id": 3364209,
+          "accuracy": 0.48541666666666666,
+          "accuracy_percent": 48.541666666666664,
+          "pass_at_k": {
+            "1": 0.48541666666666666,
+            "2": 0.580779569892473,
+            "4": 0.6641147571375601,
+            "8": 0.7301946924249483,
+            "16": 0.7756043303958061,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10026.054166666667,
+            "median": 8715.5,
+            "min": 2271,
+            "max": 32768
+          },
+          "repetition_fraction": 0.035416666666666666,
+          "truncated_ratio": 0.04583333333333333,
+          "prefix_cache_hit_rate": 0.44255967825635706,
+          "average_cached_tokens_per_sample": 56.854166666666664
+        },
+        {
+          "step": 899,
+          "timestamp": "2026-10-05 09:43:06",
+          "source_log": "deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3364209.log",
+          "source_line": 101980,
+          "slurm_job_id": 3364209,
+          "accuracy": 0.490625,
+          "accuracy_percent": 49.0625,
+          "pass_at_k": {
+            "1": 0.490625,
+            "2": 0.5926075268817204,
+            "4": 0.6876093807934741,
+            "8": 0.7583673027010067,
+            "16": 0.7938739929612411,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 9994.275,
+            "median": 8786.0,
+            "min": 2427,
+            "max": 32768
+          },
+          "repetition_fraction": 0.041666666666666664,
+          "truncated_ratio": 0.042708333333333334,
+          "prefix_cache_hit_rate": 0.43454852101712504,
+          "average_cached_tokens_per_sample": 55.825
+        }
+      ],
+      "repeated_evaluations": [],
+      "source_files": [
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3311391.log",
+          "slurm_job_id": 3311391,
+          "evaluation_records": 11
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3322813.log",
+          "slurm_job_id": 3322813,
+          "evaluation_records": 0
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3322880.log",
+          "slurm_job_id": 3322880,
+          "evaluation_records": 10
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3332952.log",
+          "slurm_job_id": 3332952,
+          "evaluation_records": 0
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3333044.log",
+          "slurm_job_id": 3333044,
+          "evaluation_records": 10
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3356530.log",
+          "slurm_job_id": 3356530,
+          "evaluation_records": 5
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-vanilla-justrl-teacher-200-s1234-3364209.log",
+          "slurm_job_id": 3364209,
+          "evaluation_records": 10
+        }
+      ]
+    },
+    "geometry_corrected_opd": {
+      "display_name": "Geometry-corrected OPD",
+      "loss_type": "geometry_corrected",
+      "run_name": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234",
+      "token_filter": "all",
+      "summary": {
+        "num_evaluations": 39,
+        "first_step": 0,
+        "last_step": 759,
+        "latest_accuracy": 0.48125,
+        "latest_accuracy_percent": 48.125,
+        "best_accuracy": 0.5083333333333333,
+        "best_accuracy_percent": 50.83333333333333,
+        "best_steps": [
+          679
+        ]
+      },
+      "evaluations": [
+        {
+          "step": 0,
+          "timestamp": "2026-10-03 22:33:33",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3322814.log",
+          "source_line": 6437,
+          "slurm_job_id": 3322814,
+          "accuracy": 0.2875,
+          "accuracy_percent": 28.749999999999996,
+          "pass_at_k": {
+            "1": 0.2875,
+            "2": 0.39549731182795694,
+            "4": 0.5060233592880978,
+            "8": 0.6125319173884246,
+            "16": 0.7022968180124238,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 16883.252083333333,
+            "median": 15236.0,
+            "min": 1389,
+            "max": 32768
+          },
+          "repetition_fraction": 0.07291666666666667,
+          "truncated_ratio": 0.15208333333333332,
+          "prefix_cache_hit_rate": 0.4116421250648677,
+          "average_cached_tokens_per_sample": 52.88229166666667
+        },
+        {
+          "step": 19,
+          "timestamp": "2026-10-03 23:39:42",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3322814.log",
+          "source_line": 17983,
+          "slurm_job_id": 3322814,
+          "accuracy": 0.3072916666666667,
+          "accuracy_percent": 30.729166666666668,
+          "pass_at_k": {
+            "1": 0.3072916666666667,
+            "2": 0.41505376344086015,
+            "4": 0.5221199480904709,
+            "8": 0.6177772992467097,
+            "16": 0.695181208623359,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 15800.542708333332,
+            "median": 14249.5,
+            "min": 1747,
+            "max": 32768
+          },
+          "repetition_fraction": 0.07708333333333334,
+          "truncated_ratio": 0.11666666666666667,
+          "prefix_cache_hit_rate": 0.3102053061754022,
+          "average_cached_tokens_per_sample": 39.85104166666667
+        },
+        {
+          "step": 39,
+          "timestamp": "2026-10-04 00:36:46",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3322814.log",
+          "source_line": 29393,
+          "slurm_job_id": 3322814,
+          "accuracy": 0.31979166666666664,
+          "accuracy_percent": 31.979166666666664,
+          "pass_at_k": {
+            "1": 0.3197916666666666,
+            "2": 0.44697580645161294,
+            "4": 0.5763311086392288,
+            "8": 0.6886397136419384,
+            "16": 0.7695428902613177,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 13520.765625,
+            "median": 10870.5,
+            "min": 1371,
+            "max": 32768
+          },
+          "repetition_fraction": 0.09479166666666666,
+          "truncated_ratio": 0.11770833333333333,
+          "prefix_cache_hit_rate": 0.2751200051894136,
+          "average_cached_tokens_per_sample": 35.34375
+        },
+        {
+          "step": 59,
+          "timestamp": "2026-10-04 01:30:31",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3322814.log",
+          "source_line": 39934,
+          "slurm_job_id": 3322814,
+          "accuracy": 0.3572916666666667,
+          "accuracy_percent": 35.729166666666664,
+          "pass_at_k": {
+            "1": 0.35729166666666656,
+            "2": 0.4772177419354839,
+            "4": 0.6048090470893583,
+            "8": 0.7190008619897384,
+            "16": 0.7942995706447851,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 12002.159375,
+            "median": 9626.0,
+            "min": 1956,
+            "max": 32768
+          },
+          "repetition_fraction": 0.08020833333333334,
+          "truncated_ratio": 0.084375,
+          "prefix_cache_hit_rate": 0.3770676569797613,
+          "average_cached_tokens_per_sample": 48.440625
+        },
+        {
+          "step": 79,
+          "timestamp": "2026-10-04 02:14:14",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3322814.log",
+          "source_line": 50373,
+          "slurm_job_id": 3322814,
+          "accuracy": 0.3697916666666667,
+          "accuracy_percent": 36.97916666666667,
+          "pass_at_k": {
+            "1": 0.3697916666666667,
+            "2": 0.4825940860215054,
+            "4": 0.5935567296996663,
+            "8": 0.6787619482235723,
+            "16": 0.7362735185887531,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 10499.067708333334,
+            "median": 8478.5,
+            "min": 1746,
+            "max": 32768
+          },
+          "repetition_fraction": 0.071875,
+          "truncated_ratio": 0.07083333333333333,
+          "prefix_cache_hit_rate": 0.33221977166580174,
+          "average_cached_tokens_per_sample": 42.67916666666667
+        },
+        {
+          "step": 99,
+          "timestamp": "2026-10-04 02:51:44",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3322814.log",
+          "source_line": 60488,
+          "slurm_job_id": 3322814,
+          "accuracy": 0.39166666666666666,
+          "accuracy_percent": 39.166666666666664,
+          "pass_at_k": {
+            "1": 0.39166666666666666,
+            "2": 0.5145833333333333,
+            "4": 0.632294215795328,
+            "8": 0.719254334509062,
+            "16": 0.7571351768770899,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 9999.967708333334,
+            "median": 8122.0,
+            "min": 1701,
+            "max": 32768
+          },
+          "repetition_fraction": 0.06875,
+          "truncated_ratio": 0.06770833333333333,
+          "prefix_cache_hit_rate": 0.49971620394395433,
+          "average_cached_tokens_per_sample": 64.196875
+        },
+        {
+          "step": 119,
+          "timestamp": "2026-10-04 03:26:24",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3322814.log",
+          "source_line": 70337,
+          "slurm_job_id": 3322814,
+          "accuracy": 0.3958333333333333,
+          "accuracy_percent": 39.58333333333333,
+          "pass_at_k": {
+            "1": 0.3958333333333333,
+            "2": 0.5125000000000001,
+            "4": 0.6202447163515017,
+            "8": 0.7017075224450087,
+            "16": 0.7499343867021403,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 10052.998958333334,
+            "median": 8235.0,
+            "min": 2077,
+            "max": 32768
+          },
+          "repetition_fraction": 0.0625,
+          "truncated_ratio": 0.06041666666666667,
+          "prefix_cache_hit_rate": 0.3951170861442657,
+          "average_cached_tokens_per_sample": 50.759375
+        },
+        {
+          "step": 139,
+          "timestamp": "2026-10-04 04:04:12",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3322814.log",
+          "source_line": 80017,
+          "slurm_job_id": 3322814,
+          "accuracy": 0.4166666666666667,
+          "accuracy_percent": 41.66666666666667,
+          "pass_at_k": {
+            "1": 0.4166666666666667,
+            "2": 0.536021505376344,
+            "4": 0.6378420467185762,
+            "8": 0.703724118916555,
+            "16": 0.7301674261906964,
+            "32": 0.7333333333333333
+          },
+          "response_length": {
+            "mean": 10144.122916666667,
+            "median": 8235.5,
+            "min": 1799,
+            "max": 32768
+          },
+          "repetition_fraction": 0.07083333333333333,
+          "truncated_ratio": 0.065625,
+          "prefix_cache_hit_rate": 0.41107453295277635,
+          "average_cached_tokens_per_sample": 52.809375
+        },
+        {
+          "step": 159,
+          "timestamp": "2026-10-04 04:38:42",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3322814.log",
+          "source_line": 90084,
+          "slurm_job_id": 3322814,
+          "accuracy": 0.41041666666666665,
+          "accuracy_percent": 41.041666666666664,
+          "pass_at_k": {
+            "1": 0.41041666666666665,
+            "2": 0.5211693548387096,
+            "4": 0.6228948832035595,
+            "8": 0.7039362381119889,
+            "16": 0.7630108054265421,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10153.611458333333,
+            "median": 8274.0,
+            "min": 1912,
+            "max": 32768
+          },
+          "repetition_fraction": 0.06145833333333333,
+          "truncated_ratio": 0.06145833333333333,
+          "prefix_cache_hit_rate": 0.4162558380902958,
+          "average_cached_tokens_per_sample": 53.475
+        },
+        {
+          "step": 179,
+          "timestamp": "2026-10-04 05:17:38",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3322814.log",
+          "source_line": 100084,
+          "slurm_job_id": 3322814,
+          "accuracy": 0.415625,
+          "accuracy_percent": 41.5625,
+          "pass_at_k": {
+            "1": 0.415625,
+            "2": 0.5285618279569892,
+            "4": 0.6330988134964775,
+            "8": 0.7148087460267659,
+            "16": 0.7633575591000953,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10795.845833333333,
+            "median": 8664.0,
+            "min": 1722,
+            "max": 32768
+          },
+          "repetition_fraction": 0.08020833333333334,
+          "truncated_ratio": 0.07916666666666666,
+          "prefix_cache_hit_rate": 0.344804099636741,
+          "average_cached_tokens_per_sample": 44.295833333333334
+        },
+        {
+          "step": 199,
+          "timestamp": "2026-10-04 06:05:20",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3322814.log",
+          "source_line": 110229,
+          "slurm_job_id": 3322814,
+          "accuracy": 0.4239583333333333,
+          "accuracy_percent": 42.395833333333336,
+          "pass_at_k": {
+            "1": 0.42395833333333327,
+            "2": 0.5509408602150537,
+            "4": 0.6645031516499813,
+            "8": 0.7424559070065189,
+            "16": 0.7898249168190854,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10436.961458333333,
+            "median": 8737.5,
+            "min": 2478,
+            "max": 32768
+          },
+          "repetition_fraction": 0.06041666666666667,
+          "truncated_ratio": 0.06458333333333334,
+          "prefix_cache_hit_rate": 0.4463382200311365,
+          "average_cached_tokens_per_sample": 57.33958333333333
+        },
+        {
+          "step": 219,
+          "timestamp": "2026-10-04 10:24:28",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3333045.log",
+          "source_line": 11914,
+          "slurm_job_id": 3333045,
+          "accuracy": 0.44166666666666665,
+          "accuracy_percent": 44.166666666666664,
+          "pass_at_k": {
+            "1": 0.44166666666666665,
+            "2": 0.5656586021505376,
+            "4": 0.67190489432703,
+            "8": 0.7468109929044301,
+            "16": 0.7876966082135314,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10155.140625,
+            "median": 8567.0,
+            "min": 1689,
+            "max": 32768
+          },
+          "repetition_fraction": 0.058333333333333334,
+          "truncated_ratio": 0.06041666666666667,
+          "prefix_cache_hit_rate": 0.5690759600415153,
+          "average_cached_tokens_per_sample": 73.10729166666667
+        },
+        {
+          "step": 239,
+          "timestamp": "2026-10-04 11:15:25",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3333045.log",
+          "source_line": 22400,
+          "slurm_job_id": 3333045,
+          "accuracy": 0.4395833333333333,
+          "accuracy_percent": 43.958333333333336,
+          "pass_at_k": {
+            "1": 0.4395833333333333,
+            "2": 0.5442876344086022,
+            "4": 0.6441184649610678,
+            "8": 0.7295553273818012,
+            "16": 0.7770704611851781,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10435.719791666666,
+            "median": 8575.0,
+            "min": 1453,
+            "max": 32768
+          },
+          "repetition_fraction": 0.07395833333333333,
+          "truncated_ratio": 0.078125,
+          "prefix_cache_hit_rate": 0.36223728593668914,
+          "average_cached_tokens_per_sample": 46.53541666666667
+        },
+        {
+          "step": 259,
+          "timestamp": "2026-10-04 12:04:44",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3333045.log",
+          "source_line": 32837,
+          "slurm_job_id": 3333045,
+          "accuracy": 0.45208333333333334,
+          "accuracy_percent": 45.208333333333336,
+          "pass_at_k": {
+            "1": 0.45208333333333334,
+            "2": 0.5625672043010751,
+            "4": 0.6501483129403041,
+            "8": 0.7164365787880804,
+            "16": 0.7675456621811712,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10252.228125,
+            "median": 8493.5,
+            "min": 2195,
+            "max": 32768
+          },
+          "repetition_fraction": 0.06458333333333334,
+          "truncated_ratio": 0.06875,
+          "prefix_cache_hit_rate": 0.3957171120913337,
+          "average_cached_tokens_per_sample": 50.83645833333333
+        },
+        {
+          "step": 279,
+          "timestamp": "2026-10-04 12:57:48",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3333045.log",
+          "source_line": 43214,
+          "slurm_job_id": 3333045,
+          "accuracy": 0.4427083333333333,
+          "accuracy_percent": 44.27083333333333,
+          "pass_at_k": {
+            "1": 0.4427083333333333,
+            "2": 0.5567204301075268,
+            "4": 0.660949202817946,
+            "8": 0.7447848416569217,
+            "16": 0.7909521855581859,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10398.216666666667,
+            "median": 8676.5,
+            "min": 1736,
+            "max": 32768
+          },
+          "repetition_fraction": 0.07395833333333333,
+          "truncated_ratio": 0.07708333333333334,
+          "prefix_cache_hit_rate": 0.44264076284379866,
+          "average_cached_tokens_per_sample": 56.864583333333336
+        },
+        {
+          "step": 299,
+          "timestamp": "2026-10-04 13:48:07",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3333045.log",
+          "source_line": 53596,
+          "slurm_job_id": 3333045,
+          "accuracy": 0.44375,
+          "accuracy_percent": 44.375,
+          "pass_at_k": {
+            "1": 0.44375,
+            "2": 0.5591397849462366,
+            "4": 0.6575695216907674,
+            "8": 0.7367630130344259,
+            "16": 0.7852860581593754,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10489.154166666667,
+            "median": 8707.5,
+            "min": 2349,
+            "max": 32768
+          },
+          "repetition_fraction": 0.07395833333333333,
+          "truncated_ratio": 0.07916666666666666,
+          "prefix_cache_hit_rate": 0.4353512584327971,
+          "average_cached_tokens_per_sample": 55.928125
+        },
+        {
+          "step": 319,
+          "timestamp": "2026-10-04 14:39:01",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3333045.log",
+          "source_line": 63784,
+          "slurm_job_id": 3333045,
+          "accuracy": 0.45416666666666666,
+          "accuracy_percent": 45.416666666666664,
+          "pass_at_k": {
+            "1": 0.45416666666666666,
+            "2": 0.5571236559139784,
+            "4": 0.6408713385242862,
+            "8": 0.7074240926131916,
+            "16": 0.7591209139263385,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10471.441666666668,
+            "median": 8606.0,
+            "min": 1663,
+            "max": 32768
+          },
+          "repetition_fraction": 0.06979166666666667,
+          "truncated_ratio": 0.071875,
+          "prefix_cache_hit_rate": 0.4546980409963674,
+          "average_cached_tokens_per_sample": 58.41354166666667
+        },
+        {
+          "step": 339,
+          "timestamp": "2026-10-04 15:29:52",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3333045.log",
+          "source_line": 74189,
+          "slurm_job_id": 3333045,
+          "accuracy": 0.4510416666666667,
+          "accuracy_percent": 45.104166666666664,
+          "pass_at_k": {
+            "1": 0.4510416666666667,
+            "2": 0.5602822580645161,
+            "4": 0.6596041898405637,
+            "8": 0.7406788042427641,
+            "16": 0.7879514628096032,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10178.198958333332,
+            "median": 8867.0,
+            "min": 1924,
+            "max": 32768
+          },
+          "repetition_fraction": 0.05416666666666667,
+          "truncated_ratio": 0.05520833333333333,
+          "prefix_cache_hit_rate": 0.33848761027503893,
+          "average_cached_tokens_per_sample": 43.484375
+        },
+        {
+          "step": 359,
+          "timestamp": "2026-10-04 16:20:15",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3333045.log",
+          "source_line": 84335,
+          "slurm_job_id": 3333045,
+          "accuracy": 0.478125,
+          "accuracy_percent": 47.8125,
+          "pass_at_k": {
+            "1": 0.478125,
+            "2": 0.5840725806451612,
+            "4": 0.6751696329254728,
+            "8": 0.7458961936181068,
+            "16": 0.7911742157595039,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10113.33125,
+            "median": 8671.5,
+            "min": 1513,
+            "max": 32768
+          },
+          "repetition_fraction": 0.05416666666666667,
+          "truncated_ratio": 0.059375,
+          "prefix_cache_hit_rate": 0.4214776855215361,
+          "average_cached_tokens_per_sample": 54.145833333333336
+        },
+        {
+          "step": 379,
+          "timestamp": "2026-10-04 17:10:49",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3333045.log",
+          "source_line": 94743,
+          "slurm_job_id": 3333045,
+          "accuracy": 0.46770833333333334,
+          "accuracy_percent": 46.770833333333336,
+          "pass_at_k": {
+            "1": 0.46770833333333334,
+            "2": 0.5776209677419354,
+            "4": 0.6738172043010754,
+            "8": 0.7460389194705103,
+            "16": 0.7940236605733664,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10251.097916666668,
+            "median": 8771.5,
+            "min": 2082,
+            "max": 32768
+          },
+          "repetition_fraction": 0.057291666666666664,
+          "truncated_ratio": 0.06458333333333334,
+          "prefix_cache_hit_rate": 0.3440905552672548,
+          "average_cached_tokens_per_sample": 44.204166666666666
+        },
+        {
+          "step": 399,
+          "timestamp": "2026-10-04 18:00:52",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3333045.log",
+          "source_line": 104701,
+          "slurm_job_id": 3333045,
+          "accuracy": 0.48020833333333335,
+          "accuracy_percent": 48.020833333333336,
+          "pass_at_k": {
+            "1": 0.48020833333333335,
+            "2": 0.5967069892473117,
+            "4": 0.7033518724508714,
+            "8": 0.7828175972669855,
+            "16": 0.8229304155139715,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10152.683333333332,
+            "median": 8789.5,
+            "min": 2285,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04895833333333333,
+          "truncated_ratio": 0.057291666666666664,
+          "prefix_cache_hit_rate": 0.37242151011935654,
+          "average_cached_tokens_per_sample": 47.84375
+        },
+        {
+          "step": 419,
+          "timestamp": "2026-10-04 21:54:10",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3356224.log",
+          "source_line": 12068,
+          "slurm_job_id": 3356224,
+          "accuracy": 0.46979166666666666,
+          "accuracy_percent": 46.979166666666664,
+          "pass_at_k": {
+            "1": 0.46979166666666666,
+            "2": 0.5831317204301073,
+            "4": 0.6783926585094551,
+            "8": 0.7387353976719939,
+            "16": 0.7624356628348274,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 9988.638541666667,
+            "median": 8779.0,
+            "min": 2333,
+            "max": 32768
+          },
+          "repetition_fraction": 0.041666666666666664,
+          "truncated_ratio": 0.051041666666666666,
+          "prefix_cache_hit_rate": 0.5853739621172808,
+          "average_cached_tokens_per_sample": 75.20104166666667
+        },
+        {
+          "step": 439,
+          "timestamp": "2026-10-04 22:42:37",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3356224.log",
+          "source_line": 22465,
+          "slurm_job_id": 3356224,
+          "accuracy": 0.4822916666666667,
+          "accuracy_percent": 48.229166666666664,
+          "pass_at_k": {
+            "1": 0.4822916666666667,
+            "2": 0.5922043010752687,
+            "4": 0.6838079347423063,
+            "8": 0.7538936203252111,
+            "16": 0.792423196948193,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10126.726041666667,
+            "median": 8893.0,
+            "min": 1443,
+            "max": 32768
+          },
+          "repetition_fraction": 0.051041666666666666,
+          "truncated_ratio": 0.053125,
+          "prefix_cache_hit_rate": 0.41238810326933056,
+          "average_cached_tokens_per_sample": 52.978125
+        },
+        {
+          "step": 459,
+          "timestamp": "2026-10-04 23:30:39",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3356224.log",
+          "source_line": 32615,
+          "slurm_job_id": 3356224,
+          "accuracy": 0.4739583333333333,
+          "accuracy_percent": 47.39583333333333,
+          "pass_at_k": {
+            "1": 0.4739583333333333,
+            "2": 0.5825940860215053,
+            "4": 0.6768761586948462,
+            "8": 0.7529259861384444,
+            "16": 0.794654266905408,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10052.846875,
+            "median": 8774.5,
+            "min": 1509,
+            "max": 32768
+          },
+          "repetition_fraction": 0.046875,
+          "truncated_ratio": 0.052083333333333336,
+          "prefix_cache_hit_rate": 0.4666823430202387,
+          "average_cached_tokens_per_sample": 59.953125
+        },
+        {
+          "step": 479,
+          "timestamp": "2026-10-05 00:18:44",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3356224.log",
+          "source_line": 42719,
+          "slurm_job_id": 3356224,
+          "accuracy": 0.4822916666666667,
+          "accuracy_percent": 48.229166666666664,
+          "pass_at_k": {
+            "1": 0.4822916666666667,
+            "2": 0.5911290322580646,
+            "4": 0.6869623655913979,
+            "8": 0.7619648739181553,
+            "16": 0.7968129026801224,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10188.819791666667,
+            "median": 8882.5,
+            "min": 2335,
+            "max": 32768
+          },
+          "repetition_fraction": 0.046875,
+          "truncated_ratio": 0.058333333333333334,
+          "prefix_cache_hit_rate": 0.5092922937208095,
+          "average_cached_tokens_per_sample": 65.42708333333333
+        },
+        {
+          "step": 499,
+          "timestamp": "2026-10-05 01:05:45",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3356224.log",
+          "source_line": 52717,
+          "slurm_job_id": 3356224,
+          "accuracy": 0.4791666666666667,
+          "accuracy_percent": 47.91666666666667,
+          "pass_at_k": {
+            "1": 0.47916666666666663,
+            "2": 0.5900537634408601,
+            "4": 0.6885993696700037,
+            "8": 0.7653187840874159,
+            "16": 0.8073010626748279,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10030.115625,
+            "median": 8925.5,
+            "min": 2299,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04375,
+          "truncated_ratio": 0.04895833333333333,
+          "prefix_cache_hit_rate": 0.5051002205500779,
+          "average_cached_tokens_per_sample": 64.88854166666667
+        },
+        {
+          "step": 519,
+          "timestamp": "2026-10-05 01:54:34",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3356224.log",
+          "source_line": 63137,
+          "slurm_job_id": 3356224,
+          "accuracy": 0.4979166666666667,
+          "accuracy_percent": 49.791666666666664,
+          "pass_at_k": {
+            "1": 0.4979166666666667,
+            "2": 0.6053091397849462,
+            "4": 0.6945578420467186,
+            "8": 0.7575367597425439,
+            "16": 0.7898994682447273,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10158.610416666666,
+            "median": 8886.5,
+            "min": 1800,
+            "max": 32768
+          },
+          "repetition_fraction": 0.052083333333333336,
+          "truncated_ratio": 0.05520833333333333,
+          "prefix_cache_hit_rate": 0.40881227296315514,
+          "average_cached_tokens_per_sample": 52.51875
+        },
+        {
+          "step": 539,
+          "timestamp": "2026-10-05 02:43:12",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3356224.log",
+          "source_line": 73392,
+          "slurm_job_id": 3356224,
+          "accuracy": 0.484375,
+          "accuracy_percent": 48.4375,
+          "pass_at_k": {
+            "1": 0.484375,
+            "2": 0.5869623655913976,
+            "4": 0.6741592510196514,
+            "8": 0.741326085647554,
+            "16": 0.7853526980531396,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10205.7,
+            "median": 8891.0,
+            "min": 2264,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04791666666666667,
+          "truncated_ratio": 0.05625,
+          "prefix_cache_hit_rate": 0.4414163855734302,
+          "average_cached_tokens_per_sample": 56.70729166666667
+        },
+        {
+          "step": 559,
+          "timestamp": "2026-10-05 03:31:46",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3356224.log",
+          "source_line": 83459,
+          "slurm_job_id": 3356224,
+          "accuracy": 0.490625,
+          "accuracy_percent": 49.0625,
+          "pass_at_k": {
+            "1": 0.4906249999999999,
+            "2": 0.5942204301075268,
+            "4": 0.6836577678902483,
+            "8": 0.7479740927716457,
+            "16": 0.7862764673346494,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10159.538541666667,
+            "median": 8820.5,
+            "min": 1848,
+            "max": 32768
+          },
+          "repetition_fraction": 0.042708333333333334,
+          "truncated_ratio": 0.05520833333333333,
+          "prefix_cache_hit_rate": 0.42162363777893097,
+          "average_cached_tokens_per_sample": 54.16458333333333
+        },
+        {
+          "step": 579,
+          "timestamp": "2026-10-05 04:20:22",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3356224.log",
+          "source_line": 93379,
+          "slurm_job_id": 3356224,
+          "accuracy": 0.47604166666666664,
+          "accuracy_percent": 47.604166666666664,
+          "pass_at_k": {
+            "1": 0.47604166666666664,
+            "2": 0.5735215053763442,
+            "4": 0.6554486466444198,
+            "8": 0.7220598544124683,
+            "16": 0.7605700554740551,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 10236.045833333334,
+            "median": 9001.5,
+            "min": 2236,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04479166666666667,
+          "truncated_ratio": 0.057291666666666664,
+          "prefix_cache_hit_rate": 0.4363729242345615,
+          "average_cached_tokens_per_sample": 56.059375
+        },
+        {
+          "step": 599,
+          "timestamp": "2026-10-05 05:08:15",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3356224.log",
+          "source_line": 103524,
+          "slurm_job_id": 3356224,
+          "accuracy": 0.48333333333333334,
+          "accuracy_percent": 48.333333333333336,
+          "pass_at_k": {
+            "1": 0.48333333333333334,
+            "2": 0.5874327956989246,
+            "4": 0.6711457174638488,
+            "8": 0.7358936013107316,
+            "16": 0.7772483575228043,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10105.319791666667,
+            "median": 8964.0,
+            "min": 2157,
+            "max": 32768
+          },
+          "repetition_fraction": 0.034375,
+          "truncated_ratio": 0.04791666666666667,
+          "prefix_cache_hit_rate": 0.4768098079916969,
+          "average_cached_tokens_per_sample": 61.25416666666667
+        },
+        {
+          "step": 619,
+          "timestamp": "2026-10-05 06:03:41",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3364263.log",
+          "source_line": 11887,
+          "slurm_job_id": 3364263,
+          "accuracy": 0.484375,
+          "accuracy_percent": 48.4375,
+          "pass_at_k": {
+            "1": 0.484375,
+            "2": 0.5975806451612903,
+            "4": 0.6923776418242491,
+            "8": 0.7615228886797296,
+            "16": 0.7949405847915506,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10045.711458333333,
+            "median": 8928.0,
+            "min": 2713,
+            "max": 32768
+          },
+          "repetition_fraction": 0.03854166666666667,
+          "truncated_ratio": 0.051041666666666666,
+          "prefix_cache_hit_rate": 0.47451511416709913,
+          "average_cached_tokens_per_sample": 60.959375
+        },
+        {
+          "step": 639,
+          "timestamp": "2026-10-05 06:53:07",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3364263.log",
+          "source_line": 22144,
+          "slurm_job_id": 3364263,
+          "accuracy": 0.5020833333333333,
+          "accuracy_percent": 50.208333333333336,
+          "pass_at_k": {
+            "1": 0.5020833333333333,
+            "2": 0.6039650537634407,
+            "4": 0.6943502039302929,
+            "8": 0.764405864065486,
+            "16": 0.796584773072811,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10363.264583333334,
+            "median": 8880.5,
+            "min": 2199,
+            "max": 32768
+          },
+          "repetition_fraction": 0.042708333333333334,
+          "truncated_ratio": 0.065625,
+          "prefix_cache_hit_rate": 0.44497599896211726,
+          "average_cached_tokens_per_sample": 57.16458333333333
+        },
+        {
+          "step": 659,
+          "timestamp": "2026-10-05 07:44:14",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3364263.log",
+          "source_line": 32470,
+          "slurm_job_id": 3364263,
+          "accuracy": 0.4583333333333333,
+          "accuracy_percent": 45.83333333333333,
+          "pass_at_k": {
+            "1": 0.4583333333333333,
+            "2": 0.5594086021505376,
+            "4": 0.6421014089729329,
+            "8": 0.7036478201483762,
+            "16": 0.7538074068040495,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10264.883333333333,
+            "median": 8976.0,
+            "min": 2722,
+            "max": 32768
+          },
+          "repetition_fraction": 0.042708333333333334,
+          "truncated_ratio": 0.057291666666666664,
+          "prefix_cache_hit_rate": 0.4704365594187857,
+          "average_cached_tokens_per_sample": 60.43541666666667
+        },
+        {
+          "step": 679,
+          "timestamp": "2026-10-05 08:34:50",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3364263.log",
+          "source_line": 42754,
+          "slurm_job_id": 3364263,
+          "accuracy": 0.5083333333333333,
+          "accuracy_percent": 50.83333333333333,
+          "pass_at_k": {
+            "1": 0.5083333333333333,
+            "2": 0.6100806451612902,
+            "4": 0.6915906562847608,
+            "8": 0.7508172708517535,
+            "16": 0.7871805052010875,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10051.734375,
+            "median": 8901.0,
+            "min": 2535,
+            "max": 32768
+          },
+          "repetition_fraction": 0.034375,
+          "truncated_ratio": 0.05,
+          "prefix_cache_hit_rate": 0.45132492215879605,
+          "average_cached_tokens_per_sample": 57.98020833333333
+        },
+        {
+          "step": 699,
+          "timestamp": "2026-10-05 09:24:57",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3364263.log",
+          "source_line": 53192,
+          "slurm_job_id": 3364263,
+          "accuracy": 0.48541666666666666,
+          "accuracy_percent": 48.541666666666664,
+          "pass_at_k": {
+            "1": 0.48541666666666666,
+            "2": 0.5842741935483869,
+            "4": 0.6632480533926586,
+            "8": 0.7180295073031446,
+            "16": 0.7477781274814173,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 10311.990625,
+            "median": 9078.0,
+            "min": 1738,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04479166666666667,
+          "truncated_ratio": 0.05625,
+          "prefix_cache_hit_rate": 0.35884795018162946,
+          "average_cached_tokens_per_sample": 46.1
+        },
+        {
+          "step": 719,
+          "timestamp": "2026-10-05 10:14:26",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3364263.log",
+          "source_line": 63461,
+          "slurm_job_id": 3364263,
+          "accuracy": 0.48333333333333334,
+          "accuracy_percent": 48.333333333333336,
+          "pass_at_k": {
+            "1": 0.48333333333333334,
+            "2": 0.5938844086021504,
+            "4": 0.6798350018539118,
+            "8": 0.7365006702604032,
+            "16": 0.7619811703278713,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 10266.135416666666,
+            "median": 9151.5,
+            "min": 2806,
+            "max": 32768
+          },
+          "repetition_fraction": 0.03125,
+          "truncated_ratio": 0.051041666666666666,
+          "prefix_cache_hit_rate": 0.4928726647638817,
+          "average_cached_tokens_per_sample": 63.317708333333336
+        },
+        {
+          "step": 739,
+          "timestamp": "2026-10-05 11:02:37",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3364263.log",
+          "source_line": 73767,
+          "slurm_job_id": 3364263,
+          "accuracy": 0.49583333333333335,
+          "accuracy_percent": 49.583333333333336,
+          "pass_at_k": {
+            "1": 0.49583333333333335,
+            "2": 0.5969086021505376,
+            "4": 0.6841110493140528,
+            "8": 0.7499392614142337,
+            "16": 0.7818607004186799,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10169.388541666667,
+            "median": 8948.0,
+            "min": 1639,
+            "max": 32768
+          },
+          "repetition_fraction": 0.03333333333333333,
+          "truncated_ratio": 0.051041666666666666,
+          "prefix_cache_hit_rate": 0.34727717955371046,
+          "average_cached_tokens_per_sample": 44.61354166666667
+        },
+        {
+          "step": 759,
+          "timestamp": "2026-10-05 11:51:39",
+          "source_log": "deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3364263.log",
+          "source_line": 83913,
+          "slurm_job_id": 3364263,
+          "accuracy": 0.48125,
+          "accuracy_percent": 48.125,
+          "pass_at_k": {
+            "1": 0.48125,
+            "2": 0.5785618279569892,
+            "4": 0.6619030404152763,
+            "8": 0.7271593730292284,
+            "16": 0.7789159089019689,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10094.43125,
+            "median": 9027.5,
+            "min": 2713,
+            "max": 32768
+          },
+          "repetition_fraction": 0.03229166666666667,
+          "truncated_ratio": 0.04479166666666667,
+          "prefix_cache_hit_rate": 0.4700068111053451,
+          "average_cached_tokens_per_sample": 60.380208333333336
+        }
+      ],
+      "repeated_evaluations": [],
+      "source_files": [
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3322814.log",
+          "slurm_job_id": 3322814,
+          "evaluation_records": 11
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3332953.log",
+          "slurm_job_id": 3332953,
+          "evaluation_records": 0
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3333045.log",
+          "slurm_job_id": 3333045,
+          "evaluation_records": 10
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3356224.log",
+          "slurm_job_id": 3356224,
+          "evaluation_records": 10
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-geometry-corrected-justrl-teacher-200-s1234-3364263.log",
+          "slurm_job_id": 3364263,
+          "evaluation_records": 8
+        }
+      ]
+    },
+    "bernoulli_opd": {
+      "display_name": "Bernoulli OPD",
+      "loss_type": "bernoulli",
+      "run_name": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234",
+      "token_filter": "all",
+      "summary": {
+        "num_evaluations": 34,
+        "first_step": 0,
+        "last_step": 659,
+        "latest_accuracy": 0.48125,
+        "latest_accuracy_percent": 48.125,
+        "best_accuracy": 0.49375,
+        "best_accuracy_percent": 49.375,
+        "best_steps": [
+          559
+        ]
+      },
+      "evaluations": [
+        {
+          "step": 0,
+          "timestamp": "2026-10-03 22:33:53",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3322815.log",
+          "source_line": 6606,
+          "slurm_job_id": 3322815,
+          "accuracy": 0.29375,
+          "accuracy_percent": 29.375,
+          "pass_at_k": {
+            "1": 0.29375,
+            "2": 0.4065188172043011,
+            "4": 0.5222005932517612,
+            "8": 0.6334512135991558,
+            "16": 0.7447722733060714,
+            "32": 0.8666666666666667
+          },
+          "response_length": {
+            "mean": 16789.561458333334,
+            "median": 15153.5,
+            "min": 1978,
+            "max": 32768
+          },
+          "repetition_fraction": 0.075,
+          "truncated_ratio": 0.14166666666666666,
+          "prefix_cache_hit_rate": 0.376702776336274,
+          "average_cached_tokens_per_sample": 48.39375
+        },
+        {
+          "step": 19,
+          "timestamp": "2026-10-03 23:41:38",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3322815.log",
+          "source_line": 18199,
+          "slurm_job_id": 3322815,
+          "accuracy": 0.32083333333333336,
+          "accuracy_percent": 32.083333333333336,
+          "pass_at_k": {
+            "1": 0.32083333333333336,
+            "2": 0.4442876344086021,
+            "4": 0.5680765665554319,
+            "8": 0.6671380514595197,
+            "16": 0.7299610843512407,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 16296.409375,
+            "median": 14678.0,
+            "min": 1329,
+            "max": 32768
+          },
+          "repetition_fraction": 0.06979166666666667,
+          "truncated_ratio": 0.13958333333333334,
+          "prefix_cache_hit_rate": 0.36720777114686043,
+          "average_cached_tokens_per_sample": 47.17395833333333
+        },
+        {
+          "step": 39,
+          "timestamp": "2026-10-04 00:42:39",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3322815.log",
+          "source_line": 29614,
+          "slurm_job_id": 3322815,
+          "accuracy": 0.3260416666666667,
+          "accuracy_percent": 32.604166666666664,
+          "pass_at_k": {
+            "1": 0.3260416666666667,
+            "2": 0.44751344086021505,
+            "4": 0.5621264367816092,
+            "8": 0.6644796719368465,
+            "16": 0.7436302458089953,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 15896.341666666667,
+            "median": 14753.5,
+            "min": 1944,
+            "max": 32768
+          },
+          "repetition_fraction": 0.09583333333333334,
+          "truncated_ratio": 0.12395833333333334,
+          "prefix_cache_hit_rate": 0.39806045666839646,
+          "average_cached_tokens_per_sample": 51.1375
+        },
+        {
+          "step": 59,
+          "timestamp": "2026-10-04 01:38:30",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3322815.log",
+          "source_line": 40840,
+          "slurm_job_id": 3322815,
+          "accuracy": 0.321875,
+          "accuracy_percent": 32.1875,
+          "pass_at_k": {
+            "1": 0.321875,
+            "2": 0.44072580645161286,
+            "4": 0.5596125324434557,
+            "8": 0.6703337041156842,
+            "16": 0.752031975844917,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 15132.069791666667,
+            "median": 13310.0,
+            "min": 1831,
+            "max": 32768
+          },
+          "repetition_fraction": 0.078125,
+          "truncated_ratio": 0.10729166666666666,
+          "prefix_cache_hit_rate": 0.375551375194603,
+          "average_cached_tokens_per_sample": 48.24583333333333
+        },
+        {
+          "step": 79,
+          "timestamp": "2026-10-04 02:34:27",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3322815.log",
+          "source_line": 51986,
+          "slurm_job_id": 3322815,
+          "accuracy": 0.384375,
+          "accuracy_percent": 38.4375,
+          "pass_at_k": {
+            "1": 0.384375,
+            "2": 0.5015456989247311,
+            "4": 0.6157730812013347,
+            "8": 0.7031737099467912,
+            "16": 0.7451870650224783,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 13939.219791666666,
+            "median": 12233.0,
+            "min": 2055,
+            "max": 32768
+          },
+          "repetition_fraction": 0.08541666666666667,
+          "truncated_ratio": 0.10104166666666667,
+          "prefix_cache_hit_rate": 0.35314770368448367,
+          "average_cached_tokens_per_sample": 45.36770833333333
+        },
+        {
+          "step": 99,
+          "timestamp": "2026-10-04 10:32:35",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3333046.log",
+          "source_line": 12982,
+          "slurm_job_id": 3333046,
+          "accuracy": 0.3645833333333333,
+          "accuracy_percent": 36.45833333333333,
+          "pass_at_k": {
+            "1": 0.36458333333333326,
+            "2": 0.47674731182795693,
+            "4": 0.5886484983314796,
+            "8": 0.6808275576851772,
+            "16": 0.7261105110527175,
+            "32": 0.7333333333333333
+          },
+          "response_length": {
+            "mean": 13410.835416666667,
+            "median": 11526.0,
+            "min": 2054,
+            "max": 32768
+          },
+          "repetition_fraction": 0.08645833333333333,
+          "truncated_ratio": 0.08645833333333333,
+          "prefix_cache_hit_rate": 0.5155195900363259,
+          "average_cached_tokens_per_sample": 66.22708333333334
+        },
+        {
+          "step": 119,
+          "timestamp": "2026-10-04 13:26:15",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 13066,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.36666666666666664,
+          "accuracy_percent": 36.666666666666664,
+          "pass_at_k": {
+            "1": 0.3666666666666666,
+            "2": 0.4919354838709677,
+            "4": 0.6083982202447163,
+            "8": 0.6971893366798818,
+            "16": 0.7537434668819146,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 12957.36875,
+            "median": 10853.0,
+            "min": 2144,
+            "max": 32768
+          },
+          "repetition_fraction": 0.08854166666666667,
+          "truncated_ratio": 0.08333333333333333,
+          "prefix_cache_hit_rate": 0.42970777114686043,
+          "average_cached_tokens_per_sample": 55.203125
+        },
+        {
+          "step": 139,
+          "timestamp": "2026-10-04 14:22:05",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 24077,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.39375,
+          "accuracy_percent": 39.375,
+          "pass_at_k": {
+            "1": 0.39375,
+            "2": 0.5094758064516128,
+            "4": 0.6220615498702261,
+            "8": 0.7089243762458446,
+            "16": 0.7541629817047711,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 11602.592708333334,
+            "median": 10056.5,
+            "min": 1729,
+            "max": 32768
+          },
+          "repetition_fraction": 0.05520833333333333,
+          "truncated_ratio": 0.06770833333333333,
+          "prefix_cache_hit_rate": 0.39580630513751947,
+          "average_cached_tokens_per_sample": 50.84791666666667
+        },
+        {
+          "step": 159,
+          "timestamp": "2026-10-04 15:13:44",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 34527,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.40208333333333335,
+          "accuracy_percent": 40.208333333333336,
+          "pass_at_k": {
+            "1": 0.40208333333333335,
+            "2": 0.5233198924731183,
+            "4": 0.6302419354838711,
+            "8": 0.7027266795331312,
+            "16": 0.7400887906746274,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 11365.913541666667,
+            "median": 9880.0,
+            "min": 1354,
+            "max": 32768
+          },
+          "repetition_fraction": 0.057291666666666664,
+          "truncated_ratio": 0.06145833333333333,
+          "prefix_cache_hit_rate": 0.35693435391800726,
+          "average_cached_tokens_per_sample": 45.854166666666664
+        },
+        {
+          "step": 179,
+          "timestamp": "2026-10-04 16:03:35",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 44807,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.41041666666666665,
+          "accuracy_percent": 41.041666666666664,
+          "pass_at_k": {
+            "1": 0.41041666666666665,
+            "2": 0.5429435483870967,
+            "4": 0.6607035595105673,
+            "8": 0.7366629810267185,
+            "16": 0.7741611989704072,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 11326.248958333334,
+            "median": 9574.5,
+            "min": 2084,
+            "max": 32768
+          },
+          "repetition_fraction": 0.07291666666666667,
+          "truncated_ratio": 0.07083333333333333,
+          "prefix_cache_hit_rate": 0.49732420861442656,
+          "average_cached_tokens_per_sample": 63.889583333333334
+        },
+        {
+          "step": 199,
+          "timestamp": "2026-10-04 16:54:40",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 55369,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.434375,
+          "accuracy_percent": 43.4375,
+          "pass_at_k": {
+            "1": 0.434375,
+            "2": 0.5618951612903226,
+            "4": 0.6688811642565814,
+            "8": 0.7336090908226613,
+            "16": 0.7581374809671187,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 10863.191666666668,
+            "median": 9404.5,
+            "min": 1813,
+            "max": 32768
+          },
+          "repetition_fraction": 0.051041666666666666,
+          "truncated_ratio": 0.052083333333333336,
+          "prefix_cache_hit_rate": 0.4323511286974572,
+          "average_cached_tokens_per_sample": 55.54270833333333
+        },
+        {
+          "step": 219,
+          "timestamp": "2026-10-04 17:43:54",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 65889,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.428125,
+          "accuracy_percent": 42.8125,
+          "pass_at_k": {
+            "1": 0.428125,
+            "2": 0.5459677419354839,
+            "4": 0.6517232109751577,
+            "8": 0.7322524457374292,
+            "16": 0.7743712551771431,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10768.357291666667,
+            "median": 9113.0,
+            "min": 1735,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04895833333333333,
+          "truncated_ratio": 0.05520833333333333,
+          "prefix_cache_hit_rate": 0.4240237415672029,
+          "average_cached_tokens_per_sample": 54.47291666666667
+        },
+        {
+          "step": 239,
+          "timestamp": "2026-10-04 18:33:07",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 76276,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.4427083333333333,
+          "accuracy_percent": 44.27083333333333,
+          "pass_at_k": {
+            "1": 0.4427083333333333,
+            "2": 0.5728494623655913,
+            "4": 0.6823943270300334,
+            "8": 0.7520340897927104,
+            "16": 0.7886403930651162,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10305.404166666667,
+            "median": 9037.5,
+            "min": 1281,
+            "max": 32768
+          },
+          "repetition_fraction": 0.03958333333333333,
+          "truncated_ratio": 0.041666666666666664,
+          "prefix_cache_hit_rate": 0.37427023871302545,
+          "average_cached_tokens_per_sample": 48.08125
+        },
+        {
+          "step": 259,
+          "timestamp": "2026-10-04 19:20:54",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 86646,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.46458333333333335,
+          "accuracy_percent": 46.458333333333336,
+          "pass_at_k": {
+            "1": 0.46458333333333335,
+            "2": 0.5800403225806451,
+            "4": 0.6791509084167593,
+            "8": 0.7514922056479344,
+            "16": 0.7952585535189395,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10355.957291666668,
+            "median": 8952.5,
+            "min": 1597,
+            "max": 32768
+          },
+          "repetition_fraction": 0.040625,
+          "truncated_ratio": 0.04583333333333333,
+          "prefix_cache_hit_rate": 0.40211468604047745,
+          "average_cached_tokens_per_sample": 51.65833333333333
+        },
+        {
+          "step": 279,
+          "timestamp": "2026-10-04 20:12:58",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 96932,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.43020833333333336,
+          "accuracy_percent": 43.020833333333336,
+          "pass_at_k": {
+            "1": 0.43020833333333336,
+            "2": 0.5425403225806451,
+            "4": 0.6461299592139415,
+            "8": 0.7188889617777272,
+            "16": 0.754360507918084,
+            "32": 0.7666666666666667
+          },
+          "response_length": {
+            "mean": 10777.778125,
+            "median": 9031.0,
+            "min": 1869,
+            "max": 32768
+          },
+          "repetition_fraction": 0.059375,
+          "truncated_ratio": 0.06354166666666666,
+          "prefix_cache_hit_rate": 0.47491242864556305,
+          "average_cached_tokens_per_sample": 61.010416666666664
+        },
+        {
+          "step": 299,
+          "timestamp": "2026-10-04 21:04:59",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 107410,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.44479166666666664,
+          "accuracy_percent": 44.479166666666664,
+          "pass_at_k": {
+            "1": 0.44479166666666664,
+            "2": 0.5610887096774193,
+            "4": 0.6623303670745273,
+            "8": 0.7412472357700389,
+            "16": 0.7934681216267927,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10488.776041666666,
+            "median": 9055.0,
+            "min": 1922,
+            "max": 32768
+          },
+          "repetition_fraction": 0.05416666666666667,
+          "truncated_ratio": 0.05416666666666667,
+          "prefix_cache_hit_rate": 0.4168072132848988,
+          "average_cached_tokens_per_sample": 53.545833333333334
+        },
+        {
+          "step": 319,
+          "timestamp": "2026-10-04 21:54:25",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 117707,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.45625,
+          "accuracy_percent": 45.625,
+          "pass_at_k": {
+            "1": 0.45625,
+            "2": 0.5735887096774195,
+            "4": 0.6749221357063405,
+            "8": 0.7479549927269615,
+            "16": 0.7863135909879432,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10430.19375,
+            "median": 9001.5,
+            "min": 1579,
+            "max": 32768
+          },
+          "repetition_fraction": 0.05416666666666667,
+          "truncated_ratio": 0.05416666666666667,
+          "prefix_cache_hit_rate": 0.39957673845355474,
+          "average_cached_tokens_per_sample": 51.33229166666667
+        },
+        {
+          "step": 339,
+          "timestamp": "2026-10-04 22:44:48",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 128262,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.453125,
+          "accuracy_percent": 45.3125,
+          "pass_at_k": {
+            "1": 0.45312499999999994,
+            "2": 0.5682123655913979,
+            "4": 0.6712374860956619,
+            "8": 0.7566991845957364,
+            "16": 0.8126537805811078,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10601.295833333334,
+            "median": 9344.0,
+            "min": 1439,
+            "max": 32768
+          },
+          "repetition_fraction": 0.058333333333333334,
+          "truncated_ratio": 0.051041666666666666,
+          "prefix_cache_hit_rate": 0.37520271146860407,
+          "average_cached_tokens_per_sample": 48.20104166666667
+        },
+        {
+          "step": 359,
+          "timestamp": "2026-10-04 23:35:47",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 138775,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.48541666666666666,
+          "accuracy_percent": 48.541666666666664,
+          "pass_at_k": {
+            "1": 0.48541666666666666,
+            "2": 0.6001344086021504,
+            "4": 0.702852243233222,
+            "8": 0.7741838573406982,
+            "16": 0.7986836340365944,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10445.866666666667,
+            "median": 9076.5,
+            "min": 1692,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04479166666666667,
+          "truncated_ratio": 0.04791666666666667,
+          "prefix_cache_hit_rate": 0.45288174623767513,
+          "average_cached_tokens_per_sample": 58.18020833333333
+        },
+        {
+          "step": 379,
+          "timestamp": "2026-10-05 00:26:46",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 149265,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.4875,
+          "accuracy_percent": 48.75,
+          "pass_at_k": {
+            "1": 0.4875,
+            "2": 0.6086021505376343,
+            "4": 0.7048053392658511,
+            "8": 0.7703944775613298,
+            "16": 0.797161794503616,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10397.882291666667,
+            "median": 9044.0,
+            "min": 2213,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04375,
+          "truncated_ratio": 0.04479166666666667,
+          "prefix_cache_hit_rate": 0.4929294239750908,
+          "average_cached_tokens_per_sample": 63.325
+        },
+        {
+          "step": 399,
+          "timestamp": "2026-10-05 01:19:00",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "source_line": 159655,
+          "slurm_job_id": 3337158,
+          "accuracy": 0.471875,
+          "accuracy_percent": 47.1875,
+          "pass_at_k": {
+            "1": 0.471875,
+            "2": 0.5975134408602151,
+            "4": 0.6971514645902855,
+            "8": 0.7640262748416251,
+            "16": 0.7950499490869544,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10825.213541666666,
+            "median": 9488.0,
+            "min": 1405,
+            "max": 32768
+          },
+          "repetition_fraction": 0.05625,
+          "truncated_ratio": 0.05416666666666667,
+          "prefix_cache_hit_rate": 0.3756162428645563,
+          "average_cached_tokens_per_sample": 48.25416666666667
+        },
+        {
+          "step": 419,
+          "timestamp": "2026-10-05 02:30:16",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "source_line": 12091,
+          "slurm_job_id": 3364211,
+          "accuracy": 0.47708333333333336,
+          "accuracy_percent": 47.708333333333336,
+          "pass_at_k": {
+            "1": 0.47708333333333336,
+            "2": 0.6032930107526882,
+            "4": 0.704108268446422,
+            "8": 0.7706815740186153,
+            "16": 0.7975247415740847,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10594.569791666667,
+            "median": 9351.5,
+            "min": 1857,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04479166666666667,
+          "truncated_ratio": 0.04791666666666667,
+          "prefix_cache_hit_rate": 0.4330808899844318,
+          "average_cached_tokens_per_sample": 55.63645833333333
+        },
+        {
+          "step": 439,
+          "timestamp": "2026-10-05 03:19:35",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "source_line": 22430,
+          "slurm_job_id": 3364211,
+          "accuracy": 0.4625,
+          "accuracy_percent": 46.25,
+          "pass_at_k": {
+            "1": 0.4625,
+            "2": 0.5692876344086021,
+            "4": 0.6570810159436411,
+            "8": 0.7259627696490878,
+            "16": 0.7779245766111252,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10447.321875,
+            "median": 9273.0,
+            "min": 1985,
+            "max": 32768
+          },
+          "repetition_fraction": 0.05,
+          "truncated_ratio": 0.04583333333333333,
+          "prefix_cache_hit_rate": 0.4732096523092891,
+          "average_cached_tokens_per_sample": 60.791666666666664
+        },
+        {
+          "step": 459,
+          "timestamp": "2026-10-05 04:11:11",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "source_line": 33001,
+          "slurm_job_id": 3364211,
+          "accuracy": 0.484375,
+          "accuracy_percent": 48.4375,
+          "pass_at_k": {
+            "1": 0.484375,
+            "2": 0.5944220430107525,
+            "4": 0.6891907675194662,
+            "8": 0.7604784835318762,
+            "16": 0.7959128575685747,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10615.321875,
+            "median": 9200.0,
+            "min": 2422,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04895833333333333,
+          "truncated_ratio": 0.053125,
+          "prefix_cache_hit_rate": 0.365683380902958,
+          "average_cached_tokens_per_sample": 46.978125
+        },
+        {
+          "step": 479,
+          "timestamp": "2026-10-05 05:01:00",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "source_line": 43540,
+          "slurm_job_id": 3364211,
+          "accuracy": 0.47291666666666665,
+          "accuracy_percent": 47.291666666666664,
+          "pass_at_k": {
+            "1": 0.47291666666666665,
+            "2": 0.587231182795699,
+            "4": 0.6872534297367445,
+            "8": 0.7620339250005547,
+            "16": 0.7963993799564814,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10285.420833333334,
+            "median": 9236.5,
+            "min": 1691,
+            "max": 32768
+          },
+          "repetition_fraction": 0.035416666666666666,
+          "truncated_ratio": 0.036458333333333336,
+          "prefix_cache_hit_rate": 0.3918980280228334,
+          "average_cached_tokens_per_sample": 50.34583333333333
+        },
+        {
+          "step": 499,
+          "timestamp": "2026-10-05 05:50:17",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "source_line": 53910,
+          "slurm_job_id": 3364211,
+          "accuracy": 0.4666666666666667,
+          "accuracy_percent": 46.666666666666664,
+          "pass_at_k": {
+            "1": 0.4666666666666667,
+            "2": 0.5842069892473117,
+            "4": 0.6826501668520578,
+            "8": 0.7552802829354553,
+            "16": 0.7940477884053635,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10620.516666666666,
+            "median": 9277.5,
+            "min": 2434,
+            "max": 32768
+          },
+          "repetition_fraction": 0.04895833333333333,
+          "truncated_ratio": 0.04895833333333333,
+          "prefix_cache_hit_rate": 0.47821257135443695,
+          "average_cached_tokens_per_sample": 61.434375
+        },
+        {
+          "step": 519,
+          "timestamp": "2026-10-05 06:39:17",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "source_line": 64229,
+          "slurm_job_id": 3364211,
+          "accuracy": 0.48854166666666665,
+          "accuracy_percent": 48.854166666666664,
+          "pass_at_k": {
+            "1": 0.48854166666666665,
+            "2": 0.5995967741935484,
+            "4": 0.6989302929180572,
+            "8": 0.7718936044798114,
+            "16": 0.812751903507172,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10385.241666666667,
+            "median": 9336.5,
+            "min": 1802,
+            "max": 32768
+          },
+          "repetition_fraction": 0.03125,
+          "truncated_ratio": 0.0375,
+          "prefix_cache_hit_rate": 0.4703879086663207,
+          "average_cached_tokens_per_sample": 60.42916666666667
+        },
+        {
+          "step": 539,
+          "timestamp": "2026-10-05 07:27:53",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "source_line": 74569,
+          "slurm_job_id": 3364211,
+          "accuracy": 0.49166666666666664,
+          "accuracy_percent": 49.166666666666664,
+          "pass_at_k": {
+            "1": 0.49166666666666664,
+            "2": 0.6048387096774194,
+            "4": 0.7048776418242492,
+            "8": 0.7753697555688657,
+            "16": 0.8131966897139997,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10087.253125,
+            "median": 9262.5,
+            "min": 1694,
+            "max": 32768
+          },
+          "repetition_fraction": 0.022916666666666665,
+          "truncated_ratio": 0.030208333333333334,
+          "prefix_cache_hit_rate": 0.5015324987026466,
+          "average_cached_tokens_per_sample": 64.43020833333334
+        },
+        {
+          "step": 559,
+          "timestamp": "2026-10-05 08:16:01",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "source_line": 85122,
+          "slurm_job_id": 3364211,
+          "accuracy": 0.49375,
+          "accuracy_percent": 49.375,
+          "pass_at_k": {
+            "1": 0.49375,
+            "2": 0.602284946236559,
+            "4": 0.6868140526510939,
+            "8": 0.7514138818376862,
+            "16": 0.8033933117775921,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10152.783333333333,
+            "median": 9269.0,
+            "min": 1982,
+            "max": 32768
+          },
+          "repetition_fraction": 0.028125,
+          "truncated_ratio": 0.030208333333333334,
+          "prefix_cache_hit_rate": 0.4382378697457187,
+          "average_cached_tokens_per_sample": 56.29895833333333
+        },
+        {
+          "step": 579,
+          "timestamp": "2026-10-05 09:03:56",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "source_line": 95330,
+          "slurm_job_id": 3364211,
+          "accuracy": 0.48020833333333335,
+          "accuracy_percent": 48.020833333333336,
+          "pass_at_k": {
+            "1": 0.48020833333333335,
+            "2": 0.5926075268817204,
+            "4": 0.6954829440118651,
+            "8": 0.774081020697261,
+            "16": 0.8142783361584407,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10017.241666666667,
+            "median": 8907.5,
+            "min": 2028,
+            "max": 32768
+          },
+          "repetition_fraction": 0.028125,
+          "truncated_ratio": 0.03229166666666667,
+          "prefix_cache_hit_rate": 0.5034136611312922,
+          "average_cached_tokens_per_sample": 64.671875
+        },
+        {
+          "step": 599,
+          "timestamp": "2026-10-05 09:52:06",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "source_line": 105600,
+          "slurm_job_id": 3364211,
+          "accuracy": 0.490625,
+          "accuracy_percent": 49.0625,
+          "pass_at_k": {
+            "1": 0.490625,
+            "2": 0.6008064516129032,
+            "4": 0.6975704486466444,
+            "8": 0.7719795689417491,
+            "16": 0.8134000562442794,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 10073.434375,
+            "median": 9225.0,
+            "min": 1907,
+            "max": 32768
+          },
+          "repetition_fraction": 0.030208333333333334,
+          "truncated_ratio": 0.03125,
+          "prefix_cache_hit_rate": 0.4905049948105864,
+          "average_cached_tokens_per_sample": 63.01354166666667
+        },
+        {
+          "step": 619,
+          "timestamp": "2026-10-05 10:40:26",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "source_line": 115974,
+          "slurm_job_id": 3364211,
+          "accuracy": 0.47708333333333336,
+          "accuracy_percent": 47.708333333333336,
+          "pass_at_k": {
+            "1": 0.47708333333333336,
+            "2": 0.5879704301075268,
+            "4": 0.6871700037078234,
+            "8": 0.7571405138346184,
+            "16": 0.7916107179385218,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10095.376041666666,
+            "median": 9164.5,
+            "min": 1693,
+            "max": 32768
+          },
+          "repetition_fraction": 0.03125,
+          "truncated_ratio": 0.028125,
+          "prefix_cache_hit_rate": 0.4934645822522055,
+          "average_cached_tokens_per_sample": 63.39375
+        },
+        {
+          "step": 639,
+          "timestamp": "2026-10-05 11:28:03",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "source_line": 126123,
+          "slurm_job_id": 3364211,
+          "accuracy": 0.48854166666666665,
+          "accuracy_percent": 48.854166666666664,
+          "pass_at_k": {
+            "1": 0.48854166666666665,
+            "2": 0.5991263440860216,
+            "4": 0.6965007415647015,
+            "8": 0.7716000430994868,
+            "16": 0.8119923361665484,
+            "32": 0.8333333333333334
+          },
+          "response_length": {
+            "mean": 9827.891666666666,
+            "median": 9112.5,
+            "min": 1750,
+            "max": 32768
+          },
+          "repetition_fraction": 0.027083333333333334,
+          "truncated_ratio": 0.023958333333333335,
+          "prefix_cache_hit_rate": 0.45602782823040994,
+          "average_cached_tokens_per_sample": 58.584375
+        },
+        {
+          "step": 659,
+          "timestamp": "2026-10-05 12:15:55",
+          "source_log": "deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "source_line": 136345,
+          "slurm_job_id": 3364211,
+          "accuracy": 0.48125,
+          "accuracy_percent": 48.125,
+          "pass_at_k": {
+            "1": 0.48125,
+            "2": 0.5881048387096773,
+            "4": 0.6878763440860214,
+            "8": 0.762451926642138,
+            "16": 0.7957015313708703,
+            "32": 0.8
+          },
+          "response_length": {
+            "mean": 10169.8125,
+            "median": 9110.5,
+            "min": 2259,
+            "max": 32768
+          },
+          "repetition_fraction": 0.03333333333333333,
+          "truncated_ratio": 0.03333333333333333,
+          "prefix_cache_hit_rate": 0.474206992734821,
+          "average_cached_tokens_per_sample": 60.91979166666667
+        }
+      ],
+      "repeated_evaluations": [],
+      "source_files": [
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3322815.log",
+          "slurm_job_id": 3322815,
+          "evaluation_records": 5
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3332954.log",
+          "slurm_job_id": 3332954,
+          "evaluation_records": 0
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3333046.log",
+          "slurm_job_id": 3333046,
+          "evaluation_records": 1
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3337158.log",
+          "slurm_job_id": 3337158,
+          "evaluation_records": 15
+        },
+        {
+          "path": "<WORKSPACE>/logs/deepseek-r1-distill-opd-bernoulli-justrl-teacher-200-s1234-3364211.log",
+          "slurm_job_id": 3364211,
+          "evaluation_records": 13
+        }
+      ]
+    }
+  }
+}

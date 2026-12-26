@@ -1,0 +1,12 @@
+{
+  "avg_at_k": 0.48743386243386244,
+  "correct_samples": 737,
+  "dataset": "MBPP+",
+  "dataset_hash": "ee43ecabebf20deef4bb776a405ac5b1",
+  "official_evalplus_pass_at_1": null,
+  "pass_at_k": 0.5925925925925926,
+  "samples_per_task": 4,
+  "tasks": 378,
+  "tasks_with_any_correct": 224,
+  "total_samples": 1512
+}

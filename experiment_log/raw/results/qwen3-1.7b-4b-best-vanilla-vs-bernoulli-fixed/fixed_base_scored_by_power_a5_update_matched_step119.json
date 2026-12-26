@@ -1,0 +1,7 @@
+{
+  "source_dump": "<WORKSPACE>/results/opd-fixed-probe-s5678/generated_base/rollout_data/eval_0.pt",
+  "output": "<WORKSPACE>/results/qwen3-1.7b-4b-best-vanilla-vs-bernoulli-fixed/fixed_base_scored_by_power_a5_update_matched_step119.pt",
+  "teacher_label": "power_update_matched",
+  "teacher_model": "<WORKSPACE>/outputs/qwen3-1.7b-opd-poweropd-a5-update-matched-all-200-s1234-avg8/model_only_hf/step_0000119",
+  "num_samples": 120
+}

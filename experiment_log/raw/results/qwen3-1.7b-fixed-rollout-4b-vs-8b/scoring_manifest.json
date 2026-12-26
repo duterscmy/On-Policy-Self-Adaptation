@@ -1,0 +1,60 @@
+{
+  "source_run": "<WORKSPACE>/opd_logprob_probe/runs/aime_qwen3_1p7b_vs_4b",
+  "fixed_student_rollout": {
+    "experiment_name": "aime_qwen3_1p7b_vs_4b",
+    "config": {
+      "experiment_name": "aime_qwen3_1p7b_vs_4b",
+      "output_dir": "runs/aime_qwen3_1p7b_vs_4b",
+      "seed": 1234,
+      "dataset": {
+        "name": "HuggingFaceH4/aime_2024",
+        "split": "train",
+        "problem_field": "problem",
+        "id_field": "id",
+        "answer_field": "answer",
+        "solution_field": "solution",
+        "num_questions": 10,
+        "random_subset": true
+      },
+      "models": {
+        "student": "Qwen/Qwen3-1.7B",
+        "teacher": "Qwen/Qwen3-4B",
+        "dtype": "bfloat16",
+        "attn_implementation": "sdpa",
+        "device": "cuda"
+      },
+      "prompt": {
+        "enable_thinking": true,
+        "system": "You are a careful mathematical reasoner. Solve the problem step by step and give the final answer clearly.",
+        "user_template": "{problem}"
+      },
+      "generation": {
+        "num_rollouts_per_problem": 8,
+        "rollout_batch_size": 2,
+        "max_new_tokens": 4096,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "do_sample": true
+      },
+      "scoring": {
+        "logit_chunk_size": 128,
+        "compute_entropy": true,
+        "compute_exact_rank": true
+      }
+    },
+    "student_model": "Qwen/Qwen3-1.7B",
+    "teacher_model": "Qwen/Qwen3-4B",
+    "torch_version": "2.6.0+cu126",
+    "cuda_version": "12.6",
+    "platform": "Linux-5.14.0-687.48.1.el9_8.aarch64+64k-aarch64-with-glibc2.34",
+    "machine": "aarch64",
+    "gpu": "NVIDIA GH200 120GB",
+    "created_unix_time": 1790153534.485537
+  },
+  "student_tokenizer": "<WORKSPACE>/models/Qwen3-1.7B",
+  "teacher4b": "<WORKSPACE>/models/Qwen3-4B-Instruct-2507",
+  "teacher8b": "<WORKSPACE>/models/Qwen3-8B",
+  "combined_token_scores": "<WORKSPACE>/results/qwen3-1.7b-fixed-rollout-4b-vs-8b/token_level_teacher_comparison.parquet",
+  "note": "No rollout was regenerated; both teachers scored identical fixed response token IDs."
+}

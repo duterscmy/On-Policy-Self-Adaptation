@@ -1,0 +1,7 @@
+{
+  "source_dump": "<WORKSPACE>/results/opd-fixed-probe-s5678/generated_base/rollout_data/eval_0.pt",
+  "output": "<WORKSPACE>/results/qwen3-1.7b-4b-best-vanilla-vs-bernoulli-fixed/fixed_base_scored_by_geometry_step39.pt",
+  "teacher_label": "geometry",
+  "teacher_model": "<WORKSPACE>/outputs/qwen3-1.7b-opd-gc-all-700-4b/model_only_hf/step_0000039",
+  "num_samples": 120
+}

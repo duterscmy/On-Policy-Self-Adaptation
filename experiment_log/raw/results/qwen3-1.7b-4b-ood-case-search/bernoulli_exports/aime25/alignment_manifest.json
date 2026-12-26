@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "alignment_key": "prompt",
+  "alignment": "Grouped by prompt. Prompt order follows the reference source; repeat_index preserves each source's generation order within that prompt. Repeat indices align storage order, but stochastic draws have no semantic one-to-one pairing.",
+  "reference_source": "bernoulli",
+  "source_order": [
+    "bernoulli"
+  ],
+  "tokenizer": "<WORKSPACE>/models/Qwen3-1.7B",
+  "num_prompts": 30,
+  "repeats_per_prompt": [
+    32
+  ],
+  "sources": {
+    "bernoulli": {
+      "path": "<WORKSPACE>/results/qwen3-1.7b-opd-bernoulli-s1234-step39-maxlen38912/aime25/rollout_data/eval_0.pt",
+      "num_samples": 960,
+      "num_prompts": 30
+    }
+  }
+}

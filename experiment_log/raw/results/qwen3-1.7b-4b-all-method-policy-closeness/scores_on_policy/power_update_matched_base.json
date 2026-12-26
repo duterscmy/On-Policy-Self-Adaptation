@@ -1,0 +1,9 @@
+{
+  "model_label": "base",
+  "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/power_update_matched/rollout_data/eval_0.pt",
+  "model_path": "<WORKSPACE>/models/Qwen3-1.7B",
+  "top_k": 20,
+  "top_k_positions": 256,
+  "top_k_blocks": 4,
+  "num_samples": 120
+}

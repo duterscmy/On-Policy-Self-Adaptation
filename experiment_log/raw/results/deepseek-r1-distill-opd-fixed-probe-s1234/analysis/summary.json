@@ -1,0 +1,69 @@
+{
+  "pairs": {
+    "student0_vs_step99": {
+      "comparator_higher_probability_fraction": 0.5794158481547442,
+      "comparator_probability_mean": 0.6745227144044313,
+      "comparator_probability_median": 0.8755998346998145,
+      "gap_abs_le_0.1_fraction": 0.8244884195631839,
+      "gap_abs_le_0.25_fraction": 0.9566922651611943,
+      "gap_abs_le_0.5_fraction": 0.9935190104951191,
+      "gap_abs_le_1_fraction": 0.9996965855812003,
+      "gap_abs_mean": 0.0524655603844504,
+      "gap_abs_median": 0.010333746671676636,
+      "gap_abs_p90": 0.1576042652130127,
+      "gap_signed_mean": -0.005141461587533548,
+      "gap_signed_median": 1.644960866542533e-05,
+      "gradient_proxy_abs_mean": 0.03959407568267982,
+      "gradient_proxy_abs_median": 0.0013457953204684362,
+      "high_confidence_gradient_mass_fraction": 0.06865509975607968,
+      "high_confidence_token_fraction": 0.6738719202897249,
+      "num_tokens": 1390837,
+      "probability_gap_abs_mean": 0.012876998621502647,
+      "probability_gap_abs_median": 0.003611140268145352,
+      "student_higher_probability_fraction": 0.41162695556704343,
+      "student_probability_mean": 0.6719245258824764,
+      "student_probability_median": 0.8670295458602166
+    },
+    "student0_vs_teacher": {
+      "comparator_higher_probability_fraction": 0.4252123002192205,
+      "comparator_probability_mean": 0.6546062841477079,
+      "comparator_probability_median": 0.8516817633807007,
+      "gap_abs_le_0.1_fraction": 0.5945153889348644,
+      "gap_abs_le_0.25_fraction": 0.732639410657036,
+      "gap_abs_le_0.5_fraction": 0.8437307894454922,
+      "gap_abs_le_1_fraction": 0.9329216867253316,
+      "gap_abs_mean": 0.2630683507387181,
+      "gap_abs_median": 0.04527512192726135,
+      "gap_abs_p90": 0.747132897377015,
+      "gap_signed_mean": -0.1273083410079516,
+      "gap_signed_median": -0.00013027388195041567,
+      "gradient_proxy_abs_mean": 0.19199805144050022,
+      "gradient_proxy_abs_median": 0.006469977842973711,
+      "high_confidence_gradient_mass_fraction": 0.07867520696790717,
+      "high_confidence_token_fraction": 0.6738719202897249,
+      "num_tokens": 1390837,
+      "probability_gap_abs_mean": 0.05533302426722228,
+      "probability_gap_abs_median": 0.015167507380397046,
+      "student_higher_probability_fraction": 0.5709490040889047,
+      "student_probability_mean": 0.6719245258824764,
+      "student_probability_median": 0.8670295458602166
+    }
+  },
+  "rollout": {
+    "accuracy": 0.275,
+    "num_samples": 120,
+    "response_tokens_mean": 11590.308333333332,
+    "response_tokens_median": 12260.5,
+    "truncated_samples": 26
+  },
+  "training_direction": {
+    "direction_agreement_fraction": 0.5576350557135239,
+    "direction_cosine": 0.253993012959916,
+    "gap_shrunk_token_fraction": 0.5089992572817663,
+    "initial_teacher_gap_abs_mean": 0.2630683507387181,
+    "initial_teacher_gap_abs_median": 0.04527512192726135,
+    "num_tokens": 1390837,
+    "step99_teacher_gap_abs_mean": 0.2575354695549374,
+    "step99_teacher_gap_abs_median": 0.044249773025512695
+  }
+}

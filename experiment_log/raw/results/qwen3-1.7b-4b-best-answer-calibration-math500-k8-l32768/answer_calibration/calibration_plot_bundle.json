@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "title": "Answer-level consistency calibration of Qwen3-1.7B policies trained in the Qwen3-4B teacher setting",
+  "created_date": "2026-10-22",
+  "value_units": "All rates, probabilities, gaps, ECE values, and confidence intervals are stored as proportions in [0,1], not percentages.",
+  "experiment": {
+    "student_model": "Qwen3-1.7B",
+    "teacher_setting": "Qwen3-4B-Instruct-2507",
+    "important_model_note": "The evaluated policies are 1.7B students. The phrase 4B setting refers to the teacher used during training, not a 4B student.",
+    "dataset": "MATH-500",
+    "dataset_path": "<WORKSPACE>/data/math-500/math-500.jsonl",
+    "number_of_problems": 500,
+    "samples_per_problem_per_model": 8,
+    "responses_per_model": 4000,
+    "number_of_models": 7,
+    "total_responses": 28000,
+    "inference": {
+      "engine": "SGLang",
+      "attention_backend": "triton",
+      "chat_template_tokenizer": "Qwen3-1.7B base tokenizer",
+      "thinking_enabled": false,
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "max_new_tokens": 32768,
+      "base_seed": 42,
+      "per_response_seed_formula": "42 + problem_index * 8 + sample_id",
+      "same_seeds_across_models": true
+    },
+    "checkpoint_selection": {
+      "rule": "Each trained method uses its previously selected best checkpoint; checkpoint selection was not performed on MATH-500 calibration results.",
+      "models": [
+        {"key": "base", "label": "Base", "checkpoint": "Qwen3-1.7B pretrained base"},
+        {"key": "vanilla", "label": "Vanilla OPD", "checkpoint_step": 119},
+        {"key": "geometry", "label": "Geometry-corrected OPD", "checkpoint_step": 39},
+        {"key": "bernoulli", "label": "Bernoulli OPD", "checkpoint_step": 39},
+        {"key": "balanced", "label": "Balanced Bernoulli OPD", "checkpoint_step": 39, "objective_parameters": {"alpha": 0.5, "probability_bins": 10, "maximum_weight": 5}},
+        {"key": "sure", "label": "SuRe", "checkpoint_step": 139},
+        {"key": "power", "label": "PowerOPD alpha=5 update-matched", "checkpoint_step": 119}
+      ]
+    }
+  },
+  "methodology": {
+    "metric_name": "answer-level consistency calibration",
+    "unit_of_analysis": "one MATH-500 problem",
+    "answer_processing": [
+      "Extract the final answer from each of the eight sampled responses.",
+      "Normalize extracted mathematical answers.",
+      "Cluster answers by exact match or semantic mathematical equivalence using the existing MathD and SymPy graders.",
+      "All failed answer extractions are represented as one INVALID equivalence class."
+    ],
+    "prediction": "The largest answer cluster is the predicted answer. If multiple clusters tie, the cluster containing the earliest generated sample is selected.",
+    "confidence": "modal_cluster_size / 8",
+    "correctness": "The saved Slime mathematical reward of the selected answer cluster. Equivalent answers are required to have consistent rewards.",
+    "accuracy": "Mean correctness of the selected modal answer over 500 problems.",
+    "ece": {
+      "full_name": "Expected Calibration Error",
+      "number_of_bins": 10,
+      "binning": "equal-width bins over [0,1]",
+      "formula": "sum_b (n_b / N) * abs(mean_confidence_b - accuracy_b)",
+      "note": "With K=8, observed confidence is discrete: 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, or 1.0."
+    },
+    "brier": "Mean squared error between answer-level consistency confidence and modal-answer correctness.",
+    "signed_calibration_gap": "mean_confidence - accuracy; positive means overall overconfidence and negative means overall underconfidence.",
+    "bootstrap": {
+      "repetitions": 10000,
+      "seed": 20261021,
+      "confidence_level": 0.95,
+      "resampling_unit": "problem",
+      "individual_model_intervals": "ordinary problem-level bootstrap percentile intervals",
+      "delta_intervals": "paired problem-level bootstrap against Base using the same resampled problem keys"
+    },
+    "caveat": "Consistency confidence is a sampling-based answer-level proxy. It is not the exact probability mass that the language model assigns to all possible correct solutions."
+  },
+  "results": [
+    {
+      "key": "base",
+      "label": "Base",
+      "step": null,
+      "accuracy": {"value": 0.766, "ci95": [0.728, 0.802]},
+      "mean_confidence": 0.78125,
+      "signed_calibration_gap": 0.01525,
+      "ece": {"value": 0.02675, "ci95": [0.02625, 0.066], "delta_vs_base": 0.0, "delta_ci95": [0.0, 0.0]},
+      "brier": {"value": 0.10665625, "ci95": [0.09009375, 0.12390703125], "delta_vs_base": 0.0, "delta_ci95": [0.0, 0.0]},
+      "rmsce": 0.0320148922,
+      "mce": 0.125,
+      "nll": 0.6611475133,
+      "tie_rate": 0.086,
+      "invalid_response_rate": 0.01225
+    },
+    {
+      "key": "vanilla",
+      "label": "Vanilla OPD",
+      "step": 119,
+      "accuracy": {"value": 0.884, "ci95": [0.854, 0.912]},
+      "mean_confidence": 0.88,
+      "signed_calibration_gap": -0.004,
+      "ece": {"value": 0.048, "ci95": [0.0345, 0.072], "delta_vs_base": 0.02125, "delta_ci95": [-0.018, 0.033]},
+      "brier": {"value": 0.0659375, "ci95": [0.05259375, 0.0810328125], "delta_vs_base": -0.04071875, "delta_ci95": [-0.05728125, -0.02403046875]},
+      "rmsce": 0.0648233534,
+      "mce": 0.2065217391,
+      "nll": 0.5988357373,
+      "tie_rate": 0.032,
+      "invalid_response_rate": 0.0185
+    },
+    {
+      "key": "geometry",
+      "label": "Geometry-corrected OPD",
+      "step": 39,
+      "accuracy": {"value": 0.896, "ci95": [0.868, 0.922]},
+      "mean_confidence": 0.8955,
+      "signed_calibration_gap": -0.0005,
+      "ece": {"value": 0.0515, "ci95": [0.038, 0.0725], "delta_vs_base": 0.02475, "delta_ci95": [-0.0145, 0.03375]},
+      "brier": {"value": 0.0518125, "ci95": [0.0395625, 0.06540703125], "delta_vs_base": -0.05484375, "delta_ci95": [-0.07109375, -0.03890625]},
+      "rmsce": 0.0823234323,
+      "mce": 0.3161764706,
+      "nll": 0.4615093793,
+      "tie_rate": 0.042,
+      "invalid_response_rate": 0.02525
+    },
+    {
+      "key": "bernoulli",
+      "label": "Bernoulli OPD",
+      "step": 39,
+      "accuracy": {"value": 0.918, "ci95": [0.892, 0.942]},
+      "mean_confidence": 0.9125,
+      "signed_calibration_gap": -0.0055,
+      "ece": {"value": 0.038, "ci95": [0.025, 0.0585], "delta_vs_base": 0.01125, "delta_ci95": [-0.028, 0.02000625]},
+      "brier": {"value": 0.0490625, "ci95": [0.03678125, 0.06265625], "delta_vs_base": -0.05759375, "delta_ci95": [-0.074125, -0.04140625]},
+      "rmsce": 0.0576314042,
+      "mce": 0.1630434783,
+      "nll": 0.4485278972,
+      "tie_rate": 0.024,
+      "invalid_response_rate": 0.0185
+    },
+    {
+      "key": "balanced",
+      "label": "Balanced Bernoulli OPD",
+      "step": 39,
+      "accuracy": {"value": 0.908, "ci95": [0.882, 0.932]},
+      "mean_confidence": 0.912,
+      "signed_calibration_gap": 0.004,
+      "ece": {"value": 0.034, "ci95": [0.02475, 0.0555], "delta_vs_base": 0.00725, "delta_ci95": [-0.0295, 0.018]},
+      "brier": {"value": 0.0471875, "ci95": [0.0354375, 0.060125], "delta_vs_base": -0.05946875, "delta_ci95": [-0.07662578125, -0.04290546875]},
+      "rmsce": 0.0590769336,
+      "mce": 0.375,
+      "nll": 0.3942690704,
+      "tie_rate": 0.028,
+      "invalid_response_rate": 0.01975
+    },
+    {
+      "key": "sure",
+      "label": "SuRe",
+      "step": 139,
+      "accuracy": {"value": 0.876, "ci95": [0.846, 0.904]},
+      "mean_confidence": 0.8815,
+      "signed_calibration_gap": 0.0055,
+      "ece": {"value": 0.062, "ci95": [0.04425, 0.0845], "delta_vs_base": 0.03525, "delta_ci95": [-0.00675, 0.04425]},
+      "brier": {"value": 0.06425, "ci95": [0.05034296875, 0.079125], "delta_vs_base": -0.04240625, "delta_ci95": [-0.05934375, -0.0258125]},
+      "rmsce": 0.0860676892,
+      "mce": 0.2307692308,
+      "nll": 0.5935988612,
+      "tie_rate": 0.036,
+      "invalid_response_rate": 0.01925
+    },
+    {
+      "key": "power",
+      "label": "PowerOPD alpha=5 update-matched",
+      "step": 119,
+      "accuracy": {"value": 0.884, "ci95": [0.854, 0.91]},
+      "mean_confidence": 0.87825,
+      "signed_calibration_gap": -0.00575,
+      "ece": {"value": 0.04175, "ci95": [0.028, 0.0655], "delta_vs_base": 0.015, "delta_ci95": [-0.0245, 0.02675]},
+      "brier": {"value": 0.06315625, "ci95": [0.0503125, 0.07759453125], "delta_vs_base": -0.0435, "delta_ci95": [-0.05878125, -0.02865625]},
+      "rmsce": 0.0571030406,
+      "mce": 0.125,
+      "nll": 0.4427686408,
+      "tie_rate": 0.028,
+      "invalid_response_rate": 0.02125
+    }
+  ],
+  "reliability_diagram": {
+    "ece_bin_edges": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+    "nonempty_bin_indices": [1, 2, 3, 5, 6, 7, 8, 9],
+    "confidence_levels": [0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0],
+    "note": "Arrays below align with confidence_levels. Marker size can be proportional to count. A null accuracy denotes an empty confidence level.",
+    "models": {
+      "base": {
+        "count": [8, 36, 40, 47, 33, 36, 44, 256],
+        "accuracy": [0.0, 0.25, 0.325, 0.5106382979, 0.6666666667, 0.7777777778, 0.8636363636, 0.97265625]
+      },
+      "vanilla": {
+        "count": [1, 10, 17, 33, 31, 23, 57, 328],
+        "accuracy": [0.0, 0.1, 0.2941176471, 0.5757575758, 0.6774193548, 0.9565217391, 0.9473684211, 0.9756097561]
+      },
+      "geometry": {
+        "count": [3, 9, 17, 16, 26, 30, 56, 343],
+        "accuracy": [0.0, 0.3333333333, 0.0588235294, 0.4375, 0.7307692308, 0.9, 0.9642857143, 0.9825072886]
+      },
+      "bernoulli": {
+        "count": [0, 9, 13, 21, 20, 23, 41, 373],
+        "accuracy": [null, 0.1111111111, 0.3076923077, 0.619047619, 0.75, 0.9130434783, 0.9268292683, 0.9839142091]
+      },
+      "balanced": {
+        "count": [1, 11, 6, 25, 15, 26, 52, 364],
+        "accuracy": [0.0, 0.1818181818, 0.0, 0.52, 0.5333333333, 0.8461538462, 0.9615384615, 0.9862637363]
+      },
+      "sure": {
+        "count": [1, 13, 18, 26, 27, 30, 54, 331],
+        "accuracy": [0.0, 0.3846153846, 0.2222222222, 0.2692307692, 0.7037037037, 0.9, 0.9814814815, 0.9758308157]
+      },
+      "power": {
+        "count": [1, 14, 13, 23, 36, 40, 51, 322],
+        "accuracy": [0.0, 0.2142857143, 0.3076923077, 0.3913043478, 0.7222222222, 0.875, 0.9411764706, 0.9844720497]
+      }
+    }
+  },
+  "interpretation": {
+    "primary_findings": [
+      "Base has the lowest point-estimate ECE at 0.02675.",
+      "Balanced Bernoulli has the lowest ECE among trained methods at 0.034 and its paired ECE difference from Base is not statistically distinguishable from zero because the 95% interval [-0.0295, 0.018] crosses zero.",
+      "Bernoulli has the highest majority-answer accuracy at 0.918; Balanced Bernoulli is second at 0.908.",
+      "Balanced Bernoulli has the best Brier score at 0.0471875. Every trained method improves Brier versus Base with a paired 95% interval entirely below zero.",
+      "Balanced Bernoulli is globally overconfident by only 0.004: mean confidence 0.912 versus accuracy 0.908."
+    ],
+    "balanced_vs_bernoulli_point_estimates": {
+      "accuracy_difference_balanced_minus_bernoulli": -0.01,
+      "ece_difference_balanced_minus_bernoulli": -0.004,
+      "brier_difference_balanced_minus_bernoulli": -0.001875,
+      "warning": "No paired bootstrap interval was computed specifically for Balanced Bernoulli minus ordinary Bernoulli, so do not label these pairwise differences statistically significant."
+    },
+    "plotting_warnings": [
+      "Do not describe consistency confidence as the model's exact probability of correctness.",
+      "Do not claim any method significantly worsens ECE relative to Base; every paired ECE-delta interval crosses zero.",
+      "MCE can be dominated by low-count bins. Balanced Bernoulli's MCE of 0.375 comes from only six problems at confidence 0.375.",
+      "Reliability points at low confidence often have very small sample counts; show counts or scale marker areas by count.",
+      "The earlier 30-problem AIME24 pilot is not included in this bundle and should not be mixed with the formal MATH-500 result."
+    ]
+  },
+  "recommended_plots": [
+    {
+      "name": "ECE with uncertainty",
+      "type": "point or bar chart with 95% error bars",
+      "x": "model label",
+      "y": "results[].ece.value",
+      "error_bar": "results[].ece.ci95",
+      "display_units": "percent"
+    },
+    {
+      "name": "Paired ECE change from Base",
+      "type": "forest plot",
+      "x": "results[].ece.delta_vs_base",
+      "interval": "results[].ece.delta_ci95",
+      "reference_line": 0.0,
+      "display_units": "percentage points"
+    },
+    {
+      "name": "Accuracy and mean confidence",
+      "type": "paired dot plot",
+      "values": ["results[].accuracy.value", "results[].mean_confidence"],
+      "display_units": "percent"
+    },
+    {
+      "name": "Brier score",
+      "type": "bar chart with 95% error bars",
+      "y": "results[].brier.value",
+      "error_bar": "results[].brier.ci95",
+      "lower_is_better": true
+    },
+    {
+      "name": "Reliability diagram",
+      "type": "scatter or line plot",
+      "x": "reliability_diagram.confidence_levels",
+      "y": "reliability_diagram.models[model_key].accuracy",
+      "marker_size": "reliability_diagram.models[model_key].count",
+      "reference_line": "y=x",
+      "recommendation": "Use points and count-scaled markers; avoid implying precision by smoothly interpolating sparsely populated low-confidence bins."
+    }
+  ],
+  "source_artifacts": {
+    "human_readable_report": "README.md",
+    "full_machine_summary": "summary.json",
+    "model_summary_csv": "model_summary.csv",
+    "reliability_bins_csv": "reliability_bins.csv",
+    "problem_level_predictions_csv": "problem_predictions.csv"
+  }
+}

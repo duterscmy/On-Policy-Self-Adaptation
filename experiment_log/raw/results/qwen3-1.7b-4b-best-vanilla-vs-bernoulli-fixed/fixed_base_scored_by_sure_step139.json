@@ -1,0 +1,7 @@
+{
+  "source_dump": "<WORKSPACE>/results/opd-fixed-probe-s5678/generated_base/rollout_data/eval_0.pt",
+  "output": "<WORKSPACE>/results/qwen3-1.7b-4b-best-vanilla-vs-bernoulli-fixed/fixed_base_scored_by_sure_step139.pt",
+  "teacher_label": "sure",
+  "teacher_model": "<WORKSPACE>/outputs/qwen3-1.7b-opd-sure-a1-all-200-s1234/model_only_hf/step_0000139",
+  "num_samples": 120
+}

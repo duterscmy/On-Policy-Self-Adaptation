@@ -1,0 +1,36 @@
+{
+  "student": "<WORKSPACE>/models/DeepSeek-R1-Distill-Qwen-1.5B",
+  "teacher": "<WORKSPACE>/models/Skywork-OR1-Math-7B",
+  "student_model_type": "qwen2",
+  "teacher_model_type": "qwen2",
+  "student_tokenizer_length": 151665,
+  "teacher_tokenizer_length": 151665,
+  "student_vocab_size": 151665,
+  "teacher_vocab_size": 151665,
+  "vocab_exactly_equal": true,
+  "special_token_ids": {
+    "bos_token_id": {
+      "student": 151646,
+      "teacher": 151646,
+      "equal": true
+    },
+    "eos_token_id": {
+      "student": 151643,
+      "teacher": 151643,
+      "equal": true
+    },
+    "pad_token_id": {
+      "student": 151643,
+      "teacher": 151643,
+      "equal": true
+    },
+    "unk_token_id": {
+      "student": null,
+      "teacher": null,
+      "equal": true
+    }
+  },
+  "probe_encodings_equal": true,
+  "student_chat_template_present": true,
+  "teacher_chat_template_present": true
+}

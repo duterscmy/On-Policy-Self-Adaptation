@@ -1,0 +1,43 @@
+{
+  "definitions": {
+    "case_pair": "same AIME24 problem and sample slot; reference reward=0 and Bernoulli reward=1",
+    "high_confidence": "p_base(chosen token | exact Bernoulli prefix) >= 0.9",
+    "same_prefix": true
+  },
+  "aggregate": {
+    "base_wrong_bernoulli_correct": {
+      "num_pairs": 33,
+      "num_unique_bernoulli_trajectories": 33,
+      "num_strong_reference_all_four_wrong_pairs": 28,
+      "mean_length_delta_tokens": 8060.575757575758,
+      "median_length_delta_tokens": 6255,
+      "base_high_conf_teacher_suppression_tokens": 69387,
+      "vanilla_direction_agreement": 0.25902546586536385,
+      "bernoulli_direction_agreement": 0.9859627884185799,
+      "vanilla_mean_suppression": 0.005743153351163382,
+      "bernoulli_mean_suppression": 0.058380439343268024,
+      "vanilla_mean_teacher_gap_reduction": 0.002693562463285306,
+      "bernoulli_mean_teacher_gap_reduction": 0.021086709213803314
+    },
+    "vanilla_wrong_bernoulli_correct": {
+      "num_pairs": 16,
+      "num_unique_bernoulli_trajectories": 16,
+      "num_strong_reference_all_four_wrong_pairs": 5,
+      "mean_length_delta_tokens": 817.5625,
+      "median_length_delta_tokens": 1335,
+      "base_high_conf_teacher_suppression_tokens": 34988,
+      "vanilla_direction_agreement": 0.2600034297473419,
+      "bernoulli_direction_agreement": 0.9832799817080142,
+      "vanilla_mean_suppression": 0.006489228384548257,
+      "bernoulli_mean_suppression": 0.05842231702032928,
+      "vanilla_mean_teacher_gap_reduction": 0.003228124408177024,
+      "bernoulli_mean_teacher_gap_reduction": 0.020860532879791005
+    }
+  },
+  "score_files": {
+    "base": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/bernoulli_base.pt",
+    "teacher": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/bernoulli_teacher.pt",
+    "vanilla": "<WORKSPACE>/results/qwen3-1.7b-4b-bernoulli-case-analysis/scores/bernoulli_rollouts_vanilla.pt",
+    "bernoulli": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/bernoulli_bernoulli.pt"
+  }
+}

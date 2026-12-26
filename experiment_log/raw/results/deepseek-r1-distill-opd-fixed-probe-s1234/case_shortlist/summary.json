@@ -1,0 +1,19 @@
+{
+  "source": "<WORKSPACE>/results/deepseek-r1-distill-opd-fixed-probe-s1234/generated_base/rollout_data/eval_0.pt",
+  "num_samples": 120,
+  "wrong_complete_samples": 61,
+  "wrong_complete_samples_with_candidates": 58,
+  "shortlisted_tokens": 214,
+  "thresholds": {
+    "min_base_prob": 0.9,
+    "max_teacher_prob": 0.5,
+    "max_vanilla_suppression": 0.02,
+    "min_bernoulli_suppression": 0.2,
+    "max_relative_position": 0.95
+  },
+  "definitions": {
+    "vanilla_suppression": "abs(log(pTeacher)-log(pBase))*(1-pBase)",
+    "bernoulli_suppression": "pBase-pTeacher",
+    "semantic_error_verified": false
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format_version": 1,
+  "alignment_key": "user_content",
+  "alignment": "Grouped by user_content. Prompt order follows the reference source; repeat_index preserves each source's generation order within that prompt. Repeat indices align storage order, but stochastic draws have no semantic one-to-one pairing.",
+  "reference_source": "base",
+  "source_order": [
+    "base",
+    "teacher",
+    "vanilla",
+    "geometry",
+    "bernoulli",
+    "sure",
+    "power_update_matched"
+  ],
+  "tokenizer": "<WORKSPACE>/models/Qwen3-1.7B",
+  "num_prompts": 30,
+  "repeats_per_prompt": [
+    4
+  ],
+  "sources": {
+    "base": {
+      "path": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/base/rollout_data/eval_0.pt",
+      "num_samples": 120,
+      "num_prompts": 30
+    },
+    "teacher": {
+      "path": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/teacher/rollout_data/eval_0.pt",
+      "num_samples": 120,
+      "num_prompts": 30
+    },
+    "vanilla": {
+      "path": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/vanilla/rollout_data/eval_0.pt",
+      "num_samples": 120,
+      "num_prompts": 30
+    },
+    "geometry": {
+      "path": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/geometry/rollout_data/eval_0.pt",
+      "num_samples": 120,
+      "num_prompts": 30
+    },
+    "bernoulli": {
+      "path": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/bernoulli/rollout_data/eval_0.pt",
+      "num_samples": 120,
+      "num_prompts": 30
+    },
+    "sure": {
+      "path": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/sure/rollout_data/eval_0.pt",
+      "num_samples": 120,
+      "num_prompts": 30
+    },
+    "power_update_matched": {
+      "path": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/power_update_matched/rollout_data/eval_0.pt",
+      "num_samples": 120,
+      "num_prompts": 30
+    }
+  }
+}

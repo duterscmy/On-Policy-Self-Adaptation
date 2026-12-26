@@ -1,0 +1,387 @@
+{
+  "design": "same initial checkpoint, exact same saved rollout tokens and teacher scores, one optimizer step",
+  "bernoulli_gradient_norm_match_scale": 0.8145313279799503,
+  "frozen_batch_maximum_metric_differences": {
+    "opd_update/all/student_prob_pre_mean": 0.0,
+    "opd_update/all/teacher_prob_mean": 0.0,
+    "opd_update/all/advantage_mean": 0.0,
+    "opd_update/all/advantage_abs_mean": 0.0,
+    "opd_update/pS_bin_0/token_fraction": 0.0,
+    "opd_update/pS_bin_1/token_fraction": 0.0,
+    "opd_update/pS_bin_2/token_fraction": 0.0,
+    "opd_update/pS_bin_3/token_fraction": 0.0,
+    "opd_update/pS_bin_4/token_fraction": 0.0,
+    "opd_update/pS_bin_5/token_fraction": 0.0,
+    "opd_update/pS_bin_6/token_fraction": 0.0,
+    "opd_update/pS_bin_7/token_fraction": 0.0,
+    "opd_update/pS_bin_8/token_fraction": 0.0,
+    "opd_update/pS_bin_9/token_fraction": 0.0
+  },
+  "runs": [
+    {
+      "label": "Vanilla",
+      "path": "<WORKSPACE>/results/qwen3-1.7b-4b-one-step-causal-s1234/vanilla.log",
+      "opd_coefficient": 1.0,
+      "gradient_norm": 8.139276257331733,
+      "loss": 0.4641633629798889,
+      "all_delta_logp_abs_mean": 0.008907176026338373,
+      "all_delta_prob_abs_mean": 0.0032476187275004946,
+      "all_teacher_log_gap_reduction_mean": 0.0004185060764369,
+      "all_teacher_prob_gap_reduction_mean": 0.0001472578997291198,
+      "all_toward_teacher_percent": 29.939364125378304,
+      "all_direction_agreement_percent": 52.34503540199287,
+      "high_p_delta_logp_abs_mean": 0.0005413678264532847,
+      "high_p_applied_gradient_proxy_mean": 0.0045470657569824,
+      "high_p_gradient_mass_percent": 1.4361203041976973,
+      "high_p_teacher_log_gap_reduction_mean": 3.204721355948674e-05,
+      "high_p_toward_teacher_percent": 23.680028991971454,
+      "high_p_direction_agreement_percent": 52.64610290059484
+    },
+    {
+      "label": "Bernoulli",
+      "path": "<WORKSPACE>/results/qwen3-1.7b-4b-one-step-causal-s1234/bernoulli.log",
+      "opd_coefficient": 1.0,
+      "gradient_norm": 9.992588348341688,
+      "loss": 0.3922296464443207,
+      "all_delta_logp_abs_mean": 0.00907460643410661,
+      "all_delta_prob_abs_mean": 0.0033257779822246387,
+      "all_teacher_log_gap_reduction_mean": 0.00027668985914432626,
+      "all_teacher_prob_gap_reduction_mean": 0.0001754679458200913,
+      "all_toward_teacher_percent": 30.555347613598695,
+      "all_direction_agreement_percent": 52.71898641874031,
+      "high_p_delta_logp_abs_mean": 0.000573385915620108,
+      "high_p_applied_gradient_proxy_mean": 0.05219302147653462,
+      "high_p_gradient_mass_percent": 39.42249928207917,
+      "high_p_teacher_log_gap_reduction_mean": 5.0061773658330475e-05,
+      "high_p_toward_teacher_percent": 24.233385370205173,
+      "high_p_direction_agreement_percent": 52.76852435401098
+    },
+    {
+      "label": "Bernoulli (grad-norm matched)",
+      "path": "<WORKSPACE>/results/qwen3-1.7b-4b-one-step-causal-s1234/bernoulli_gradnorm_matched.log",
+      "opd_coefficient": 0.8145313279799503,
+      "gradient_norm": 8.138378690048572,
+      "loss": 0.31948333978652954,
+      "all_delta_logp_abs_mean": 0.008919558116982723,
+      "all_delta_prob_abs_mean": 0.0032919465467353077,
+      "all_teacher_log_gap_reduction_mean": 0.0002201457145444598,
+      "all_teacher_prob_gap_reduction_mean": 0.00018746031187479907,
+      "all_toward_teacher_percent": 30.72645413810435,
+      "all_direction_agreement_percent": 52.780250322440004,
+      "high_p_delta_logp_abs_mean": 0.000580620382855132,
+      "high_p_applied_gradient_proxy_mean": 0.05219302147653462,
+      "high_p_gradient_mass_percent": 39.42249928207917,
+      "high_p_teacher_log_gap_reduction_mean": 5.0779377225783125e-05,
+      "high_p_toward_teacher_percent": 24.265443800178414,
+      "high_p_direction_agreement_percent": 52.48538011695907
+    }
+  ],
+  "probability_bins": {
+    "Vanilla": [
+      {
+        "bin": "0.0-0.1",
+        "token_fraction": 0.032093167502593334,
+        "delta_logp_abs_mean": 0.06466366171399898,
+        "applied_sampled_logit_grad_abs_mean": 2.476971136574267,
+        "gradient_mass_fraction": 0.3272358997937177,
+        "teacher_log_gap_reduction_mean": 0.002165658916484829,
+        "toward_teacher_fraction": 0.4968343885371543,
+        "direction_agreement_fraction": 0.506056527590848
+      },
+      {
+        "bin": "0.1-0.2",
+        "token_fraction": 0.021163738249794138,
+        "delta_logp_abs_mean": 0.05968121051065484,
+        "applied_sampled_logit_grad_abs_mean": 1.9090634770559627,
+        "gradient_mass_fraction": 0.16631834866909012,
+        "teacher_log_gap_reduction_mean": 0.0009715460116601821,
+        "toward_teacher_fraction": 0.49317837291561395,
+        "direction_agreement_fraction": 0.5033146353901071
+      },
+      {
+        "bin": "0.2-0.3",
+        "token_fraction": 0.02004085168272573,
+        "delta_logp_abs_mean": 0.05147409184638057,
+        "applied_sampled_logit_grad_abs_mean": 1.502303246627368,
+        "gradient_mass_fraction": 0.12393706105220556,
+        "teacher_log_gap_reduction_mean": 0.004859935257707105,
+        "toward_teacher_fraction": 0.5298826040554963,
+        "direction_agreement_fraction": 0.5432098765432098
+      },
+      {
+        "bin": "0.3-0.4",
+        "token_fraction": 0.020286817311702617,
+        "delta_logp_abs_mean": 0.044803657592065595,
+        "applied_sampled_logit_grad_abs_mean": 1.1776017514290655,
+        "gradient_mass_fraction": 0.09834216722405557,
+        "teacher_log_gap_reduction_mean": 0.002469587652822765,
+        "toward_teacher_fraction": 0.5144965735371639,
+        "direction_agreement_fraction": 0.5264281900694073
+      },
+      {
+        "bin": "0.4-0.5",
+        "token_fraction": 0.02184816434781679,
+        "delta_logp_abs_mean": 0.03855093658641455,
+        "applied_sampled_logit_grad_abs_mean": 0.9809350131833547,
+        "gradient_mass_fraction": 0.0882231589191447,
+        "teacher_log_gap_reduction_mean": 0.0014015093073795897,
+        "toward_teacher_fraction": 0.504650024473813,
+        "direction_agreement_fraction": 0.5173611111111112
+      },
+      {
+        "bin": "0.5-0.6",
+        "token_fraction": 0.020543477098461112,
+        "delta_logp_abs_mean": 0.029628229414281095,
+        "applied_sampled_logit_grad_abs_mean": 0.7283637202201816,
+        "gradient_mass_fraction": 0.06159559735675595,
+        "teacher_log_gap_reduction_mean": 0.0012855522803873025,
+        "toward_teacher_fraction": 0.5023425299323269,
+        "direction_agreement_fraction": 0.5131440588853838
+      },
+      {
+        "bin": "0.6-0.7",
+        "token_fraction": 0.026104439144895145,
+        "delta_logp_abs_mean": 0.02714948017350087,
+        "applied_sampled_logit_grad_abs_mean": 0.5143263339019613,
+        "gradient_mass_fraction": 0.05526886443551422,
+        "teacher_log_gap_reduction_mean": 0.0006655902464045017,
+        "toward_teacher_fraction": 0.5055305202785744,
+        "direction_agreement_fraction": 0.5173410404624278
+      },
+      {
+        "bin": "0.7-0.8",
+        "token_fraction": 0.029505181319445187,
+        "delta_logp_abs_mean": 0.019109907077680077,
+        "applied_sampled_logit_grad_abs_mean": 0.30421384152574527,
+        "gradient_mass_fraction": 0.03694916869460799,
+        "teacher_log_gap_reduction_mean": 0.001762279223255076,
+        "toward_teacher_fraction": 0.5041681768756796,
+        "direction_agreement_fraction": 0.5191881918819188
+      },
+      {
+        "bin": "0.8-0.9",
+        "token_fraction": 0.04117250745917505,
+        "delta_logp_abs_mean": 0.011888312798041803,
+        "applied_sampled_logit_grad_abs_mean": 0.16383933327414774,
+        "gradient_mass_fraction": 0.027768530812931045,
+        "teacher_log_gap_reduction_mean": 0.0007275502403061111,
+        "toward_teacher_fraction": 0.5064935064935064,
+        "direction_agreement_fraction": 0.5257978723404255
+      },
+      {
+        "bin": "0.9-1.0",
+        "token_fraction": 0.7672416558833909,
+        "delta_logp_abs_mean": 0.0005413678264532847,
+        "applied_sampled_logit_grad_abs_mean": 0.0045470657569824,
+        "gradient_mass_fraction": 0.014361203041976973,
+        "teacher_log_gap_reduction_mean": 3.204721355948674e-05,
+        "toward_teacher_fraction": 0.23680028991971455,
+        "direction_agreement_fraction": 0.5264610290059484
+      }
+    ],
+    "Bernoulli": [
+      {
+        "bin": "0.0-0.1",
+        "token_fraction": 0.032093167502593334,
+        "delta_logp_abs_mean": 0.06660813277898253,
+        "applied_sampled_logit_grad_abs_mean": 0.07564045627369002,
+        "gradient_mass_fraction": 0.023898259004243656,
+        "teacher_log_gap_reduction_mean": -0.0028682599580911587,
+        "toward_teacher_fraction": 0.49216927690769746,
+        "direction_agreement_fraction": 0.4991613552499161
+      },
+      {
+        "bin": "0.1-0.2",
+        "token_fraction": 0.021163738249794138,
+        "delta_logp_abs_mean": 0.05986788587295509,
+        "applied_sampled_logit_grad_abs_mean": 0.1693803306298162,
+        "gradient_mass_fraction": 0.035290263310033654,
+        "teacher_log_gap_reduction_mean": 0.00014885897103917304,
+        "toward_teacher_fraction": 0.49722081859525014,
+        "direction_agreement_fraction": 0.5073566717402334
+      },
+      {
+        "bin": "0.2-0.3",
+        "token_fraction": 0.02004085168272573,
+        "delta_logp_abs_mean": 0.05128710450586667,
+        "applied_sampled_logit_grad_abs_mean": 0.2249253149857007,
+        "gradient_mass_fraction": 0.04437660279157948,
+        "teacher_log_gap_reduction_mean": 0.006370468607834335,
+        "toward_teacher_fraction": 0.5309498399146211,
+        "direction_agreement_fraction": 0.5391630901287554
+      },
+      {
+        "bin": "0.3-0.4",
+        "token_fraction": 0.020286817311702617,
+        "delta_logp_abs_mean": 0.04423359663284133,
+        "applied_sampled_logit_grad_abs_mean": 0.2692503338433217,
+        "gradient_mass_fraction": 0.053773673957340895,
+        "teacher_log_gap_reduction_mean": 0.0008822368142726739,
+        "toward_teacher_fraction": 0.4965735371639431,
+        "direction_agreement_fraction": 0.5101387406616862
+      },
+      {
+        "bin": "0.4-0.5",
+        "token_fraction": 0.02184816434781679,
+        "delta_logp_abs_mean": 0.039928848931326096,
+        "applied_sampled_logit_grad_abs_mean": 0.3010756706876377,
+        "gradient_mass_fraction": 0.0647575124012831,
+        "teacher_log_gap_reduction_mean": 9.038246442334534e-05,
+        "toward_teacher_fraction": 0.5090553108174254,
+        "direction_agreement_fraction": 0.5223214285714286
+      },
+      {
+        "bin": "0.5-0.6",
+        "token_fraction": 0.020543477098461112,
+        "delta_logp_abs_mean": 0.030945535130577743,
+        "applied_sampled_logit_grad_abs_mean": 0.33069170148095883,
+        "gradient_mass_fraction": 0.06688008090834384,
+        "teacher_log_gap_reduction_mean": 0.0018462730161477228,
+        "toward_teacher_fraction": 0.536699635606455,
+        "direction_agreement_fraction": 0.5453116815086433
+      },
+      {
+        "bin": "0.6-0.7",
+        "token_fraction": 0.026104439144895145,
+        "delta_logp_abs_mean": 0.027062177365063545,
+        "applied_sampled_logit_grad_abs_mean": 0.33986735392769357,
+        "gradient_mass_fraction": 0.08734204536976892,
+        "teacher_log_gap_reduction_mean": 0.0017011996323531985,
+        "toward_teacher_fraction": 0.5231462515362556,
+        "direction_agreement_fraction": 0.5380165289256198
+      },
+      {
+        "bin": "0.7-0.8",
+        "token_fraction": 0.029505181319445187,
+        "delta_logp_abs_mean": 0.019470412560933393,
+        "applied_sampled_logit_grad_abs_mean": 0.33930547257271654,
+        "gradient_mass_fraction": 0.09855727633079454,
+        "teacher_log_gap_reduction_mean": 0.0015146033018125318,
+        "toward_teacher_fraction": 0.5280898876404494,
+        "direction_agreement_fraction": 0.541651376146789
+      },
+      {
+        "bin": "0.8-0.9",
+        "token_fraction": 0.04117250745917505,
+        "delta_logp_abs_mean": 0.012527005084149249,
+        "applied_sampled_logit_grad_abs_mean": 0.3229463968648539,
+        "gradient_mass_fraction": 0.13089929310582027,
+        "teacher_log_gap_reduction_mean": 0.0012778686548208262,
+        "toward_teacher_fraction": 0.5150649350649351,
+        "direction_agreement_fraction": 0.5339162692103868
+      },
+      {
+        "bin": "0.9-1.0",
+        "token_fraction": 0.7672416558833909,
+        "delta_logp_abs_mean": 0.000573385915620108,
+        "applied_sampled_logit_grad_abs_mean": 0.05219302147653462,
+        "gradient_mass_fraction": 0.3942249928207917,
+        "teacher_log_gap_reduction_mean": 5.0061773658330475e-05,
+        "toward_teacher_fraction": 0.24233385370205174,
+        "direction_agreement_fraction": 0.5276852435401098
+      }
+    ],
+    "Bernoulli (grad-norm matched)": [
+      {
+        "bin": "0.0-0.1",
+        "token_fraction": 0.032093167502593334,
+        "delta_logp_abs_mean": 0.06419596279593,
+        "applied_sampled_logit_grad_abs_mean": 0.07564045627369002,
+        "gradient_mass_fraction": 0.023898259004243656,
+        "teacher_log_gap_reduction_mean": -0.0019539544201818797,
+        "toward_teacher_fraction": 0.5044985004998334,
+        "direction_agreement_fraction": 0.511744966442953
+      },
+      {
+        "bin": "0.1-0.2",
+        "token_fraction": 0.021163738249794138,
+        "delta_logp_abs_mean": 0.058936482911883366,
+        "applied_sampled_logit_grad_abs_mean": 0.1693803306298162,
+        "gradient_mass_fraction": 0.035290263310033654,
+        "teacher_log_gap_reduction_mean": -0.004294045649736201,
+        "toward_teacher_fraction": 0.4850934815563416,
+        "direction_agreement_fraction": 0.4961832061068702
+      },
+      {
+        "bin": "0.2-0.3",
+        "token_fraction": 0.02004085168272573,
+        "delta_logp_abs_mean": 0.05121439523605298,
+        "applied_sampled_logit_grad_abs_mean": 0.2249253149857007,
+        "gradient_mass_fraction": 0.04437660279157948,
+        "teacher_log_gap_reduction_mean": 0.002900804883006288,
+        "toward_teacher_fraction": 0.5272145144076841,
+        "direction_agreement_fraction": 0.5351206434316353
+      },
+      {
+        "bin": "0.3-0.4",
+        "token_fraction": 0.020286817311702617,
+        "delta_logp_abs_mean": 0.04282556512698916,
+        "applied_sampled_logit_grad_abs_mean": 0.2692503338433217,
+        "gradient_mass_fraction": 0.053773673957340895,
+        "teacher_log_gap_reduction_mean": -4.617113405990802e-05,
+        "toward_teacher_fraction": 0.5018450184501845,
+        "direction_agreement_fraction": 0.5138592750533049
+      },
+      {
+        "bin": "0.4-0.5",
+        "token_fraction": 0.02184816434781679,
+        "delta_logp_abs_mean": 0.03867857303329968,
+        "applied_sampled_logit_grad_abs_mean": 0.3010756706876377,
+        "gradient_mass_fraction": 0.0647575124012831,
+        "teacher_log_gap_reduction_mean": 0.0019234269492718384,
+        "toward_teacher_fraction": 0.5227606461086637,
+        "direction_agreement_fraction": 0.5351485148514852
+      },
+      {
+        "bin": "0.5-0.6",
+        "token_fraction": 0.020543477098461112,
+        "delta_logp_abs_mean": 0.031125723477889323,
+        "applied_sampled_logit_grad_abs_mean": 0.33069170148095883,
+        "gradient_mass_fraction": 0.06688008090834384,
+        "teacher_log_gap_reduction_mean": 0.003141784717613431,
+        "toward_teacher_fraction": 0.5460697553357626,
+        "direction_agreement_fraction": 0.5535152151101784
+      },
+      {
+        "bin": "0.6-0.7",
+        "token_fraction": 0.026104439144895145,
+        "delta_logp_abs_mean": 0.026584314254892015,
+        "applied_sampled_logit_grad_abs_mean": 0.33986735392769357,
+        "gradient_mass_fraction": 0.08734204536976892,
+        "teacher_log_gap_reduction_mean": 0.0026967585062404385,
+        "toward_teacher_fraction": 0.5276526013928717,
+        "direction_agreement_fraction": 0.5398925175692435
+      },
+      {
+        "bin": "0.7-0.8",
+        "token_fraction": 0.029505181319445187,
+        "delta_logp_abs_mean": 0.01997414616926635,
+        "applied_sampled_logit_grad_abs_mean": 0.33930547257271654,
+        "gradient_mass_fraction": 0.09855727633079454,
+        "teacher_log_gap_reduction_mean": 0.0020064510008095397,
+        "toward_teacher_fraction": 0.5425878941645523,
+        "direction_agreement_fraction": 0.5589856670341786
+      },
+      {
+        "bin": "0.8-0.9",
+        "token_fraction": 0.04117250745917505,
+        "delta_logp_abs_mean": 0.012230093819754465,
+        "applied_sampled_logit_grad_abs_mean": 0.3229463968648539,
+        "gradient_mass_fraction": 0.13089929310582027,
+        "teacher_log_gap_reduction_mean": 0.0010057625058409456,
+        "toward_teacher_fraction": 0.5212987012987013,
+        "direction_agreement_fraction": 0.5392753239883629
+      },
+      {
+        "bin": "0.9-1.0",
+        "token_fraction": 0.7672416558833909,
+        "delta_logp_abs_mean": 0.000580620382855132,
+        "applied_sampled_logit_grad_abs_mean": 0.05219302147653462,
+        "gradient_mass_fraction": 0.3942249928207917,
+        "teacher_log_gap_reduction_mean": 5.0779377225783125e-05,
+        "toward_teacher_fraction": 0.24265443800178413,
+        "direction_agreement_fraction": 0.5248538011695907
+      }
+    ]
+  }
+}

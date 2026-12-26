@@ -1,0 +1,3206 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-29T06:26:03.199800+00:00",
+  "workspace_root": "<WORKSPACE>",
+  "setting": {
+    "student": "DeepSeek-R1-Distill-Qwen-1.5B",
+    "teacher": "Skywork-OR1-Math-7B"
+  },
+  "scope": "Production runs only; parsed from existing logs without rerunning evaluation.",
+  "conventions": {
+    "accuracy": "avg_at_k is mean correctness over k samples per problem",
+    "selection": "selection uses checkpoint_retention.json over the full available curve",
+    "compatibility_curve": "aime24_curve_0_199 matches the supplied Qwen-4B schema",
+    "full_curve": "aime24_curve_all includes completed continuation evaluations beyond step 199",
+    "missing": "null / missing_not_run means no existing evaluation record was found"
+  },
+  "experiments": [
+    {
+      "id": "vanilla",
+      "display_name": "Vanilla OPD",
+      "output_dir": "<WORKSPACE>/outputs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16",
+      "training_logs": [
+        "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+      ],
+      "config": {
+        "opd_loss_type": "vanilla",
+        "opd_token_filter": "all",
+        "opd_power_alpha": 0.5,
+        "opd_sure_alpha": 1.0,
+        "opd_balance_alpha": 0.5,
+        "opd_balance_bins": 10,
+        "opd_balance_max_weight": 5.0,
+        "lr": 1e-06,
+        "seed": 1234,
+        "rollout_seed": 42,
+        "num_rollout": 200,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 16,
+        "eval_max_response_len": 32768,
+        "thinking": true
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.26666666666666666,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.26666666666666666,
+            "2": 0.3774999999999999,
+            "4": 0.49767399267399265,
+            "8": 0.6032685832685832,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 16726.241666666665,
+          "response_length_median": 15210.5,
+          "truncated_ratio": 0.16041666666666668,
+          "step": 0,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.3145833333333333,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3145833333333333,
+            "2": 0.42249999999999993,
+            "4": 0.5336263736263737,
+            "8": 0.6355918155918154,
+            "16": 0.7
+          },
+          "response_length_mean": 18339.372916666667,
+          "response_length_median": 17241.5,
+          "truncated_ratio": 0.20625,
+          "step": 19,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.2875,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.2875,
+            "2": 0.3991666666666666,
+            "4": 0.5196336996336997,
+            "8": 0.6342501942501942,
+            "16": 0.7
+          },
+          "response_length_mean": 23411.229166666668,
+          "response_length_median": 32768.0,
+          "truncated_ratio": 0.5104166666666666,
+          "step": 39,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.30625,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.30625,
+            "2": 0.42527777777777775,
+            "4": 0.5460805860805861,
+            "8": 0.6576612276612275,
+            "16": 0.7
+          },
+          "response_length_mean": 21415.172916666666,
+          "response_length_median": 20436.5,
+          "truncated_ratio": 0.36875,
+          "step": 59,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.33958333333333335,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.33958333333333335,
+            "2": 0.44888888888888884,
+            "4": 0.5605677655677657,
+            "8": 0.6553198653198653,
+            "16": 0.7
+          },
+          "response_length_mean": 19836.210416666665,
+          "response_length_median": 17930.5,
+          "truncated_ratio": 0.3020833333333333,
+          "step": 79,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.32708333333333334,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.32708333333333334,
+            "2": 0.4483333333333333,
+            "4": 0.5711904761904761,
+            "8": 0.6786272986272984,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 19759.879166666666,
+          "response_length_median": 17343.0,
+          "truncated_ratio": 0.2916666666666667,
+          "step": 99,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.36041666666666666,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.36041666666666666,
+            "2": 0.48111111111111104,
+            "4": 0.6002930402930402,
+            "8": 0.695837865837866,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18746.979166666668,
+          "response_length_median": 16265.0,
+          "truncated_ratio": 0.26666666666666666,
+          "step": 119,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.33541666666666664,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.33541666666666664,
+            "2": 0.44888888888888895,
+            "4": 0.5609157509157507,
+            "8": 0.6516291116291115,
+            "16": 0.7
+          },
+          "response_length_mean": 19405.96875,
+          "response_length_median": 17794.0,
+          "truncated_ratio": 0.2875,
+          "step": 139,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.38125,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.38125,
+            "2": 0.4952777777777777,
+            "4": 0.5956043956043956,
+            "8": 0.6634343434343435,
+            "16": 0.7
+          },
+          "response_length_mean": 18313.229166666668,
+          "response_length_median": 15853.0,
+          "truncated_ratio": 0.23333333333333334,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.37083333333333335,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.37083333333333335,
+            "2": 0.4947222222222222,
+            "4": 0.6224175824175824,
+            "8": 0.7166304066304064,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 19208.0,
+          "response_length_median": 16672.0,
+          "truncated_ratio": 0.28125,
+          "step": 179,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.36666666666666664,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.36666666666666664,
+            "2": 0.475,
+            "4": 0.5848168498168498,
+            "8": 0.6858948458948458,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18573.89375,
+          "response_length_median": 15817.5,
+          "truncated_ratio": 0.25,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        }
+      ],
+      "aime24_curve_all": [
+        {
+          "avg_at_k": 0.26666666666666666,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.26666666666666666,
+            "2": 0.3774999999999999,
+            "4": 0.49767399267399265,
+            "8": 0.6032685832685832,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 16726.241666666665,
+          "response_length_median": 15210.5,
+          "truncated_ratio": 0.16041666666666668,
+          "step": 0,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.3145833333333333,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3145833333333333,
+            "2": 0.42249999999999993,
+            "4": 0.5336263736263737,
+            "8": 0.6355918155918154,
+            "16": 0.7
+          },
+          "response_length_mean": 18339.372916666667,
+          "response_length_median": 17241.5,
+          "truncated_ratio": 0.20625,
+          "step": 19,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.2875,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.2875,
+            "2": 0.3991666666666666,
+            "4": 0.5196336996336997,
+            "8": 0.6342501942501942,
+            "16": 0.7
+          },
+          "response_length_mean": 23411.229166666668,
+          "response_length_median": 32768.0,
+          "truncated_ratio": 0.5104166666666666,
+          "step": 39,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.30625,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.30625,
+            "2": 0.42527777777777775,
+            "4": 0.5460805860805861,
+            "8": 0.6576612276612275,
+            "16": 0.7
+          },
+          "response_length_mean": 21415.172916666666,
+          "response_length_median": 20436.5,
+          "truncated_ratio": 0.36875,
+          "step": 59,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.33958333333333335,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.33958333333333335,
+            "2": 0.44888888888888884,
+            "4": 0.5605677655677657,
+            "8": 0.6553198653198653,
+            "16": 0.7
+          },
+          "response_length_mean": 19836.210416666665,
+          "response_length_median": 17930.5,
+          "truncated_ratio": 0.3020833333333333,
+          "step": 79,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.32708333333333334,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.32708333333333334,
+            "2": 0.4483333333333333,
+            "4": 0.5711904761904761,
+            "8": 0.6786272986272984,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 19759.879166666666,
+          "response_length_median": 17343.0,
+          "truncated_ratio": 0.2916666666666667,
+          "step": 99,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.36041666666666666,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.36041666666666666,
+            "2": 0.48111111111111104,
+            "4": 0.6002930402930402,
+            "8": 0.695837865837866,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18746.979166666668,
+          "response_length_median": 16265.0,
+          "truncated_ratio": 0.26666666666666666,
+          "step": 119,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.33541666666666664,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.33541666666666664,
+            "2": 0.44888888888888895,
+            "4": 0.5609157509157507,
+            "8": 0.6516291116291115,
+            "16": 0.7
+          },
+          "response_length_mean": 19405.96875,
+          "response_length_median": 17794.0,
+          "truncated_ratio": 0.2875,
+          "step": 139,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.38125,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.38125,
+            "2": 0.4952777777777777,
+            "4": 0.5956043956043956,
+            "8": 0.6634343434343435,
+            "16": 0.7
+          },
+          "response_length_mean": 18313.229166666668,
+          "response_length_median": 15853.0,
+          "truncated_ratio": 0.23333333333333334,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.37083333333333335,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.37083333333333335,
+            "2": 0.4947222222222222,
+            "4": 0.6224175824175824,
+            "8": 0.7166304066304064,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 19208.0,
+          "response_length_median": 16672.0,
+          "truncated_ratio": 0.28125,
+          "step": 179,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        {
+          "avg_at_k": 0.36666666666666664,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.36666666666666664,
+            "2": 0.475,
+            "4": 0.5848168498168498,
+            "8": 0.6858948458948458,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18573.89375,
+          "response_length_median": 15817.5,
+          "truncated_ratio": 0.25,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 159,
+        "best_score": 0.38125,
+        "best_curve_record": {
+          "avg_at_k": 0.38125,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.38125,
+            "2": 0.4952777777777777,
+            "4": 0.5956043956043956,
+            "8": 0.6634343434343435,
+            "16": 0.7
+          },
+          "response_length_mean": 18313.229166666668,
+          "response_length_median": 15853.0,
+          "truncated_ratio": 0.23333333333333334,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        "last_step": 199,
+        "last_curve_record": {
+          "avg_at_k": 0.36666666666666664,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.36666666666666664,
+            "2": 0.475,
+            "4": 0.5848168498168498,
+            "8": 0.6858948458948458,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18573.89375,
+          "response_length_median": 15817.5,
+          "truncated_ratio": 0.25,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16-4226400.log"
+        },
+        "retained_steps": [
+          159
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 159,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "<WORKSPACE>/logs/eval-skywork-or1-math7b-vanilla-best-step159-eval32768-base32-k32-rseed42-4324534.log",
+          "datasets": {
+            "aime24": {
+              "avg_at_k": 0.35,
+              "k": 32,
+              "pass_at_k": 0.7333333333333333,
+              "pass_rates": {
+                "1": 0.35,
+                "2": 0.4506048387096773,
+                "4": 0.551292176492399,
+                "8": 0.6390557979901695,
+                "16": 0.6991336947458892,
+                "32": 0.7333333333333333
+              },
+              "response_length_mean": 18546.228125,
+              "response_length_median": 16428.0,
+              "truncated_ratio": 0.23541666666666666
+            },
+            "aime25": {
+              "avg_at_k": 0.2760416666666667,
+              "k": 32,
+              "pass_at_k": 0.5333333333333333,
+              "pass_rates": {
+                "1": 0.2760416666666667,
+                "2": 0.3202956989247312,
+                "4": 0.3649054505005561,
+                "8": 0.41893924556883394,
+                "16": 0.4824267077930569,
+                "32": 0.5333333333333333
+              },
+              "response_length_mean": 17801.752083333333,
+              "response_length_median": 15984.0,
+              "truncated_ratio": 0.19479166666666667
+            },
+            "hmmt25": {
+              "avg_at_k": 0.16458333333333333,
+              "k": 32,
+              "pass_at_k": 0.36666666666666664,
+              "pass_rates": {
+                "1": 0.16458333333333333,
+                "2": 0.2047043010752688,
+                "4": 0.23995087133852427,
+                "8": 0.27855125511410267,
+                "16": 0.3212066726493384,
+                "32": 0.36666666666666664
+              },
+              "response_length_mean": 20969.019791666666,
+              "response_length_median": 19714.5,
+              "truncated_ratio": 0.2916666666666667
+            }
+          }
+        },
+        "last": {
+          "step": 199,
+          "checkpoint_available": false,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "sure",
+      "display_name": "SuRe",
+      "output_dir": "<WORKSPACE>/outputs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16",
+      "training_logs": [
+        "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+      ],
+      "config": {
+        "opd_loss_type": "sure",
+        "opd_token_filter": "all",
+        "opd_power_alpha": 0.5,
+        "opd_sure_alpha": 1.0,
+        "opd_balance_alpha": 0.5,
+        "opd_balance_bins": 10,
+        "opd_balance_max_weight": 5.0,
+        "lr": 1e-06,
+        "seed": 1234,
+        "rollout_seed": 42,
+        "num_rollout": 200,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 16,
+        "eval_max_response_len": 32768,
+        "thinking": true
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.2708333333333333,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.2708333333333333,
+            "2": 0.3788888888888889,
+            "4": 0.5011721611721611,
+            "8": 0.6273815073815072,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 17031.266666666666,
+          "response_length_median": 15487.0,
+          "truncated_ratio": 0.15833333333333333,
+          "step": 0,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.29375,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.29375,
+            "2": 0.4086111111111111,
+            "4": 0.5198168498168497,
+            "8": 0.6225692825692826,
+            "16": 0.7
+          },
+          "response_length_mean": 18061.552083333332,
+          "response_length_median": 17051.0,
+          "truncated_ratio": 0.21041666666666667,
+          "step": 19,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.26666666666666666,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.26666666666666666,
+            "2": 0.3625,
+            "4": 0.45503663003663,
+            "8": 0.5496891996891997,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 23518.564583333333,
+          "response_length_median": 32768.0,
+          "truncated_ratio": 0.51875,
+          "step": 39,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.3125,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3125,
+            "2": 0.4277777777777778,
+            "4": 0.5479120879120879,
+            "8": 0.6612716912716912,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 21716.214583333334,
+          "response_length_median": 22511.5,
+          "truncated_ratio": 0.41041666666666665,
+          "step": 59,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.30833333333333335,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.30833333333333335,
+            "2": 0.40750000000000003,
+            "4": 0.5134065934065933,
+            "8": 0.6243563843563843,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 20410.122916666667,
+          "response_length_median": 18104.0,
+          "truncated_ratio": 0.3645833333333333,
+          "step": 79,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.33958333333333335,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.33958333333333335,
+            "2": 0.45166666666666655,
+            "4": 0.5589926739926739,
+            "8": 0.6323724423724424,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 19468.520833333332,
+          "response_length_median": 17440.0,
+          "truncated_ratio": 0.3,
+          "step": 99,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.3625,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3625,
+            "2": 0.4594444444444445,
+            "4": 0.5617399267399267,
+            "8": 0.6603910903910903,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 19321.089583333334,
+          "response_length_median": 16524.5,
+          "truncated_ratio": 0.3104166666666667,
+          "step": 119,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.35,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.35,
+            "2": 0.47444444444444434,
+            "4": 0.5935347985347985,
+            "8": 0.6827428127428127,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 19096.63125,
+          "response_length_median": 16284.5,
+          "truncated_ratio": 0.2791666666666667,
+          "step": 139,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.35,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.35,
+            "2": 0.4697222222222221,
+            "4": 0.5875457875457875,
+            "8": 0.6983838383838383,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18836.220833333333,
+          "response_length_median": 16586.5,
+          "truncated_ratio": 0.26666666666666666,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.35208333333333336,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.35208333333333336,
+            "2": 0.46388888888888885,
+            "4": 0.58014652014652,
+            "8": 0.6829500129500129,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18777.46875,
+          "response_length_median": 17116.5,
+          "truncated_ratio": 0.24583333333333332,
+          "step": 179,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.33125,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.33125,
+            "2": 0.43361111111111106,
+            "4": 0.5404212454212455,
+            "8": 0.643069153069153,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 19283.854166666668,
+          "response_length_median": 17004.0,
+          "truncated_ratio": 0.2708333333333333,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        }
+      ],
+      "aime24_curve_all": [
+        {
+          "avg_at_k": 0.2708333333333333,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.2708333333333333,
+            "2": 0.3788888888888889,
+            "4": 0.5011721611721611,
+            "8": 0.6273815073815072,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 17031.266666666666,
+          "response_length_median": 15487.0,
+          "truncated_ratio": 0.15833333333333333,
+          "step": 0,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.29375,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.29375,
+            "2": 0.4086111111111111,
+            "4": 0.5198168498168497,
+            "8": 0.6225692825692826,
+            "16": 0.7
+          },
+          "response_length_mean": 18061.552083333332,
+          "response_length_median": 17051.0,
+          "truncated_ratio": 0.21041666666666667,
+          "step": 19,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.26666666666666666,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.26666666666666666,
+            "2": 0.3625,
+            "4": 0.45503663003663,
+            "8": 0.5496891996891997,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 23518.564583333333,
+          "response_length_median": 32768.0,
+          "truncated_ratio": 0.51875,
+          "step": 39,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.3125,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3125,
+            "2": 0.4277777777777778,
+            "4": 0.5479120879120879,
+            "8": 0.6612716912716912,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 21716.214583333334,
+          "response_length_median": 22511.5,
+          "truncated_ratio": 0.41041666666666665,
+          "step": 59,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.30833333333333335,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.30833333333333335,
+            "2": 0.40750000000000003,
+            "4": 0.5134065934065933,
+            "8": 0.6243563843563843,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 20410.122916666667,
+          "response_length_median": 18104.0,
+          "truncated_ratio": 0.3645833333333333,
+          "step": 79,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.33958333333333335,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.33958333333333335,
+            "2": 0.45166666666666655,
+            "4": 0.5589926739926739,
+            "8": 0.6323724423724424,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 19468.520833333332,
+          "response_length_median": 17440.0,
+          "truncated_ratio": 0.3,
+          "step": 99,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.3625,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3625,
+            "2": 0.4594444444444445,
+            "4": 0.5617399267399267,
+            "8": 0.6603910903910903,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 19321.089583333334,
+          "response_length_median": 16524.5,
+          "truncated_ratio": 0.3104166666666667,
+          "step": 119,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.35,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.35,
+            "2": 0.47444444444444434,
+            "4": 0.5935347985347985,
+            "8": 0.6827428127428127,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 19096.63125,
+          "response_length_median": 16284.5,
+          "truncated_ratio": 0.2791666666666667,
+          "step": 139,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.35,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.35,
+            "2": 0.4697222222222221,
+            "4": 0.5875457875457875,
+            "8": 0.6983838383838383,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18836.220833333333,
+          "response_length_median": 16586.5,
+          "truncated_ratio": 0.26666666666666666,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.35208333333333336,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.35208333333333336,
+            "2": 0.46388888888888885,
+            "4": 0.58014652014652,
+            "8": 0.6829500129500129,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18777.46875,
+          "response_length_median": 17116.5,
+          "truncated_ratio": 0.24583333333333332,
+          "step": 179,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        {
+          "avg_at_k": 0.33125,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.33125,
+            "2": 0.43361111111111106,
+            "4": 0.5404212454212455,
+            "8": 0.643069153069153,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 19283.854166666668,
+          "response_length_median": 17004.0,
+          "truncated_ratio": 0.2708333333333333,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 119,
+        "best_score": 0.3625,
+        "best_curve_record": {
+          "avg_at_k": 0.3625,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3625,
+            "2": 0.4594444444444445,
+            "4": 0.5617399267399267,
+            "8": 0.6603910903910903,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 19321.089583333334,
+          "response_length_median": 16524.5,
+          "truncated_ratio": 0.3104166666666667,
+          "step": 119,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        "last_step": 199,
+        "last_curve_record": {
+          "avg_at_k": 0.33125,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.33125,
+            "2": 0.43361111111111106,
+            "4": 0.5404212454212455,
+            "8": 0.643069153069153,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 19283.854166666668,
+          "response_length_median": 17004.0,
+          "truncated_ratio": 0.2708333333333333,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-sure-thinking-200-s1234-avg16-4226404.log"
+        },
+        "retained_steps": [
+          119
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 119,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "<WORKSPACE>/logs/eval-skywork-or1-math7b-sure-best-step119-eval32768-base32-k32-rseed42-4324542.log",
+          "datasets": {
+            "aime24": {
+              "avg_at_k": 0.3333333333333333,
+              "k": 32,
+              "pass_at_k": 0.7666666666666667,
+              "pass_rates": {
+                "1": 0.3333333333333333,
+                "2": 0.4454301075268817,
+                "4": 0.567193177604746,
+                "8": 0.676509955664572,
+                "16": 0.748016446352542,
+                "32": 0.7666666666666667
+              },
+              "response_length_mean": 19496.2875,
+              "response_length_median": 17498.0,
+              "truncated_ratio": 0.30104166666666665
+            },
+            "aime25": {
+              "avg_at_k": 0.271875,
+              "k": 32,
+              "pass_at_k": 0.5333333333333333,
+              "pass_rates": {
+                "1": 0.271875,
+                "2": 0.33010752688172046,
+                "4": 0.38197256210604374,
+                "8": 0.43706607848543333,
+                "16": 0.4907325011329461,
+                "32": 0.5333333333333333
+              },
+              "response_length_mean": 18860.134375,
+              "response_length_median": 17213.5,
+              "truncated_ratio": 0.2520833333333333
+            },
+            "hmmt25": {
+              "avg_at_k": 0.16770833333333332,
+              "k": 32,
+              "pass_at_k": 0.4,
+              "pass_rates": {
+                "1": 0.16770833333333332,
+                "2": 0.20927419354838714,
+                "4": 0.24693362995921392,
+                "8": 0.28765488402752026,
+                "16": 0.33787742329552073,
+                "32": 0.4
+              },
+              "response_length_mean": 21798.832291666666,
+              "response_length_median": 21751.0,
+              "truncated_ratio": 0.3489583333333333
+            }
+          }
+        },
+        "last": {
+          "step": 199,
+          "checkpoint_available": false,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "poweropd-a5",
+      "display_name": "PowerOPD (alpha=5)",
+      "output_dir": "<WORKSPACE>/outputs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16",
+      "training_logs": [
+        "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4226405.log",
+        "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+      ],
+      "config": {
+        "opd_loss_type": "power_opd",
+        "opd_token_filter": "all",
+        "opd_power_alpha": 5.0,
+        "opd_sure_alpha": 1.0,
+        "opd_balance_alpha": 0.5,
+        "opd_balance_bins": 10,
+        "opd_balance_max_weight": 5.0,
+        "lr": 1e-06,
+        "seed": 1234,
+        "rollout_seed": 42,
+        "num_rollout": 200,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 16,
+        "eval_max_response_len": 32768,
+        "thinking": true
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.29375,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.29375,
+            "2": 0.41527777777777775,
+            "4": 0.5404578754578754,
+            "8": 0.6646775446775446,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 16258.75,
+          "response_length_median": 14906.0,
+          "truncated_ratio": 0.1375,
+          "step": 0,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.29791666666666666,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.29791666666666666,
+            "2": 0.3977777777777778,
+            "4": 0.5082417582417582,
+            "8": 0.6282880082880081,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 18320.229166666668,
+          "response_length_median": 17057.0,
+          "truncated_ratio": 0.21666666666666667,
+          "step": 19,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.2125,
+          "k": 16,
+          "pass_at_k": 0.5666666666666667,
+          "pass_rates": {
+            "1": 0.2125,
+            "2": 0.29694444444444446,
+            "4": 0.37864468864468864,
+            "8": 0.4655089355089355,
+            "16": 0.5666666666666667
+          },
+          "response_length_mean": 25539.335416666665,
+          "response_length_median": 32768.0,
+          "truncated_ratio": 0.6020833333333333,
+          "step": 39,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.32916666666666666,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.32916666666666666,
+            "2": 0.4291666666666666,
+            "4": 0.5343406593406592,
+            "8": 0.6332219632219632,
+            "16": 0.7
+          },
+          "response_length_mean": 21626.104166666668,
+          "response_length_median": 21880.0,
+          "truncated_ratio": 0.39166666666666666,
+          "step": 59,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.3375,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3375,
+            "2": 0.4527777777777777,
+            "4": 0.5603113553113553,
+            "8": 0.6465138565138564,
+            "16": 0.7
+          },
+          "response_length_mean": 20386.09375,
+          "response_length_median": 18919.5,
+          "truncated_ratio": 0.35625,
+          "step": 79,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.31666666666666665,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.31666666666666665,
+            "2": 0.4125,
+            "4": 0.5198534798534798,
+            "8": 0.6371250971250971,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 19866.477083333335,
+          "response_length_median": 18113.5,
+          "truncated_ratio": 0.31666666666666665,
+          "step": 99,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.35625,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.35625,
+            "2": 0.4555555555555555,
+            "4": 0.552967032967033,
+            "8": 0.6275498575498575,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 19716.135416666668,
+          "response_length_median": 18387.0,
+          "truncated_ratio": 0.29583333333333334,
+          "step": 119,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.34375,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.34375,
+            "2": 0.4438888888888889,
+            "4": 0.5379487179487179,
+            "8": 0.6198031598031598,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 19223.50625,
+          "response_length_median": 17686.0,
+          "truncated_ratio": 0.27291666666666664,
+          "step": 139,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.375,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.375,
+            "2": 0.49222222222222217,
+            "4": 0.6114468864468864,
+            "8": 0.7075032375032375,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 17617.29375,
+          "response_length_median": 15213.5,
+          "truncated_ratio": 0.225,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.35208333333333336,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.35208333333333336,
+            "2": 0.4588888888888889,
+            "4": 0.5637912087912088,
+            "8": 0.6478062678062678,
+            "16": 0.7
+          },
+          "response_length_mean": 18146.66875,
+          "response_length_median": 15620.0,
+          "truncated_ratio": 0.24375,
+          "step": 179,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.34791666666666665,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.34791666666666665,
+            "2": 0.44138888888888883,
+            "4": 0.5425274725274726,
+            "8": 0.6302253302253301,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 18452.179166666665,
+          "response_length_median": 16273.5,
+          "truncated_ratio": 0.22291666666666668,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        }
+      ],
+      "aime24_curve_all": [
+        {
+          "avg_at_k": 0.29375,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.29375,
+            "2": 0.41527777777777775,
+            "4": 0.5404578754578754,
+            "8": 0.6646775446775446,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 16258.75,
+          "response_length_median": 14906.0,
+          "truncated_ratio": 0.1375,
+          "step": 0,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.29791666666666666,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.29791666666666666,
+            "2": 0.3977777777777778,
+            "4": 0.5082417582417582,
+            "8": 0.6282880082880081,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 18320.229166666668,
+          "response_length_median": 17057.0,
+          "truncated_ratio": 0.21666666666666667,
+          "step": 19,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.2125,
+          "k": 16,
+          "pass_at_k": 0.5666666666666667,
+          "pass_rates": {
+            "1": 0.2125,
+            "2": 0.29694444444444446,
+            "4": 0.37864468864468864,
+            "8": 0.4655089355089355,
+            "16": 0.5666666666666667
+          },
+          "response_length_mean": 25539.335416666665,
+          "response_length_median": 32768.0,
+          "truncated_ratio": 0.6020833333333333,
+          "step": 39,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.32916666666666666,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.32916666666666666,
+            "2": 0.4291666666666666,
+            "4": 0.5343406593406592,
+            "8": 0.6332219632219632,
+            "16": 0.7
+          },
+          "response_length_mean": 21626.104166666668,
+          "response_length_median": 21880.0,
+          "truncated_ratio": 0.39166666666666666,
+          "step": 59,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.3375,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3375,
+            "2": 0.4527777777777777,
+            "4": 0.5603113553113553,
+            "8": 0.6465138565138564,
+            "16": 0.7
+          },
+          "response_length_mean": 20386.09375,
+          "response_length_median": 18919.5,
+          "truncated_ratio": 0.35625,
+          "step": 79,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.31666666666666665,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.31666666666666665,
+            "2": 0.4125,
+            "4": 0.5198534798534798,
+            "8": 0.6371250971250971,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 19866.477083333335,
+          "response_length_median": 18113.5,
+          "truncated_ratio": 0.31666666666666665,
+          "step": 99,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.35625,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.35625,
+            "2": 0.4555555555555555,
+            "4": 0.552967032967033,
+            "8": 0.6275498575498575,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 19716.135416666668,
+          "response_length_median": 18387.0,
+          "truncated_ratio": 0.29583333333333334,
+          "step": 119,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.34375,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.34375,
+            "2": 0.4438888888888889,
+            "4": 0.5379487179487179,
+            "8": 0.6198031598031598,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 19223.50625,
+          "response_length_median": 17686.0,
+          "truncated_ratio": 0.27291666666666664,
+          "step": 139,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.375,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.375,
+            "2": 0.49222222222222217,
+            "4": 0.6114468864468864,
+            "8": 0.7075032375032375,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 17617.29375,
+          "response_length_median": 15213.5,
+          "truncated_ratio": 0.225,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.35208333333333336,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.35208333333333336,
+            "2": 0.4588888888888889,
+            "4": 0.5637912087912088,
+            "8": 0.6478062678062678,
+            "16": 0.7
+          },
+          "response_length_mean": 18146.66875,
+          "response_length_median": 15620.0,
+          "truncated_ratio": 0.24375,
+          "step": 179,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        {
+          "avg_at_k": 0.34791666666666665,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.34791666666666665,
+            "2": 0.44138888888888883,
+            "4": 0.5425274725274726,
+            "8": 0.6302253302253301,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 18452.179166666665,
+          "response_length_median": 16273.5,
+          "truncated_ratio": 0.22291666666666668,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 159,
+        "best_score": 0.375,
+        "best_curve_record": {
+          "avg_at_k": 0.375,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.375,
+            "2": 0.49222222222222217,
+            "4": 0.6114468864468864,
+            "8": 0.7075032375032375,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 17617.29375,
+          "response_length_median": 15213.5,
+          "truncated_ratio": 0.225,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        "last_step": 199,
+        "last_curve_record": {
+          "avg_at_k": 0.34791666666666665,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.34791666666666665,
+            "2": 0.44138888888888883,
+            "4": 0.5425274725274726,
+            "8": 0.6302253302253301,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 18452.179166666665,
+          "response_length_median": 16273.5,
+          "truncated_ratio": 0.22291666666666668,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-power-a5-thinking-200-s1234-avg16-4287010.log"
+        },
+        "retained_steps": [
+          159
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 159,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "<WORKSPACE>/logs/eval-skywork-or1-math7b-power-a5-best-step159-eval32768-base32-k32-rseed42-4324544.log",
+          "datasets": {
+            "aime24": {
+              "avg_at_k": 0.3489583333333333,
+              "k": 32,
+              "pass_at_k": 0.7666666666666667,
+              "pass_rates": {
+                "1": 0.34895833333333326,
+                "2": 0.4569220430107527,
+                "4": 0.5593835743418614,
+                "8": 0.6525179512532125,
+                "16": 0.7228344165966443,
+                "32": 0.7666666666666667
+              },
+              "response_length_mean": 18491.845833333333,
+              "response_length_median": 16760.5,
+              "truncated_ratio": 0.240625
+            },
+            "aime25": {
+              "avg_at_k": 0.27395833333333336,
+              "k": 32,
+              "pass_at_k": 0.6,
+              "pass_rates": {
+                "1": 0.27395833333333336,
+                "2": 0.3307123655913979,
+                "4": 0.3786095661846496,
+                "8": 0.4360179940357916,
+                "16": 0.5116405059119186,
+                "32": 0.6
+              },
+              "response_length_mean": 17557.184375,
+              "response_length_median": 16085.0,
+              "truncated_ratio": 0.18541666666666667
+            },
+            "hmmt25": {
+              "avg_at_k": 0.16458333333333333,
+              "k": 32,
+              "pass_at_k": 0.43333333333333335,
+              "pass_rates": {
+                "1": 0.16458333333333333,
+                "2": 0.21888440860215053,
+                "4": 0.2734927697441602,
+                "8": 0.3288053741257301,
+                "16": 0.37990452802272695,
+                "32": 0.43333333333333335
+              },
+              "response_length_mean": 20482.319791666665,
+              "response_length_median": 19147.0,
+              "truncated_ratio": 0.27291666666666664
+            }
+          }
+        },
+        "last": {
+          "step": 199,
+          "checkpoint_available": false,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "geometry",
+      "display_name": "Geometry-corrected OPD",
+      "output_dir": "<WORKSPACE>/outputs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16",
+      "training_logs": [
+        "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+      ],
+      "config": {
+        "opd_loss_type": "geometry_corrected",
+        "opd_token_filter": "all",
+        "opd_power_alpha": 0.5,
+        "opd_sure_alpha": 1.0,
+        "opd_balance_alpha": 0.5,
+        "opd_balance_bins": 10,
+        "opd_balance_max_weight": 5.0,
+        "lr": 1e-06,
+        "seed": 1234,
+        "rollout_seed": 42,
+        "num_rollout": 200,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 16,
+        "eval_max_response_len": 32768,
+        "thinking": true
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.3020833333333333,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3020833333333333,
+            "2": 0.41083333333333344,
+            "4": 0.5265934065934066,
+            "8": 0.6387386687386687,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 16632.560416666667,
+          "response_length_median": 14931.5,
+          "truncated_ratio": 0.1625,
+          "step": 0,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.32916666666666666,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.32916666666666666,
+            "2": 0.4530555555555555,
+            "4": 0.5753113553113552,
+            "8": 0.6721600621600621,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 17723.822916666668,
+          "response_length_median": 16164.5,
+          "truncated_ratio": 0.19791666666666666,
+          "step": 19,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.2875,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.2875,
+            "2": 0.41027777777777774,
+            "4": 0.5382783882783884,
+            "8": 0.6532478632478631,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 23264.975,
+          "response_length_median": 28307.0,
+          "truncated_ratio": 0.46875,
+          "step": 39,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.33541666666666664,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.33541666666666664,
+            "2": 0.4549999999999999,
+            "4": 0.5681684981684981,
+            "8": 0.648054908054908,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 19914.239583333332,
+          "response_length_median": 19148.0,
+          "truncated_ratio": 0.27708333333333335,
+          "step": 59,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.32916666666666666,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.32916666666666666,
+            "2": 0.4338888888888889,
+            "4": 0.5376739926739926,
+            "8": 0.6181170681170681,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 19653.8125,
+          "response_length_median": 18001.0,
+          "truncated_ratio": 0.3104166666666667,
+          "step": 79,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.36666666666666664,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.36666666666666664,
+            "2": 0.483611111111111,
+            "4": 0.597985347985348,
+            "8": 0.6933385133385133,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18116.291666666668,
+          "response_length_median": 16379.0,
+          "truncated_ratio": 0.21875,
+          "step": 99,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.34375,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.34375,
+            "2": 0.4519444444444443,
+            "4": 0.5731318681318682,
+            "8": 0.6839678839678837,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18693.952083333334,
+          "response_length_median": 17012.0,
+          "truncated_ratio": 0.22291666666666668,
+          "step": 119,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.36666666666666664,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.36666666666666664,
+            "2": 0.49499999999999994,
+            "4": 0.6122710622710624,
+            "8": 0.7034809634809636,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 18403.625,
+          "response_length_median": 16581.5,
+          "truncated_ratio": 0.21458333333333332,
+          "step": 139,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.375,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.375,
+            "2": 0.49999999999999994,
+            "4": 0.6253479853479853,
+            "8": 0.7240714840714839,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18062.035416666666,
+          "response_length_median": 16410.0,
+          "truncated_ratio": 0.17291666666666666,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.39166666666666666,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.39166666666666666,
+            "2": 0.4988888888888888,
+            "4": 0.5924542124542124,
+            "8": 0.662955192955193,
+            "16": 0.7
+          },
+          "response_length_mean": 16918.995833333334,
+          "response_length_median": 14639.5,
+          "truncated_ratio": 0.15625,
+          "step": 179,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.375,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.375,
+            "2": 0.48749999999999993,
+            "4": 0.5952747252747252,
+            "8": 0.6876068376068376,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 17267.354166666668,
+          "response_length_median": 15442.0,
+          "truncated_ratio": 0.17708333333333334,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        }
+      ],
+      "aime24_curve_all": [
+        {
+          "avg_at_k": 0.3020833333333333,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3020833333333333,
+            "2": 0.41083333333333344,
+            "4": 0.5265934065934066,
+            "8": 0.6387386687386687,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 16632.560416666667,
+          "response_length_median": 14931.5,
+          "truncated_ratio": 0.1625,
+          "step": 0,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.32916666666666666,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.32916666666666666,
+            "2": 0.4530555555555555,
+            "4": 0.5753113553113552,
+            "8": 0.6721600621600621,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 17723.822916666668,
+          "response_length_median": 16164.5,
+          "truncated_ratio": 0.19791666666666666,
+          "step": 19,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.2875,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.2875,
+            "2": 0.41027777777777774,
+            "4": 0.5382783882783884,
+            "8": 0.6532478632478631,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 23264.975,
+          "response_length_median": 28307.0,
+          "truncated_ratio": 0.46875,
+          "step": 39,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.33541666666666664,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.33541666666666664,
+            "2": 0.4549999999999999,
+            "4": 0.5681684981684981,
+            "8": 0.648054908054908,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 19914.239583333332,
+          "response_length_median": 19148.0,
+          "truncated_ratio": 0.27708333333333335,
+          "step": 59,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.32916666666666666,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.32916666666666666,
+            "2": 0.4338888888888889,
+            "4": 0.5376739926739926,
+            "8": 0.6181170681170681,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 19653.8125,
+          "response_length_median": 18001.0,
+          "truncated_ratio": 0.3104166666666667,
+          "step": 79,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.36666666666666664,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.36666666666666664,
+            "2": 0.483611111111111,
+            "4": 0.597985347985348,
+            "8": 0.6933385133385133,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18116.291666666668,
+          "response_length_median": 16379.0,
+          "truncated_ratio": 0.21875,
+          "step": 99,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.34375,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.34375,
+            "2": 0.4519444444444443,
+            "4": 0.5731318681318682,
+            "8": 0.6839678839678837,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18693.952083333334,
+          "response_length_median": 17012.0,
+          "truncated_ratio": 0.22291666666666668,
+          "step": 119,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.36666666666666664,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.36666666666666664,
+            "2": 0.49499999999999994,
+            "4": 0.6122710622710624,
+            "8": 0.7034809634809636,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 18403.625,
+          "response_length_median": 16581.5,
+          "truncated_ratio": 0.21458333333333332,
+          "step": 139,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.375,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.375,
+            "2": 0.49999999999999994,
+            "4": 0.6253479853479853,
+            "8": 0.7240714840714839,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 18062.035416666666,
+          "response_length_median": 16410.0,
+          "truncated_ratio": 0.17291666666666666,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.39166666666666666,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.39166666666666666,
+            "2": 0.4988888888888888,
+            "4": 0.5924542124542124,
+            "8": 0.662955192955193,
+            "16": 0.7
+          },
+          "response_length_mean": 16918.995833333334,
+          "response_length_median": 14639.5,
+          "truncated_ratio": 0.15625,
+          "step": 179,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        {
+          "avg_at_k": 0.375,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.375,
+            "2": 0.48749999999999993,
+            "4": 0.5952747252747252,
+            "8": 0.6876068376068376,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 17267.354166666668,
+          "response_length_median": 15442.0,
+          "truncated_ratio": 0.17708333333333334,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 179,
+        "best_score": 0.39166666666666666,
+        "best_curve_record": {
+          "avg_at_k": 0.39166666666666666,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.39166666666666666,
+            "2": 0.4988888888888888,
+            "4": 0.5924542124542124,
+            "8": 0.662955192955193,
+            "16": 0.7
+          },
+          "response_length_mean": 16918.995833333334,
+          "response_length_median": 14639.5,
+          "truncated_ratio": 0.15625,
+          "step": 179,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        "last_step": 199,
+        "last_curve_record": {
+          "avg_at_k": 0.375,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.375,
+            "2": 0.48749999999999993,
+            "4": 0.5952747252747252,
+            "8": 0.6876068376068376,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 17267.354166666668,
+          "response_length_median": 15442.0,
+          "truncated_ratio": 0.17708333333333334,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-geometry-thinking-200-s1234-avg16-4226401.log"
+        },
+        "retained_steps": [
+          179
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 179,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "<WORKSPACE>/logs/eval-skywork-or1-math7b-geometry-best-step179-eval32768-base32-k32-rseed42-4324536.log",
+          "datasets": {
+            "aime24": {
+              "avg_at_k": 0.38125,
+              "k": 32,
+              "pass_at_k": 0.7666666666666667,
+              "pass_rates": {
+                "1": 0.38125,
+                "2": 0.5083333333333333,
+                "4": 0.6280645161290324,
+                "8": 0.7094961099543969,
+                "16": 0.7495733570679289,
+                "32": 0.7666666666666667
+              },
+              "response_length_mean": 17272.85625,
+              "response_length_median": 15098.5,
+              "truncated_ratio": 0.15833333333333333
+            },
+            "aime25": {
+              "avg_at_k": 0.271875,
+              "k": 32,
+              "pass_at_k": 0.5,
+              "pass_rates": {
+                "1": 0.271875,
+                "2": 0.32251344086021505,
+                "4": 0.3624796069707082,
+                "8": 0.40294209457168306,
+                "16": 0.445828697611202,
+                "32": 0.5
+              },
+              "response_length_mean": 17047.909375,
+              "response_length_median": 15776.0,
+              "truncated_ratio": 0.14270833333333333
+            },
+            "hmmt25": {
+              "avg_at_k": 0.175,
+              "k": 32,
+              "pass_at_k": 0.4,
+              "pass_rates": {
+                "1": 0.17499999999999996,
+                "2": 0.2213037634408602,
+                "4": 0.25858546533185023,
+                "8": 0.29811075617415994,
+                "16": 0.3444362048366498,
+                "32": 0.4
+              },
+              "response_length_mean": 19928.263541666667,
+              "response_length_median": 18110.0,
+              "truncated_ratio": 0.22395833333333334
+            }
+          }
+        },
+        "last": {
+          "step": 199,
+          "checkpoint_available": false,
+          "evaluation_status": "missing_not_run",
+          "source_log": null,
+          "datasets": {
+            "aime24": null,
+            "aime25": null,
+            "hmmt25": null
+          }
+        }
+      }
+    },
+    {
+      "id": "bernoulli",
+      "display_name": "Bernoulli OPD",
+      "output_dir": "<WORKSPACE>/outputs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16",
+      "training_logs": [
+        "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+      ],
+      "config": {
+        "opd_loss_type": "bernoulli",
+        "opd_token_filter": "all",
+        "opd_power_alpha": 0.5,
+        "opd_sure_alpha": 1.0,
+        "opd_balance_alpha": 0.5,
+        "opd_balance_bins": 10,
+        "opd_balance_max_weight": 5.0,
+        "lr": 1e-06,
+        "seed": 1234,
+        "rollout_seed": 42,
+        "num_rollout": 200,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 16,
+        "eval_max_response_len": 32768,
+        "thinking": true
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.2875,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.2875,
+            "2": 0.4102777777777778,
+            "4": 0.542069597069597,
+            "8": 0.6555529655529655,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 16962.28125,
+          "response_length_median": 16030.0,
+          "truncated_ratio": 0.14375,
+          "step": 0,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.3020833333333333,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3020833333333333,
+            "2": 0.41527777777777775,
+            "4": 0.527967032967033,
+            "8": 0.6338124838124838,
+            "16": 0.7
+          },
+          "response_length_mean": 18594.154166666667,
+          "response_length_median": 17350.0,
+          "truncated_ratio": 0.21041666666666667,
+          "step": 19,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.3020833333333333,
+          "k": 16,
+          "pass_at_k": 0.6333333333333333,
+          "pass_rates": {
+            "1": 0.3020833333333333,
+            "2": 0.39999999999999997,
+            "4": 0.48723443223443225,
+            "8": 0.5658948458948458,
+            "16": 0.6333333333333333
+          },
+          "response_length_mean": 21922.245833333334,
+          "response_length_median": 21792.5,
+          "truncated_ratio": 0.4041666666666667,
+          "step": 39,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.33958333333333335,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.33958333333333335,
+            "2": 0.44999999999999996,
+            "4": 0.5510805860805861,
+            "8": 0.6478891478891479,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 20301.035416666666,
+          "response_length_median": 19204.0,
+          "truncated_ratio": 0.30625,
+          "step": 59,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.3333333333333333,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3333333333333333,
+            "2": 0.44749999999999995,
+            "4": 0.5604945054945055,
+            "8": 0.6571898471898472,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 18632.458333333332,
+          "response_length_median": 17706.0,
+          "truncated_ratio": 0.20208333333333334,
+          "step": 79,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.35625,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.35625,
+            "2": 0.4688888888888888,
+            "4": 0.5738095238095239,
+            "8": 0.6688267288267287,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 17893.26875,
+          "response_length_median": 15232.0,
+          "truncated_ratio": 0.18333333333333332,
+          "step": 99,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.35208333333333336,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.35208333333333336,
+            "2": 0.4483333333333333,
+            "4": 0.5396336996336996,
+            "8": 0.63006216006216,
+            "16": 0.7
+          },
+          "response_length_mean": 17722.2,
+          "response_length_median": 15988.0,
+          "truncated_ratio": 0.18333333333333332,
+          "step": 119,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.375,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.375,
+            "2": 0.4958333333333333,
+            "4": 0.6033150183150181,
+            "8": 0.6768117068117068,
+            "16": 0.7
+          },
+          "response_length_mean": 17610.058333333334,
+          "response_length_median": 16395.5,
+          "truncated_ratio": 0.12708333333333333,
+          "step": 139,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.3854166666666667,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3854166666666667,
+            "2": 0.49194444444444435,
+            "4": 0.603956043956044,
+            "8": 0.7083760683760683,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 17307.3,
+          "response_length_median": 16014.5,
+          "truncated_ratio": 0.13333333333333333,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.3770833333333333,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3770833333333333,
+            "2": 0.4897222222222222,
+            "4": 0.591959706959707,
+            "8": 0.6755892255892256,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 16931.560416666667,
+          "response_length_median": 14865.0,
+          "truncated_ratio": 0.13333333333333333,
+          "step": 179,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.3854166666666667,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3854166666666667,
+            "2": 0.4919444444444444,
+            "4": 0.5923992673992674,
+            "8": 0.6827324527324528,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 16709.120833333334,
+          "response_length_median": 15575.0,
+          "truncated_ratio": 0.10208333333333333,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        }
+      ],
+      "aime24_curve_all": [
+        {
+          "avg_at_k": 0.2875,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.2875,
+            "2": 0.4102777777777778,
+            "4": 0.542069597069597,
+            "8": 0.6555529655529655,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 16962.28125,
+          "response_length_median": 16030.0,
+          "truncated_ratio": 0.14375,
+          "step": 0,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.3020833333333333,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3020833333333333,
+            "2": 0.41527777777777775,
+            "4": 0.527967032967033,
+            "8": 0.6338124838124838,
+            "16": 0.7
+          },
+          "response_length_mean": 18594.154166666667,
+          "response_length_median": 17350.0,
+          "truncated_ratio": 0.21041666666666667,
+          "step": 19,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.3020833333333333,
+          "k": 16,
+          "pass_at_k": 0.6333333333333333,
+          "pass_rates": {
+            "1": 0.3020833333333333,
+            "2": 0.39999999999999997,
+            "4": 0.48723443223443225,
+            "8": 0.5658948458948458,
+            "16": 0.6333333333333333
+          },
+          "response_length_mean": 21922.245833333334,
+          "response_length_median": 21792.5,
+          "truncated_ratio": 0.4041666666666667,
+          "step": 39,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.33958333333333335,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.33958333333333335,
+            "2": 0.44999999999999996,
+            "4": 0.5510805860805861,
+            "8": 0.6478891478891479,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 20301.035416666666,
+          "response_length_median": 19204.0,
+          "truncated_ratio": 0.30625,
+          "step": 59,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.3333333333333333,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3333333333333333,
+            "2": 0.44749999999999995,
+            "4": 0.5604945054945055,
+            "8": 0.6571898471898472,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 18632.458333333332,
+          "response_length_median": 17706.0,
+          "truncated_ratio": 0.20208333333333334,
+          "step": 79,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.35625,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.35625,
+            "2": 0.4688888888888888,
+            "4": 0.5738095238095239,
+            "8": 0.6688267288267287,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 17893.26875,
+          "response_length_median": 15232.0,
+          "truncated_ratio": 0.18333333333333332,
+          "step": 99,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.35208333333333336,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.35208333333333336,
+            "2": 0.4483333333333333,
+            "4": 0.5396336996336996,
+            "8": 0.63006216006216,
+            "16": 0.7
+          },
+          "response_length_mean": 17722.2,
+          "response_length_median": 15988.0,
+          "truncated_ratio": 0.18333333333333332,
+          "step": 119,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.375,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.375,
+            "2": 0.4958333333333333,
+            "4": 0.6033150183150181,
+            "8": 0.6768117068117068,
+            "16": 0.7
+          },
+          "response_length_mean": 17610.058333333334,
+          "response_length_median": 16395.5,
+          "truncated_ratio": 0.12708333333333333,
+          "step": 139,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.3854166666666667,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3854166666666667,
+            "2": 0.49194444444444435,
+            "4": 0.603956043956044,
+            "8": 0.7083760683760683,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 17307.3,
+          "response_length_median": 16014.5,
+          "truncated_ratio": 0.13333333333333333,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.3770833333333333,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.3770833333333333,
+            "2": 0.4897222222222222,
+            "4": 0.591959706959707,
+            "8": 0.6755892255892256,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 16931.560416666667,
+          "response_length_median": 14865.0,
+          "truncated_ratio": 0.13333333333333333,
+          "step": 179,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        {
+          "avg_at_k": 0.3854166666666667,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3854166666666667,
+            "2": 0.4919444444444444,
+            "4": 0.5923992673992674,
+            "8": 0.6827324527324528,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 16709.120833333334,
+          "response_length_median": 15575.0,
+          "truncated_ratio": 0.10208333333333333,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 199,
+        "best_score": 0.3854166666666667,
+        "best_curve_record": {
+          "avg_at_k": 0.3854166666666667,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3854166666666667,
+            "2": 0.4919444444444444,
+            "4": 0.5923992673992674,
+            "8": 0.6827324527324528,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 16709.120833333334,
+          "response_length_median": 15575.0,
+          "truncated_ratio": 0.10208333333333333,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        "last_step": 199,
+        "last_curve_record": {
+          "avg_at_k": 0.3854166666666667,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.3854166666666667,
+            "2": 0.4919444444444444,
+            "4": 0.5923992673992674,
+            "8": 0.6827324527324528,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 16709.120833333334,
+          "response_length_median": 15575.0,
+          "truncated_ratio": 0.10208333333333333,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16-4226402.log"
+        },
+        "retained_steps": [
+          199
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 199,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "<WORKSPACE>/logs/eval-skywork-or1-math7b-bernoulli-best-step199-eval32768-base32-k32-rseed42-4324538.log",
+          "datasets": {
+            "aime24": {
+              "avg_at_k": 0.4041666666666667,
+              "k": 32,
+              "pass_at_k": 0.8,
+              "pass_rates": {
+                "1": 0.4041666666666667,
+                "2": 0.5313172043010752,
+                "4": 0.641673155357805,
+                "8": 0.7092523094669925,
+                "16": 0.7482890784375781,
+                "32": 0.8
+              },
+              "response_length_mean": 16330.859375,
+              "response_length_median": 14700.0,
+              "truncated_ratio": 0.103125
+            },
+            "aime25": {
+              "avg_at_k": 0.26875,
+              "k": 32,
+              "pass_at_k": 0.5666666666666667,
+              "pass_rates": {
+                "1": 0.26875,
+                "2": 0.31841397849462366,
+                "4": 0.36457360029662583,
+                "8": 0.4202325629300045,
+                "16": 0.49228772616144295,
+                "32": 0.5666666666666667
+              },
+              "response_length_mean": 16043.541666666666,
+              "response_length_median": 15112.5,
+              "truncated_ratio": 0.07291666666666667
+            },
+            "hmmt25": {
+              "avg_at_k": 0.17708333333333334,
+              "k": 32,
+              "pass_at_k": 0.43333333333333335,
+              "pass_rates": {
+                "1": 0.17708333333333334,
+                "2": 0.2208333333333333,
+                "4": 0.2615378197997775,
+                "8": 0.3119195941042437,
+                "16": 0.37562105949477625,
+                "32": 0.43333333333333335
+              },
+              "response_length_mean": 18688.46875,
+              "response_length_median": 17469.5,
+              "truncated_ratio": 0.14583333333333334
+            }
+          }
+        },
+        "last": {
+          "step": 199,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "<WORKSPACE>/logs/eval-skywork-or1-math7b-bernoulli-best-step199-eval32768-base32-k32-rseed42-4324538.log",
+          "datasets": {
+            "aime24": {
+              "avg_at_k": 0.4041666666666667,
+              "k": 32,
+              "pass_at_k": 0.8,
+              "pass_rates": {
+                "1": 0.4041666666666667,
+                "2": 0.5313172043010752,
+                "4": 0.641673155357805,
+                "8": 0.7092523094669925,
+                "16": 0.7482890784375781,
+                "32": 0.8
+              },
+              "response_length_mean": 16330.859375,
+              "response_length_median": 14700.0,
+              "truncated_ratio": 0.103125
+            },
+            "aime25": {
+              "avg_at_k": 0.26875,
+              "k": 32,
+              "pass_at_k": 0.5666666666666667,
+              "pass_rates": {
+                "1": 0.26875,
+                "2": 0.31841397849462366,
+                "4": 0.36457360029662583,
+                "8": 0.4202325629300045,
+                "16": 0.49228772616144295,
+                "32": 0.5666666666666667
+              },
+              "response_length_mean": 16043.541666666666,
+              "response_length_median": 15112.5,
+              "truncated_ratio": 0.07291666666666667
+            },
+            "hmmt25": {
+              "avg_at_k": 0.17708333333333334,
+              "k": 32,
+              "pass_at_k": 0.43333333333333335,
+              "pass_rates": {
+                "1": 0.17708333333333334,
+                "2": 0.2208333333333333,
+                "4": 0.2615378197997775,
+                "8": 0.3119195941042437,
+                "16": 0.37562105949477625,
+                "32": 0.43333333333333335
+              },
+              "response_length_mean": 18688.46875,
+              "response_length_median": 17469.5,
+              "truncated_ratio": 0.14583333333333334
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "balanced-bernoulli",
+      "display_name": "Balanced Bernoulli OPD",
+      "output_dir": "<WORKSPACE>/outputs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16",
+      "training_logs": [
+        "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+      ],
+      "config": {
+        "opd_loss_type": "balanced_bernoulli",
+        "opd_token_filter": "all",
+        "opd_power_alpha": 0.5,
+        "opd_sure_alpha": 1.0,
+        "opd_balance_alpha": 0.5,
+        "opd_balance_bins": 10,
+        "opd_balance_max_weight": 5.0,
+        "lr": 1e-06,
+        "seed": 1234,
+        "rollout_seed": 42,
+        "num_rollout": 200,
+        "eval_interval": 20,
+        "save_interval": 20,
+        "n_samples_per_eval_prompt": 16,
+        "eval_max_response_len": 32768,
+        "thinking": true
+      },
+      "aime24_curve_0_199": [
+        {
+          "avg_at_k": 0.2625,
+          "k": 16,
+          "pass_at_k": 0.6,
+          "pass_rates": {
+            "1": 0.2625,
+            "2": 0.3638888888888889,
+            "4": 0.4534798534798534,
+            "8": 0.5293550893550893,
+            "16": 0.6
+          },
+          "response_length_mean": 17427.760416666668,
+          "response_length_median": 16479.0,
+          "truncated_ratio": 0.16875,
+          "step": 0,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.3125,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3125,
+            "2": 0.4197222222222222,
+            "4": 0.525,
+            "8": 0.6278295778295778,
+            "16": 0.7
+          },
+          "response_length_mean": 18430.083333333332,
+          "response_length_median": 16846.5,
+          "truncated_ratio": 0.22916666666666666,
+          "step": 19,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.28958333333333336,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.28958333333333336,
+            "2": 0.3894444444444444,
+            "4": 0.4897435897435897,
+            "8": 0.606920486920487,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 21692.233333333334,
+          "response_length_median": 21865.5,
+          "truncated_ratio": 0.3770833333333333,
+          "step": 39,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.3145833333333333,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.3145833333333333,
+            "2": 0.41583333333333333,
+            "4": 0.5124175824175824,
+            "8": 0.6074643874643875,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 20467.95625,
+          "response_length_median": 19942.5,
+          "truncated_ratio": 0.3104166666666667,
+          "step": 59,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.34791666666666665,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.34791666666666665,
+            "2": 0.45361111111111113,
+            "4": 0.5622527472527472,
+            "8": 0.6715695415695414,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 18748.4125,
+          "response_length_median": 17022.5,
+          "truncated_ratio": 0.22916666666666666,
+          "step": 79,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.36666666666666664,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.36666666666666664,
+            "2": 0.4833333333333333,
+            "4": 0.5948351648351647,
+            "8": 0.6884589484589483,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 17677.489583333332,
+          "response_length_median": 15731.5,
+          "truncated_ratio": 0.16666666666666666,
+          "step": 99,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.38125,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.38125,
+            "2": 0.518611111111111,
+            "4": 0.6510989010989012,
+            "8": 0.7418544418544416,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 17253.866666666665,
+          "response_length_median": 15894.0,
+          "truncated_ratio": 0.14583333333333334,
+          "step": 119,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.35625,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.35625,
+            "2": 0.48222222222222216,
+            "4": 0.5939926739926739,
+            "8": 0.6764620564620565,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 17144.860416666666,
+          "response_length_median": 15536.5,
+          "truncated_ratio": 0.13958333333333334,
+          "step": 139,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.35625,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.35625,
+            "2": 0.46194444444444444,
+            "4": 0.5642857142857143,
+            "8": 0.6445998445998445,
+            "16": 0.7
+          },
+          "response_length_mean": 17385.802083333332,
+          "response_length_median": 16037.5,
+          "truncated_ratio": 0.1375,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.36041666666666666,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.36041666666666666,
+            "2": 0.4783333333333334,
+            "4": 0.5900915750915751,
+            "8": 0.6810774410774411,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 17125.935416666667,
+          "response_length_median": 15648.0,
+          "truncated_ratio": 0.14166666666666666,
+          "step": 179,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.38958333333333334,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.38958333333333334,
+            "2": 0.505,
+            "4": 0.6116300366300366,
+            "8": 0.6999507899507899,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 16782.270833333332,
+          "response_length_median": 15474.5,
+          "truncated_ratio": 0.10833333333333334,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        }
+      ],
+      "aime24_curve_all": [
+        {
+          "avg_at_k": 0.2625,
+          "k": 16,
+          "pass_at_k": 0.6,
+          "pass_rates": {
+            "1": 0.2625,
+            "2": 0.3638888888888889,
+            "4": 0.4534798534798534,
+            "8": 0.5293550893550893,
+            "16": 0.6
+          },
+          "response_length_mean": 17427.760416666668,
+          "response_length_median": 16479.0,
+          "truncated_ratio": 0.16875,
+          "step": 0,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.3125,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.3125,
+            "2": 0.4197222222222222,
+            "4": 0.525,
+            "8": 0.6278295778295778,
+            "16": 0.7
+          },
+          "response_length_mean": 18430.083333333332,
+          "response_length_median": 16846.5,
+          "truncated_ratio": 0.22916666666666666,
+          "step": 19,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.28958333333333336,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.28958333333333336,
+            "2": 0.3894444444444444,
+            "4": 0.4897435897435897,
+            "8": 0.606920486920487,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 21692.233333333334,
+          "response_length_median": 21865.5,
+          "truncated_ratio": 0.3770833333333333,
+          "step": 39,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.3145833333333333,
+          "k": 16,
+          "pass_at_k": 0.6666666666666666,
+          "pass_rates": {
+            "1": 0.3145833333333333,
+            "2": 0.41583333333333333,
+            "4": 0.5124175824175824,
+            "8": 0.6074643874643875,
+            "16": 0.6666666666666666
+          },
+          "response_length_mean": 20467.95625,
+          "response_length_median": 19942.5,
+          "truncated_ratio": 0.3104166666666667,
+          "step": 59,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.34791666666666665,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.34791666666666665,
+            "2": 0.45361111111111113,
+            "4": 0.5622527472527472,
+            "8": 0.6715695415695414,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 18748.4125,
+          "response_length_median": 17022.5,
+          "truncated_ratio": 0.22916666666666666,
+          "step": 79,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.36666666666666664,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.36666666666666664,
+            "2": 0.4833333333333333,
+            "4": 0.5948351648351647,
+            "8": 0.6884589484589483,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 17677.489583333332,
+          "response_length_median": 15731.5,
+          "truncated_ratio": 0.16666666666666666,
+          "step": 99,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.38125,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.38125,
+            "2": 0.518611111111111,
+            "4": 0.6510989010989012,
+            "8": 0.7418544418544416,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 17253.866666666665,
+          "response_length_median": 15894.0,
+          "truncated_ratio": 0.14583333333333334,
+          "step": 119,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.35625,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.35625,
+            "2": 0.48222222222222216,
+            "4": 0.5939926739926739,
+            "8": 0.6764620564620565,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 17144.860416666666,
+          "response_length_median": 15536.5,
+          "truncated_ratio": 0.13958333333333334,
+          "step": 139,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.35625,
+          "k": 16,
+          "pass_at_k": 0.7,
+          "pass_rates": {
+            "1": 0.35625,
+            "2": 0.46194444444444444,
+            "4": 0.5642857142857143,
+            "8": 0.6445998445998445,
+            "16": 0.7
+          },
+          "response_length_mean": 17385.802083333332,
+          "response_length_median": 16037.5,
+          "truncated_ratio": 0.1375,
+          "step": 159,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.36041666666666666,
+          "k": 16,
+          "pass_at_k": 0.7333333333333333,
+          "pass_rates": {
+            "1": 0.36041666666666666,
+            "2": 0.4783333333333334,
+            "4": 0.5900915750915751,
+            "8": 0.6810774410774411,
+            "16": 0.7333333333333333
+          },
+          "response_length_mean": 17125.935416666667,
+          "response_length_median": 15648.0,
+          "truncated_ratio": 0.14166666666666666,
+          "step": 179,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        {
+          "avg_at_k": 0.38958333333333334,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.38958333333333334,
+            "2": 0.505,
+            "4": 0.6116300366300366,
+            "8": 0.6999507899507899,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 16782.270833333332,
+          "response_length_median": 15474.5,
+          "truncated_ratio": 0.10833333333333334,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        }
+      ],
+      "selection": {
+        "metric": "eval/aime",
+        "best_step": 199,
+        "best_score": 0.38958333333333334,
+        "best_curve_record": {
+          "avg_at_k": 0.38958333333333334,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.38958333333333334,
+            "2": 0.505,
+            "4": 0.6116300366300366,
+            "8": 0.6999507899507899,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 16782.270833333332,
+          "response_length_median": 15474.5,
+          "truncated_ratio": 0.10833333333333334,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        "last_step": 199,
+        "last_curve_record": {
+          "avg_at_k": 0.38958333333333334,
+          "k": 16,
+          "pass_at_k": 0.7666666666666667,
+          "pass_rates": {
+            "1": 0.38958333333333334,
+            "2": 0.505,
+            "4": 0.6116300366300366,
+            "8": 0.6999507899507899,
+            "16": 0.7666666666666667
+          },
+          "response_length_mean": 16782.270833333332,
+          "response_length_median": 15474.5,
+          "truncated_ratio": 0.10833333333333334,
+          "step": 199,
+          "source_log": "<WORKSPACE>/logs/deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-balanced-thinking-200-s1234-avg16-4226403.log"
+        },
+        "retained_steps": [
+          199
+        ]
+      },
+      "checkpoint_evaluations": {
+        "best": {
+          "step": 199,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "<WORKSPACE>/logs/eval-skywork-or1-math7b-balanced-best-step199-eval32768-base32-k32-rseed42-4324540.log",
+          "datasets": {
+            "aime24": {
+              "avg_at_k": 0.375,
+              "k": 32,
+              "pass_at_k": 0.7666666666666667,
+              "pass_rates": {
+                "1": 0.375,
+                "2": 0.5008064516129032,
+                "4": 0.6201714868372267,
+                "8": 0.7129341687028005,
+                "16": 0.7588471987360403,
+                "32": 0.7666666666666667
+              },
+              "response_length_mean": 16853.802083333332,
+              "response_length_median": 15705.5,
+              "truncated_ratio": 0.11875
+            },
+            "aime25": {
+              "avg_at_k": 0.275,
+              "k": 32,
+              "pass_at_k": 0.5666666666666667,
+              "pass_rates": {
+                "1": 0.275,
+                "2": 0.33131720430107525,
+                "4": 0.37697626992955136,
+                "8": 0.4253838199455552,
+                "16": 0.4887094077937451,
+                "32": 0.5666666666666667
+              },
+              "response_length_mean": 16242.401041666666,
+              "response_length_median": 15403.0,
+              "truncated_ratio": 0.08645833333333333
+            },
+            "hmmt25": {
+              "avg_at_k": 0.17083333333333334,
+              "k": 32,
+              "pass_at_k": 0.43333333333333335,
+              "pass_rates": {
+                "1": 0.17083333333333334,
+                "2": 0.2217069892473118,
+                "4": 0.27248794957360023,
+                "8": 0.32624579700775475,
+                "16": 0.37894135369591186,
+                "32": 0.43333333333333335
+              },
+              "response_length_mean": 18568.021875,
+              "response_length_median": 17187.5,
+              "truncated_ratio": 0.12916666666666668
+            }
+          }
+        },
+        "last": {
+          "step": 199,
+          "checkpoint_available": true,
+          "evaluation_status": "complete",
+          "source_log": "<WORKSPACE>/logs/eval-skywork-or1-math7b-balanced-best-step199-eval32768-base32-k32-rseed42-4324540.log",
+          "datasets": {
+            "aime24": {
+              "avg_at_k": 0.375,
+              "k": 32,
+              "pass_at_k": 0.7666666666666667,
+              "pass_rates": {
+                "1": 0.375,
+                "2": 0.5008064516129032,
+                "4": 0.6201714868372267,
+                "8": 0.7129341687028005,
+                "16": 0.7588471987360403,
+                "32": 0.7666666666666667
+              },
+              "response_length_mean": 16853.802083333332,
+              "response_length_median": 15705.5,
+              "truncated_ratio": 0.11875
+            },
+            "aime25": {
+              "avg_at_k": 0.275,
+              "k": 32,
+              "pass_at_k": 0.5666666666666667,
+              "pass_rates": {
+                "1": 0.275,
+                "2": 0.33131720430107525,
+                "4": 0.37697626992955136,
+                "8": 0.4253838199455552,
+                "16": 0.4887094077937451,
+                "32": 0.5666666666666667
+              },
+              "response_length_mean": 16242.401041666666,
+              "response_length_median": 15403.0,
+              "truncated_ratio": 0.08645833333333333
+            },
+            "hmmt25": {
+              "avg_at_k": 0.17083333333333334,
+              "k": 32,
+              "pass_at_k": 0.43333333333333335,
+              "pass_rates": {
+                "1": 0.17083333333333334,
+                "2": 0.2217069892473118,
+                "4": 0.27248794957360023,
+                "8": 0.32624579700775475,
+                "16": 0.37894135369591186,
+                "32": 0.43333333333333335
+              },
+              "response_length_mean": 18568.021875,
+              "response_length_median": 17187.5,
+              "truncated_ratio": 0.12916666666666668
+            }
+          }
+        }
+      }
+    }
+  ]
+}

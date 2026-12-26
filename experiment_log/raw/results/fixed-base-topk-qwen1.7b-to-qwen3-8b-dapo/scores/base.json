@@ -1,0 +1,9 @@
+{
+  "model_label": "base",
+  "model_path": "<WORKSPACE>/models/Qwen3-1.7B",
+  "source_dump": "<WORKSPACE>/results/opd-fixed-probe-s5678/generated_base/rollout_data/eval_0.pt",
+  "top_k": 20,
+  "top_k_positions": 256,
+  "top_k_blocks": 4,
+  "num_samples": 120
+}

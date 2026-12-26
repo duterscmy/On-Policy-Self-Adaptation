@@ -1,0 +1,6 @@
+label	value
+Vanilla	0.522125878251
+GC-OPD	28.0653044865
+Bernoulli	7.70275902798
+GC-OPD (grad-norm matched)	0.521959467008
+Bernoulli (grad-norm matched)	0.522096025181

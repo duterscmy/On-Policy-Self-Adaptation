@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "title": "AIME24 Accuracy: Vanilla OPD vs High-Confidence-Only vs Weighted OPD",
+  "benchmark": "AIME24",
+  "metric": "average_sample_accuracy",
+  "unit": "percent",
+  "student_model": "Qwen3-1.7B",
+  "teacher_model": "Qwen3-4B-Instruct-2507",
+  "reasoning_mode": "no-thinking",
+  "common_step_window": [0, 19, 39, 59, 79, 99],
+  "evaluation": {
+    "max_response_length": 32768,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "note": "Vanilla OPD and Weighted OPD alpha=0.5 were historically evaluated with 32 samples per prompt. Their recorded average sample accuracy is expectation-equivalent to Avg@8 but is not a post-hoc first-eight subsample. High-confidence-only was directly evaluated with 8 samples per prompt."
+  },
+  "series": [
+    {
+      "id": "vanilla_opd",
+      "label": "Vanilla OPD",
+      "loss": "vanilla",
+      "token_filter": "all",
+      "samples_per_prompt": 32,
+      "metric_status": "observed_avg32_expectation_equivalent_to_avg8",
+      "source_log": "<WORKSPACE>/logs/qwen3-1.7b-opd-vanilla-all-700-4b-3004666.log",
+      "points": [
+        {"step": 0, "accuracy": 0.13958333333333334, "accuracy_percent": 13.958333333333334},
+        {"step": 19, "accuracy": 0.21666666666666667, "accuracy_percent": 21.666666666666668},
+        {"step": 39, "accuracy": 0.33229166666666665, "accuracy_percent": 33.229166666666664},
+        {"step": 59, "accuracy": 0.33645833333333336, "accuracy_percent": 33.645833333333336},
+        {"step": 79, "accuracy": 0.31979166666666664, "accuracy_percent": 31.979166666666664},
+        {"step": 99, "accuracy": 0.33645833333333336, "accuracy_percent": 33.645833333333336}
+      ]
+    },
+    {
+      "id": "high_confidence_only_p0p9",
+      "label": "Only high-confidence (pS > 0.9)",
+      "loss": "vanilla",
+      "token_filter": "student sampled-token probability pS(y_t) > 0.9",
+      "loss_rescaling": "none",
+      "normalization": "all valid response tokens",
+      "samples_per_prompt": 8,
+      "metric_status": "observed_avg8",
+      "source_log": "<WORKSPACE>/logs/qwen3-1.7b-opd-highconf-p0p9-validnorm-vanilla-100-s1234-avg8-3957467.log",
+      "points": [
+        {"step": 0, "accuracy": 0.12916666666666668, "accuracy_percent": 12.916666666666668},
+        {"step": 19, "accuracy": 0.16666666666666666, "accuracy_percent": 16.666666666666664},
+        {"step": 39, "accuracy": 0.20416666666666666, "accuracy_percent": 20.416666666666664},
+        {"step": 59, "accuracy": 0.23333333333333334, "accuracy_percent": 23.333333333333332},
+        {"step": 79, "accuracy": 0.24166666666666667, "accuracy_percent": 24.166666666666668},
+        {"step": 99, "accuracy": 0.25416666666666665, "accuracy_percent": 25.416666666666664}
+      ]
+    },
+    {
+      "id": "weighted_opd_alpha_0p5",
+      "label": "Weighted OPD (alpha=0.5)",
+      "loss": "weighted",
+      "token_filter": "all",
+      "gradient_proxy": "|A| * (1 - pS)^(1 - alpha), alpha=0.5",
+      "samples_per_prompt": 32,
+      "metric_status": "observed_avg32_expectation_equivalent_to_avg8",
+      "source_log": "<WORKSPACE>/logs/qwen3-1.7b-opd-weighted-a0p5-700-4b-3025881.log",
+      "points": [
+        {"step": 0, "accuracy": 0.1375, "accuracy_percent": 13.75},
+        {"step": 19, "accuracy": 0.21770833333333334, "accuracy_percent": 21.770833333333336},
+        {"step": 39, "accuracy": 0.334375, "accuracy_percent": 33.4375},
+        {"step": 59, "accuracy": 0.34791666666666665, "accuracy_percent": 34.791666666666664},
+        {"step": 79, "accuracy": 0.35, "accuracy_percent": 35.0},
+        {"step": 99, "accuracy": 0.3489583333333333, "accuracy_percent": 34.89583333333333}
+      ]
+    }
+  ],
+  "records": [
+    {"method_id": "vanilla_opd", "method": "Vanilla OPD", "step": 0, "accuracy_percent": 13.958333333333334},
+    {"method_id": "vanilla_opd", "method": "Vanilla OPD", "step": 19, "accuracy_percent": 21.666666666666668},
+    {"method_id": "vanilla_opd", "method": "Vanilla OPD", "step": 39, "accuracy_percent": 33.229166666666664},
+    {"method_id": "vanilla_opd", "method": "Vanilla OPD", "step": 59, "accuracy_percent": 33.645833333333336},
+    {"method_id": "vanilla_opd", "method": "Vanilla OPD", "step": 79, "accuracy_percent": 31.979166666666664},
+    {"method_id": "vanilla_opd", "method": "Vanilla OPD", "step": 99, "accuracy_percent": 33.645833333333336},
+    {"method_id": "high_confidence_only_p0p9", "method": "Only high-confidence (pS > 0.9)", "step": 0, "accuracy_percent": 12.916666666666668},
+    {"method_id": "high_confidence_only_p0p9", "method": "Only high-confidence (pS > 0.9)", "step": 19, "accuracy_percent": 16.666666666666664},
+    {"method_id": "high_confidence_only_p0p9", "method": "Only high-confidence (pS > 0.9)", "step": 39, "accuracy_percent": 20.416666666666664},
+    {"method_id": "high_confidence_only_p0p9", "method": "Only high-confidence (pS > 0.9)", "step": 59, "accuracy_percent": 23.333333333333332},
+    {"method_id": "high_confidence_only_p0p9", "method": "Only high-confidence (pS > 0.9)", "step": 79, "accuracy_percent": 24.166666666666668},
+    {"method_id": "high_confidence_only_p0p9", "method": "Only high-confidence (pS > 0.9)", "step": 99, "accuracy_percent": 25.416666666666664},
+    {"method_id": "weighted_opd_alpha_0p5", "method": "Weighted OPD (alpha=0.5)", "step": 0, "accuracy_percent": 13.75},
+    {"method_id": "weighted_opd_alpha_0p5", "method": "Weighted OPD (alpha=0.5)", "step": 19, "accuracy_percent": 21.770833333333336},
+    {"method_id": "weighted_opd_alpha_0p5", "method": "Weighted OPD (alpha=0.5)", "step": 39, "accuracy_percent": 33.4375},
+    {"method_id": "weighted_opd_alpha_0p5", "method": "Weighted OPD (alpha=0.5)", "step": 59, "accuracy_percent": 34.791666666666664},
+    {"method_id": "weighted_opd_alpha_0p5", "method": "Weighted OPD (alpha=0.5)", "step": 79, "accuracy_percent": 35.0},
+    {"method_id": "weighted_opd_alpha_0p5", "method": "Weighted OPD (alpha=0.5)", "step": 99, "accuracy_percent": 34.89583333333333}
+  ]
+}

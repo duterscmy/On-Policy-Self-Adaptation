@@ -1,0 +1,152 @@
+{
+  "dataset": "AIME24",
+  "rollouts_per_prompt": 4,
+  "comparison": "Vanilla OPD vs Geometry-corrected OPD vs Bernoulli OPD vs SuRe vs PowerOPD (alpha=5, update-matched)",
+  "trajectory_metric": "mean_t(log p_teacher(y_t|prefix) - log p_base(y_t|prefix))",
+  "positive_trajectory_metric_means": "rollout is more likely under teacher than initial student",
+  "topk_values": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "summaries": [
+    {
+      "method": "vanilla",
+      "model": "Vanilla OPD",
+      "num_responses": 120,
+      "mean_response_length": 12883.383333333333,
+      "truncation_percent": 13.333333333333334,
+      "accuracy_percent": 36.666666666666664,
+      "mean_base_nll": 0.20281046090847615,
+      "mean_teacher_nll": 0.38746359080174003,
+      "mean_own_nll": 0.12524930835960207,
+      "mean_teacher_relative_loglikelihood": -0.18465312989326385,
+      "median_teacher_relative_loglikelihood": -0.1911847488631636,
+      "teacher_relative_loglikelihood_prompt_bootstrap_95ci": [
+        -0.19829897126808146,
+        -0.1721830879722305
+      ],
+      "teacher_preferred_response_percent": 0.0,
+      "analyzed_non_special_tokens": 1545902
+    },
+    {
+      "method": "geometry",
+      "model": "Geometry-corrected OPD",
+      "num_responses": 120,
+      "mean_response_length": 20557.95,
+      "truncation_percent": 37.5,
+      "accuracy_percent": 33.33333333333333,
+      "mean_base_nll": 0.20468706615416613,
+      "mean_teacher_nll": 0.45868883544165573,
+      "mean_own_nll": 0.18536815674340723,
+      "mean_teacher_relative_loglikelihood": -0.25400176928748963,
+      "median_teacher_relative_loglikelihood": -0.2651409503612894,
+      "teacher_relative_loglikelihood_prompt_bootstrap_95ci": [
+        -0.26946430557317685,
+        -0.23807038002741962
+      ],
+      "teacher_preferred_response_percent": 0.0,
+      "analyzed_non_special_tokens": 2466879
+    },
+    {
+      "method": "bernoulli",
+      "model": "Bernoulli OPD",
+      "num_responses": 120,
+      "mean_response_length": 21012.858333333334,
+      "truncation_percent": 28.333333333333332,
+      "accuracy_percent": 40.0,
+      "mean_base_nll": 0.259207396170186,
+      "mean_teacher_nll": 0.5524279686969794,
+      "mean_own_nll": 0.26468591392728413,
+      "mean_teacher_relative_loglikelihood": -0.2932205725267935,
+      "median_teacher_relative_loglikelihood": -0.3011715831575244,
+      "teacher_relative_loglikelihood_prompt_bootstrap_95ci": [
+        -0.3106657699543789,
+        -0.27586744192195733
+      ],
+      "teacher_preferred_response_percent": 0.0,
+      "analyzed_non_special_tokens": 2521457
+    },
+    {
+      "method": "sure",
+      "model": "SuRe",
+      "num_responses": 120,
+      "mean_response_length": 12735.3,
+      "truncation_percent": 15.833333333333332,
+      "accuracy_percent": 33.33333333333333,
+      "mean_base_nll": 0.19649163547843934,
+      "mean_teacher_nll": 0.3630944358609666,
+      "mean_own_nll": 0.11209871723334587,
+      "mean_teacher_relative_loglikelihood": -0.16660280038252726,
+      "median_teacher_relative_loglikelihood": -0.17289172788955626,
+      "teacher_relative_loglikelihood_prompt_bootstrap_95ci": [
+        -0.17909715214329539,
+        -0.15436184014038143
+      ],
+      "teacher_preferred_response_percent": 0.0,
+      "analyzed_non_special_tokens": 1528135
+    },
+    {
+      "method": "power",
+      "model": "PowerOPD (alpha=5, update-matched)",
+      "num_responses": 120,
+      "mean_response_length": 12972.266666666666,
+      "truncation_percent": 6.666666666666667,
+      "accuracy_percent": 35.0,
+      "mean_base_nll": 0.22785272900419187,
+      "mean_teacher_nll": 0.4447439062617258,
+      "mean_own_nll": 0.17137729515071692,
+      "mean_teacher_relative_loglikelihood": -0.21689117725753385,
+      "median_teacher_relative_loglikelihood": -0.22405208308066066,
+      "teacher_relative_loglikelihood_prompt_bootstrap_95ci": [
+        -0.22971623004776962,
+        -0.20298153406300756
+      ],
+      "teacher_preferred_response_percent": 0.0,
+      "analyzed_non_special_tokens": 1556560
+    }
+  ],
+  "provenance": {
+    "vanilla": {
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/vanilla/rollout_data/eval_0.pt",
+      "score_files": {
+        "base": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/vanilla_base.pt",
+        "teacher": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/vanilla_teacher.pt",
+        "vanilla": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/vanilla_vanilla.pt"
+      }
+    },
+    "geometry": {
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/geometry/rollout_data/eval_0.pt",
+      "score_files": {
+        "base": "<WORKSPACE>/results/qwen3-1.7b-4b-all-method-policy-closeness/scores_on_policy/geometry_base.pt",
+        "teacher": "<WORKSPACE>/results/qwen3-1.7b-4b-all-method-policy-closeness/scores_on_policy/geometry_teacher.pt",
+        "geometry": "<WORKSPACE>/results/qwen3-1.7b-4b-all-method-policy-closeness/scores_on_policy/geometry_geometry.pt"
+      }
+    },
+    "bernoulli": {
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/bernoulli/rollout_data/eval_0.pt",
+      "score_files": {
+        "base": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/bernoulli_base.pt",
+        "teacher": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/bernoulli_teacher.pt",
+        "bernoulli": "<WORKSPACE>/results/qwen3-1.7b-4b-vanilla-vs-bernoulli-rollout-closeness/scores/bernoulli_bernoulli.pt"
+      }
+    },
+    "sure": {
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/sure/rollout_data/eval_0.pt",
+      "score_files": {
+        "base": "<WORKSPACE>/results/qwen3-1.7b-4b-all-method-policy-closeness/scores_on_policy/sure_base.pt",
+        "teacher": "<WORKSPACE>/results/qwen3-1.7b-4b-all-method-policy-closeness/scores_on_policy/sure_teacher.pt",
+        "sure": "<WORKSPACE>/results/qwen3-1.7b-4b-all-method-policy-closeness/scores_on_policy/sure_sure.pt"
+      }
+    },
+    "power": {
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/power_update_matched/rollout_data/eval_0.pt",
+      "score_files": {
+        "base": "<WORKSPACE>/results/qwen3-1.7b-4b-all-method-policy-closeness/scores_on_policy/power_update_matched_base.pt",
+        "teacher": "<WORKSPACE>/results/qwen3-1.7b-4b-all-method-policy-closeness/scores_on_policy/power_update_matched_teacher.pt",
+        "power": "<WORKSPACE>/results/qwen3-1.7b-4b-all-method-policy-closeness/scores_on_policy/power_update_matched_power.pt"
+      }
+    }
+  }
+}

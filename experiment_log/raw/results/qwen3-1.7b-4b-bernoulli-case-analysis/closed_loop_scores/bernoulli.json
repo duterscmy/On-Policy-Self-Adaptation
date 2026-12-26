@@ -1,0 +1,25 @@
+{
+  "model_label": "bernoulli",
+  "model_path": "<WORKSPACE>/outputs/qwen3-1.7b-opd-bernoulli-all-700-4b/model_only_hf/step_0000039",
+  "eos_token_ids": [
+    151643,
+    151645
+  ],
+  "trajectories": {
+    "base_wrong_p02": {
+      "sample_index": 109,
+      "response_length": 8956,
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/base/rollout_data/eval_0.pt"
+    },
+    "vanilla_wrong_p02": {
+      "sample_index": 109,
+      "response_length": 6118,
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/vanilla/rollout_data/eval_0.pt"
+    },
+    "bernoulli_correct_p02": {
+      "sample_index": 109,
+      "response_length": 12080,
+      "source_dump": "<WORKSPACE>/results/qwen3-1.7b-4b-best-confidence-distribution-aime24-k4-l32768/bernoulli/rollout_data/eval_0.pt"
+    }
+  }
+}

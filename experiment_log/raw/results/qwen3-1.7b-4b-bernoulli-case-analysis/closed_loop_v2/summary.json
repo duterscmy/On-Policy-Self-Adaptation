@@ -1,0 +1,59 @@
+{
+  "definitions": {
+    "same_prefix": "Every model scores the exact same saved token sequence and prefix.",
+    "vanilla_logit_update": "A * (1-p_base), where A=log(p_teacher)-log(p_base).",
+    "bernoulli_logit_update": "p_teacher-p_base.",
+    "checkpoint_probability_change": "p_trained(token|same prefix)-p_base(token|same prefix)."
+  },
+  "models": {
+    "base": "<WORKSPACE>/models/Qwen3-1.7B",
+    "teacher": "<WORKSPACE>/models/Qwen3-4B-Instruct-2507",
+    "vanilla": "<WORKSPACE>/outputs/qwen3-1.7b-opd-vanilla-all-700-4b/model_only_hf/step_0000119",
+    "bernoulli": "<WORKSPACE>/outputs/qwen3-1.7b-opd-bernoulli-all-700-4b/model_only_hf/step_0000039"
+  },
+  "trajectories": {
+    "base_wrong_p02": {
+      "sample_index": 109,
+      "reward": 0,
+      "status": "completed",
+      "label": "110",
+      "response_length": 8956
+    },
+    "vanilla_wrong_p02": {
+      "sample_index": 109,
+      "reward": 0,
+      "status": "completed",
+      "label": "110",
+      "response_length": 6118
+    },
+    "bernoulli_correct_p02": {
+      "sample_index": 109,
+      "reward": 1,
+      "status": "completed",
+      "label": "110",
+      "response_length": 12080
+    },
+    "base_wrong_p19": {
+      "sample_index": 38,
+      "reward": 0,
+      "status": "completed",
+      "label": "468",
+      "response_length": 3683
+    },
+    "vanilla_wrong_p19": {
+      "sample_index": 38,
+      "reward": 0,
+      "status": "completed",
+      "label": "468",
+      "response_length": 20530
+    },
+    "bernoulli_correct_p19": {
+      "sample_index": 38,
+      "reward": 1,
+      "status": "completed",
+      "label": "468",
+      "response_length": 25398
+    }
+  },
+  "num_ranked_candidates": 12077
+}

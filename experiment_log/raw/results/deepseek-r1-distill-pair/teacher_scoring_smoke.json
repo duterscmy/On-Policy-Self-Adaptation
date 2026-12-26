@@ -1,0 +1,14 @@
+{
+  "student": "<WORKSPACE>/models/DeepSeek-R1-Distill-Qwen-1.5B",
+  "teacher": "<WORKSPACE>/models/DeepSeek-R1-Distill-Qwen-7B",
+  "server_url": "http://127.0.0.1:35499",
+  "teacher_cuda_graph_disabled": true,
+  "teacher_mem_fraction_static": 0.25,
+  "prompt_tokens": 20,
+  "response_tokens": 16,
+  "all_returned_token_ids_match": true,
+  "all_logprobs_finite": true,
+  "response_logprob_min": -16.937610626220703,
+  "response_logprob_max": -0.0005893162451684475,
+  "response_logprob_mean": -3.94782138343362
+}

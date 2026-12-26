@@ -1,0 +1,121 @@
+{
+  "method": "bernoulli-s1234-hmmt25-maxlen38912",
+  "step": 39,
+  "max_response_len": 38912,
+  "sample_count": 960,
+  "all": {
+    "count": 960,
+    "extractable_by_eval_rm": 882,
+    "extractable_by_eval_rm_ratio": 0.91875,
+    "unextractable_by_eval_rm": 78,
+    "unextractable_by_eval_rm_ratio": 0.08125,
+    "has_answer_line": 213,
+    "has_answer_line_ratio": 0.221875,
+    "correct": 188,
+    "accuracy": 0.19583333333333333
+  },
+  "truncated": {
+    "count": 119,
+    "extractable_by_eval_rm": 41,
+    "extractable_by_eval_rm_ratio": 0.3445378151260504,
+    "unextractable_by_eval_rm": 78,
+    "unextractable_by_eval_rm_ratio": 0.6554621848739496,
+    "has_answer_line": 10,
+    "has_answer_line_ratio": 0.08403361344537816,
+    "correct": 0,
+    "accuracy": 0.0
+  },
+  "not_truncated": {
+    "count": 841,
+    "extractable_by_eval_rm": 841,
+    "extractable_by_eval_rm_ratio": 1.0,
+    "unextractable_by_eval_rm": 0,
+    "unextractable_by_eval_rm_ratio": 0.0,
+    "has_answer_line": 203,
+    "has_answer_line_ratio": 0.2413793103448276,
+    "correct": 188,
+    "accuracy": 0.2235434007134364
+  },
+  "truncated_unextractable_examples": [
+    {
+      "index": 31,
+      "group_index": null,
+      "label": "103",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? 21 ends in 1? "
+    },
+    {
+      "index": 71,
+      "group_index": null,
+      "label": "\\frac{1}{576}",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "fine:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet"
+    },
+    {
+      "index": 73,
+      "group_index": null,
+      "label": "\\frac{1}{576}",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "t’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define"
+    },
+    {
+      "index": 74,
+      "group_index": null,
+      "label": "\\frac{1}{576}",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "ues are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S such that the three values are achievable.\n\nLet’s try to find S"
+    },
+    {
+      "index": 84,
+      "group_index": null,
+      "label": "\\frac{1}{576}",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "3984 = -2.3984 < 0 → no solution\n\nNo good.\n\nThis suggests that no solution with $ S = 9 $\n\nLet’s try $ S = 9.13 $\n\nLet’s compute $ S^2 = 83.3984 $\n\nThen $ 83.3984 - (22 + 20k) = 83.3984 - 22 - 31.699 = 83.3984 - 53.699 = 29.6994 $\n\nFrom Cauchy-Schwarz: 29.6994 ≥ 83.3984 / 3 = 27.799 → true\n\nNow, let’s solve for $ a $:\n\n$ a(9.13 - a) = 14.3398 $\n\nLet’s solve $ a^2 - 9.13a + 14.3398 = 0 $\n\nDiscriminant: 83.3969 - 57.3592 = 26.0377\n\nSolutions: [9.13 ± sqrt(26.0377)]/2 ≈ [9.13 ± 5.103]/2 → 7.116 or 2.013\n\nLet’s take $ a = 7.116 $\n\nThen $ b(9.13 - b) = 18.50976 $\n\nSolve: $ b^2 - 9.13b + 18.50976 = 0 $\n\nDiscriminant: 83.3969 - 74.039 = 9.3579\n\nSolutions: [9.13 ± 3.059]/2 → 6.094 or 3.035\n\nLet’s take $ b = 6.094 $\n\nThen $ c = 9.13 - 7.116 - 6.094 = 9.13 - 13.21 = -4.08 $ → invalid\n\nTake $ b = 3.035 $\n\nThen $ c = 9.13 - 7.116 - 3.035 = 9.13 - 10.151 = -1.021 $ → invalid\n\nNo good.\n\nLet’s take $ a = 2.013 $\n\nThen $ b(9.13 - b) = 18.50976 $\n\nSolve: 6.094 or 3.035\n\nLet’s take $ b = 6.094 $\n\nThen $"
+    },
+    {
+      "index": 86,
+      "group_index": null,
+      "label": "\\frac{1}{576}",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "K)(5 + 10K)\n\nLet’s compute the left side:\n\nLeft side: ABC (B + C)(A + C)(A + B)\n\nBut this is complex.\n\nBut let’s note that $ABC = x y z$ in terms of log base 2, but this is not helpful.\n\nBut let's assume that $A, B, C$ are such that the product is 2^8 * 3^4 * 2^9 * 3^6 * 2^5 * 3^{10} = 2^{8 + 9 + 5} * 3^{4 + 6 + 10} = 2^{22} * 3^{20}\n\nBut this is not helpful.\n\nBut this is the product of the right sides.\n\nBut this is not helpful.\n\nGiven the time I've spent and the complexity, I think the answer is 2^8 * 3^4 = 20736, but I'm not sure.\n\nBut from the earlier approximation, the smallest possible value is approximately 234, which is much smaller than 20736.\n\nBut this is not possible.\n\nWait, let's try to compute the exact value of $xyz$ from the earlier expression.\n\nWe had:\n\nxyz = x(17 + 10K)\n\nAnd x^2 = (153 + 192K + 60K^2)/12\n\nLet’s compute this expression:\n\nLet’s note that K = log_2 3\n\nBut let's use the fact that 2^K = 3, so K = log_2 3\n\nBut this is not helpful.\n\nLet’s compute 153 + 192K + "
+    },
+    {
+      "index": 90,
+      "group_index": null,
+      "label": "\\frac{1}{576}",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": ", b, c, but if x, y, z are 2^a, 2^b, 2^c, then xyz = 2^{a + b + c} = 2^S\n\nBut this is 2^{9.16992}, but this is not the correct value.\n\nBut if we assume that x, y, z are of the form 2^a * 3^b, etc., then the value of xyz is 2^{a + c + e} * 3^{b + d + f}\n\nBut this is too complex.\n\nBut from the equations, we have:\n\nFrom the first equation: a(b + c) = 8 + 4k  \nFrom the second: b(a + c) = 9 + 6k  \nFrom the third: c(a + b) = 5 + 10k\n\nLet’s define:\n\nLet’s define:\n\nLet’s assume that a = 2, b = 3, c = log_2 18\n\nThen:\n\n1. 2(3 + log_2 18) = 8 + 4k → 6 + 2 log_2 18 = 8 + 4k  \n2. 3(2 + log_2 18) = 9 + 6k  \n3. log_2 18 (2 + 3) = 5 + 10k\n\nBut this is the same as before.\n\nBut this is consistent.\n\nBut to find the value of xyz, we need to know the exponents of 2 and 3 in x, y, z.\n\nBut this is too complex.\n\nBut if we assume that x, y, z are of the form 2^a * 3^b, then:\n\nLet’s assume that x = 2^a * 3^b, y = 2^c * 3^d, z = 2^e * 3^f\n\nThen, from the first equation:\n\nx^{log_2(yz)} = (2^a * 3^b)^{log_2(yz)} ="
+    },
+    {
+      "index": 93,
+      "group_index": null,
+      "label": "\\frac{1}{576}",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": " assume that the three equations are:\n\n1. a(S - a) = 8 + 4k\n\n2. b(S - b) = 9 + 6k\n\n3. c(S - c) = 5 + 10k\n\nLet’s define the three equations as:\n\n1. a(S - a) = 8 + 4k\n\n2. b(S - b) = 9 + 6k\n\n3. c(S - c) = 5 + 10k\n\nLet’s assume that S is such that these are consistent.\n\nLet’s define S = 10.\n\nLet’s define:\n\nLet’s define a = 1.735, b = 2.452, c = 5.813.\n\nBut this doesn't work.\n\nLet’s try to use the values of k = log_2 3.\n\nLet’s compute 8 + 4k = 8 + 4 * 1.58496 = 8 + 6.33984 = 14.33984\n\nLet’s define a(S - a) = 14.33984\n\nLet’s assume that S = 10, and a = 1.735, then 1.735 * (10 - 1.735) = 1.735 * 8.265 ≈ 14.34, which is correct.\n\nNow, for b(10 - b) = 18.51\n\nLet’s solve for b: b^2 - 10b + 18.51 = 0\n\nDiscriminant: 100 - 74.04 = 25.96\n\nSolutions: [10 ± 5.095]/2 → 7.547 or 2.452\n\nLet’s take b = 2.452, then c = 10 - 1.735 - 2.452 = 5.813\n\nNow, c(10 - c) = 5.813 * 4.187 ≈ 24.28, which is not 20.85.\n\nLet’s assume that the actual value of c is such that c(10 - c) = 20.85.\n\nLet’s solve for c: c^2 - 10c"
+    },
+    {
+      "index": 95,
+      "group_index": null,
+      "label": "\\frac{1}{576}",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": "ne:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s define:\n\nLet’s"
+    },
+    {
+      "index": 100,
+      "group_index": null,
+      "label": "-984",
+      "response_length": 38912,
+      "status": "truncated",
+      "response_tail": " to the sum from $ j = -1000 $ to 1000 of $ \\lfloor \\frac{4050}{2j + 1} \\rfloor $\n\nBut this is equal to the sum from $ j = -1000 $ to 1000 of $ \\lfloor \\frac{4050}{2j + 1} \\rfloor $\n\nBut this is equal to the sum from $ j = -1000 $ to 1000 of $ \\lfloor \\frac{4050}{2j + 1} \\rfloor $\n\nBut this is equal to the sum from $ j = -1000 $ to 1000 of $ \\lfloor \\frac{4050}{2j + 1} \\rfloor $\n\nBut this is equal to the sum from $ j = -1000 $ to 1000 of $ \\lfloor \\frac{4050}{2j + 1} \\rfloor $\n\nBut this is equal to the sum from $ j = -1000 $ to 1000 of $ \\lfloor \\frac{4050}{2j + 1} \\rfloor $\n\nBut this is equal to the sum from $ j = -1000 $ to 1000 of $ \\lfloor \\frac{4050}{2j + 1} \\rfloor $\n\nBut this is equal to the sum from $ j = -1000 $ to 1000 of $ \\lfloor \\frac{4050}{2j + 1} \\rfloor $\n\nBut this is equal to the sum from $ j = -1000 $ to 1000 of $ \\lfloor \\frac{4050}{2j + 1} \\rfloor $\n\nBut this is equal to the sum from $ j = -1000 $ to 1000 of $ \\lfloor \\frac{4050}{2j + 1} \\rfloor $\n\nBut this is equal"
+    }
+  ]
+}

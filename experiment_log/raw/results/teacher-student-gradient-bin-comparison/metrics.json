@@ -1,0 +1,246 @@
+{
+  "definitions": {
+    "signed_probability_gap_mean": "mean[pT(y_t) - pS(y_t)]",
+    "absolute_probability_gap_mean": "mean[|pT(y_t) - pS(y_t)|]",
+    "vanilla_gradient_proxy_sum": "sum[|log pT(y_t) - log pS(y_t)| * (1 - pS(y_t))]",
+    "bernoulli_gradient_proxy_sum": "sum[|pT(y_t) - pS(y_t)|]"
+  },
+  "experiments": [
+    {
+      "label": "Qwen3-1.7B student -> Qwen3-4B teacher",
+      "token_count": 327680,
+      "vanilla_gradient_proxy_total": 45691.52257506116,
+      "bernoulli_gradient_proxy_total": 28440.264905719032,
+      "bins": [
+        {
+          "probability_bin": "0.0-0.1",
+          "count": 7678,
+          "token_share_percent": 2.3431396484375,
+          "signed_probability_gap_mean": 0.05193544294530882,
+          "absolute_probability_gap_mean": 0.08370798415750166,
+          "vanilla_gradient_proxy_sum": 11810.390107172992,
+          "vanilla_gradient_proxy_mass_percent": 25.848099256861293,
+          "bernoulli_gradient_proxy_sum": 642.7099023612977,
+          "bernoulli_gradient_proxy_mass_percent": 2.2598590571920294
+        },
+        {
+          "probability_bin": "0.1-0.2",
+          "count": 6930,
+          "token_share_percent": 2.1148681640625,
+          "signed_probability_gap_mean": 0.04898649980743788,
+          "absolute_probability_gap_mean": 0.14898904368361088,
+          "vanilla_gradient_proxy_sum": 7523.234304738388,
+          "vanilla_gradient_proxy_mass_percent": 16.465273820497803,
+          "bernoulli_gradient_proxy_sum": 1032.4940727274234,
+          "bernoulli_gradient_proxy_mass_percent": 3.630395413510371
+        },
+        {
+          "probability_bin": "0.2-0.3",
+          "count": 7116,
+          "token_share_percent": 2.171630859375,
+          "signed_probability_gap_mean": 0.018752038158135382,
+          "absolute_probability_gap_mean": 0.18093361461503712,
+          "vanilla_gradient_proxy_sum": 5981.984490399259,
+          "vanilla_gradient_proxy_mass_percent": 13.092110206159512,
+          "bernoulli_gradient_proxy_sum": 1287.5236016006043,
+          "bernoulli_gradient_proxy_mass_percent": 4.527115362212035
+        },
+        {
+          "probability_bin": "0.3-0.4",
+          "count": 7853,
+          "token_share_percent": 2.39654541015625,
+          "signed_probability_gap_mean": -0.01927675296400316,
+          "absolute_probability_gap_mean": 0.20553612795819007,
+          "vanilla_gradient_proxy_sum": 5198.466511862461,
+          "vanilla_gradient_proxy_mass_percent": 11.37731075457711,
+          "bernoulli_gradient_proxy_sum": 1614.0752128556667,
+          "bernoulli_gradient_proxy_mass_percent": 5.675317083741698
+        },
+        {
+          "probability_bin": "0.4-0.5",
+          "count": 9097,
+          "token_share_percent": 2.77618408203125,
+          "signed_probability_gap_mean": -0.05508956127222357,
+          "absolute_probability_gap_mean": 0.22858454617132026,
+          "vanilla_gradient_proxy_sum": 4604.823334426762,
+          "vanilla_gradient_proxy_mass_percent": 10.07806935490505,
+          "bernoulli_gradient_proxy_sum": 2079.4336165205004,
+          "bernoulli_gradient_proxy_mass_percent": 7.311583149502763
+        },
+        {
+          "probability_bin": "0.5-0.6",
+          "count": 8360,
+          "token_share_percent": 2.55126953125,
+          "signed_probability_gap_mean": -0.1117757567977696,
+          "absolute_probability_gap_mean": 0.24132573201520832,
+          "vanilla_gradient_proxy_sum": 3130.644112238002,
+          "vanilla_gradient_proxy_mass_percent": 6.851695754053807,
+          "bernoulli_gradient_proxy_sum": 2017.4831196471416,
+          "bernoulli_gradient_proxy_mass_percent": 7.0937564271472295
+        },
+        {
+          "probability_bin": "0.6-0.7",
+          "count": 11274,
+          "token_share_percent": 3.4405517578125,
+          "signed_probability_gap_mean": -0.1350078393274127,
+          "absolute_probability_gap_mean": 0.24580191591574516,
+          "vanilla_gradient_proxy_sum": 3003.3266896313444,
+          "vanilla_gradient_proxy_mass_percent": 6.57305014228304,
+          "bernoulli_gradient_proxy_sum": 2771.170800034111,
+          "bernoulli_gradient_proxy_mass_percent": 9.743829071988912
+        },
+        {
+          "probability_bin": "0.7-0.8",
+          "count": 13507,
+          "token_share_percent": 4.12200927734375,
+          "signed_probability_gap_mean": -0.1616041442342187,
+          "absolute_probability_gap_mean": 0.24049119393323778,
+          "vanilla_gradient_proxy_sum": 2151.2699829107696,
+          "vanilla_gradient_proxy_mass_percent": 4.708247529674033,
+          "bernoulli_gradient_proxy_sum": 3248.314556456243,
+          "bernoulli_gradient_proxy_mass_percent": 11.421534107451444
+        },
+        {
+          "probability_bin": "0.8-0.9",
+          "count": 19784,
+          "token_share_percent": 6.03759765625,
+          "signed_probability_gap_mean": -0.1793505039856351,
+          "absolute_probability_gap_mean": 0.22553610229409934,
+          "vanilla_gradient_proxy_sum": 1570.3423027705012,
+          "vanilla_gradient_proxy_mass_percent": 3.436835137613926,
+          "bernoulli_gradient_proxy_sum": 4462.006247786461,
+          "bernoulli_gradient_proxy_mass_percent": 15.689046014790106
+        },
+        {
+          "probability_bin": "0.9-1.0",
+          "count": 236081,
+          "token_share_percent": 72.04620361328125,
+          "signed_probability_gap_mean": -0.03630522048391085,
+          "absolute_probability_gap_mean": 0.03932994936369121,
+          "vanilla_gradient_proxy_sum": 717.0407389106811,
+          "vanilla_gradient_proxy_mass_percent": 1.5693080433744364,
+          "bernoulli_gradient_proxy_sum": 9285.053775729584,
+          "bernoulli_gradient_proxy_mass_percent": 32.647564312463416
+        }
+      ]
+    },
+    {
+      "label": "DeepSeek-R1-Distill-Qwen-1.5B student -> JustRL-1.5B teacher",
+      "token_count": 1408577,
+      "vanilla_gradient_proxy_total": 291948.8246383325,
+      "bernoulli_gradient_proxy_total": 87411.81501929623,
+      "bins": [
+        {
+          "probability_bin": "0.0-0.1",
+          "count": 179750,
+          "token_share_percent": 12.761105711650837,
+          "signed_probability_gap_mean": 0.004693456527052953,
+          "absolute_probability_gap_mean": 0.025390837385470585,
+          "vanilla_gradient_proxy_sum": 157078.9884566533,
+          "vanilla_gradient_proxy_mass_percent": 53.80360364568806,
+          "bernoulli_gradient_proxy_sum": 4564.003020038338,
+          "bernoulli_gradient_proxy_mass_percent": 5.221265590962538
+        },
+        {
+          "probability_bin": "0.1-0.2",
+          "count": 84120,
+          "token_share_percent": 5.971984492150589,
+          "signed_probability_gap_mean": 0.005759586995336781,
+          "absolute_probability_gap_mean": 0.08285183206439808,
+          "vanilla_gradient_proxy_sum": 48453.67964309617,
+          "vanilla_gradient_proxy_mass_percent": 16.596634599615466,
+          "bernoulli_gradient_proxy_sum": 6969.496113257167,
+          "bernoulli_gradient_proxy_mass_percent": 7.9731740059609155
+        },
+        {
+          "probability_bin": "0.2-0.3",
+          "count": 68265,
+          "token_share_percent": 4.846380425067284,
+          "signed_probability_gap_mean": -0.002873131642155825,
+          "absolute_probability_gap_mean": 0.11620474922335752,
+          "vanilla_gradient_proxy_sum": 29744.271053701363,
+          "vanilla_gradient_proxy_mass_percent": 10.188179757376554,
+          "bernoulli_gradient_proxy_sum": 7932.7172057325015,
+          "bernoulli_gradient_proxy_mass_percent": 9.075108672644937
+        },
+        {
+          "probability_bin": "0.3-0.4",
+          "count": 60406,
+          "token_share_percent": 4.28844145545469,
+          "signed_probability_gap_mean": -0.017399462437054144,
+          "absolute_probability_gap_mean": 0.1383976358748435,
+          "vanilla_gradient_proxy_sum": 19916.163382861912,
+          "vanilla_gradient_proxy_mass_percent": 6.8217994737722085,
+          "bernoulli_gradient_proxy_sum": 8360.047592655796,
+          "bernoulli_gradient_proxy_mass_percent": 9.56397895503063
+        },
+        {
+          "probability_bin": "0.4-0.5",
+          "count": 57978,
+          "token_share_percent": 4.116068912100652,
+          "signed_probability_gap_mean": -0.030345478308025663,
+          "absolute_probability_gap_mean": 0.15262584365176585,
+          "vanilla_gradient_proxy_sum": 13889.018621329684,
+          "vanilla_gradient_proxy_mass_percent": 4.757346990019728,
+          "bernoulli_gradient_proxy_sum": 8848.94116324208,
+          "bernoulli_gradient_proxy_mass_percent": 10.123278141849209
+        },
+        {
+          "probability_bin": "0.5-0.6",
+          "count": 57001,
+          "token_share_percent": 4.046708131681832,
+          "signed_probability_gap_mean": -0.04476069773598705,
+          "absolute_probability_gap_mean": 0.157278806725967,
+          "vanilla_gradient_proxy_sum": 9495.244197542868,
+          "vanilla_gradient_proxy_mass_percent": 3.2523659615021985,
+          "bernoulli_gradient_proxy_sum": 8965.049262186845,
+          "bernoulli_gradient_proxy_mass_percent": 10.256106980741452
+        },
+        {
+          "probability_bin": "0.6-0.7",
+          "count": 59846,
+          "token_share_percent": 4.24868502041422,
+          "signed_probability_gap_mean": -0.0538026626274699,
+          "absolute_probability_gap_mean": 0.15381838590480348,
+          "vanilla_gradient_proxy_sum": 6336.192697011421,
+          "vanilla_gradient_proxy_mass_percent": 2.170309370096189,
+          "bernoulli_gradient_proxy_sum": 9205.415122858869,
+          "bernoulli_gradient_proxy_mass_percent": 10.531087955131426
+        },
+        {
+          "probability_bin": "0.7-0.8",
+          "count": 69761,
+          "token_share_percent": 4.952586901532539,
+          "signed_probability_gap_mean": -0.061445632403914686,
+          "absolute_probability_gap_mean": 0.13945323085703495,
+          "vanilla_gradient_proxy_sum": 4098.766049311086,
+          "vanilla_gradient_proxy_mass_percent": 1.4039330538112822,
+          "bernoulli_gradient_proxy_sum": 9728.396837817616,
+          "bernoulli_gradient_proxy_mass_percent": 11.12938432369819
+        },
+        {
+          "probability_bin": "0.8-0.9",
+          "count": 89329,
+          "token_share_percent": 6.34179033166096,
+          "signed_probability_gap_mean": -0.060708310119346263,
+          "absolute_probability_gap_mean": 0.11214474687285186,
+          "vanilla_gradient_proxy_sum": 2197.0969319567052,
+          "vanilla_gradient_proxy_mass_percent": 0.7525623487878326,
+          "bernoulli_gradient_proxy_sum": 10017.778093404984,
+          "bernoulli_gradient_proxy_mass_percent": 11.460439405352183
+        },
+        {
+          "probability_bin": "0.9-1.0",
+          "count": 682121,
+          "token_share_percent": 48.4262486182864,
+          "signed_probability_gap_mean": -0.013217346077174466,
+          "absolute_probability_gap_mean": 0.01879427639392723,
+          "vanilla_gradient_proxy_sum": 739.4036048679861,
+          "vanilla_gradient_proxy_mass_percent": 0.25326479933048635,
+          "bernoulli_gradient_proxy_sum": 12819.970608102036,
+          "bernoulli_gradient_proxy_mass_percent": 14.666175968628517
+        }
+      ]
+    }
+  ]
+}

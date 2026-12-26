@@ -1,0 +1,106 @@
+{
+  "student": "DeepSeek-R1-Distill-Qwen-1.5B",
+  "teacher": "JustRL-DeepSeek-1.5B",
+  "source": "<WORKSPACE>/results/deepseek-r1-distill-justrl-base-probe-s1234/generated_base/rollout_data/eval_0.pt",
+  "num_trajectories": 120,
+  "num_tokens": 1408577,
+  "binning": "ten fixed pS bins: [0.0,0.1), ..., [0.8,0.9), [0.9,1.0]",
+  "definitions": {
+    "signed_probability_difference_mean": "mean(pT(y_t) - pS(y_t))",
+    "absolute_logratio_mean": "mean(|log pT(y_t) - log pS(y_t)|)",
+    "gradient_proxy_mean": "mean(|log pT(y_t) - log pS(y_t)| * (1 - pS(y_t)))",
+    "gradient_proxy_mass_share_percent": "100 * bin sum of gradient proxy / all-token sum"
+  },
+  "bins": [
+    {
+      "probability_bin": "0.0-0.1",
+      "count": 179750,
+      "token_share_percent": 12.761105711650837,
+      "signed_probability_difference_mean": 0.004693456527052953,
+      "absolute_logratio_mean": 0.9021233205844286,
+      "gradient_proxy_mean": 0.8738747619285301,
+      "gradient_proxy_mass_share_percent": 53.80360364568806
+    },
+    {
+      "probability_bin": "0.1-0.2",
+      "count": 84120,
+      "token_share_percent": 5.971984492150589,
+      "signed_probability_difference_mean": 0.005759586995336781,
+      "absolute_logratio_mean": 0.6744709290420438,
+      "gradient_proxy_mean": 0.5760066529136492,
+      "gradient_proxy_mass_share_percent": 16.596634599615466
+    },
+    {
+      "probability_bin": "0.2-0.3",
+      "count": 68265,
+      "token_share_percent": 4.846380425067284,
+      "signed_probability_difference_mean": -0.002873131642155825,
+      "absolute_logratio_mean": 0.579071195650141,
+      "gradient_proxy_mean": 0.43571773315317314,
+      "gradient_proxy_mass_share_percent": 10.188179757376554
+    },
+    {
+      "probability_bin": "0.3-0.4",
+      "count": 60406,
+      "token_share_percent": 4.28844145545469,
+      "signed_probability_difference_mean": -0.017399462437054144,
+      "absolute_logratio_mean": 0.5058217924460355,
+      "gradient_proxy_mean": 0.3297050521945156,
+      "gradient_proxy_mass_share_percent": 6.8217994737722085
+    },
+    {
+      "probability_bin": "0.4-0.5",
+      "count": 57978,
+      "token_share_percent": 4.116068912100652,
+      "signed_probability_difference_mean": -0.030345478308025663,
+      "absolute_logratio_mean": 0.4347724442321112,
+      "gradient_proxy_mean": 0.2395567046350285,
+      "gradient_proxy_mass_share_percent": 4.757346990019728
+    },
+    {
+      "probability_bin": "0.5-0.6",
+      "count": 57001,
+      "token_share_percent": 4.046708131681832,
+      "signed_probability_difference_mean": -0.04476069773598705,
+      "absolute_logratio_mean": 0.369694858384102,
+      "gradient_proxy_mean": 0.1665803090742771,
+      "gradient_proxy_mass_share_percent": 3.2523659615021985
+    },
+    {
+      "probability_bin": "0.6-0.7",
+      "count": 59846,
+      "token_share_percent": 4.24868502041422,
+      "signed_probability_difference_mean": -0.0538026626274699,
+      "absolute_logratio_mean": 0.30148221329561403,
+      "gradient_proxy_mean": 0.10587495734069814,
+      "gradient_proxy_mass_share_percent": 2.170309370096189
+    },
+    {
+      "probability_bin": "0.7-0.8",
+      "count": 69761,
+      "token_share_percent": 4.952586901532539,
+      "signed_probability_difference_mean": -0.061445632403914686,
+      "absolute_logratio_mean": 0.23401326422651358,
+      "gradient_proxy_mean": 0.05875440503019002,
+      "gradient_proxy_mass_share_percent": 1.4039330538112822
+    },
+    {
+      "probability_bin": "0.8-0.9",
+      "count": 89329,
+      "token_share_percent": 6.34179033166096,
+      "signed_probability_difference_mean": -0.060708310119346263,
+      "absolute_logratio_mean": 0.16336404776397745,
+      "gradient_proxy_mean": 0.024595561709598285,
+      "gradient_proxy_mass_share_percent": 0.7525623487878326
+    },
+    {
+      "probability_bin": "0.9-1.0",
+      "count": 682121,
+      "token_share_percent": 48.4262486182864,
+      "signed_probability_difference_mean": -0.013217346077174466,
+      "absolute_logratio_mean": 0.022833335519499464,
+      "gradient_proxy_mean": 0.0010839771900703632,
+      "gradient_proxy_mass_share_percent": 0.25326479933048635
+    }
+  ]
+}

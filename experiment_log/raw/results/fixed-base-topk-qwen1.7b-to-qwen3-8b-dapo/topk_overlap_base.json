@@ -1,0 +1,27 @@
+{
+  "setting": "qwen3-1.7b-to-qwen3-8b-dapo-rl",
+  "source_dump": "<WORKSPACE>/results/opd-fixed-probe-s5678/generated_base/rollout_data/eval_0.pt",
+  "tokenizer": "<WORKSPACE>/models/Qwen3-1.7B",
+  "score_dir": "<WORKSPACE>/results/fixed-base-topk-qwen1.7b-to-qwen3-8b-dapo/scores",
+  "methods": [
+    "vanilla",
+    "geometry",
+    "bernoulli",
+    "sure",
+    "power"
+  ],
+  "comparisons": [
+    "own_vs_base",
+    "own_vs_teacher",
+    "base_vs_teacher"
+  ],
+  "k_values": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "num_samples": 120,
+  "metric": "|TopK(left) intersect TopK(right)| / K, averaged over shared non-special positions",
+  "csv": "<WORKSPACE>/results/fixed-base-topk-qwen1.7b-to-qwen3-8b-dapo/topk_overlap_base.csv"
+}

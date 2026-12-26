@@ -1,0 +1,61 @@
+model_key,model,bin_index,bin_lower,bin_upper,count,fraction,mean_confidence,accuracy,absolute_gap,signed_gap_confidence_minus_accuracy
+base,Base,0,0.0,0.1,0,0.0,,,,
+base,Base,1,0.1,0.2,0,0.0,,,,
+base,Base,2,0.2,0.3,14,0.4666666666666667,0.25,0.0,0.25,0.25
+base,Base,3,0.3,0.4,0,0.0,,,,
+base,Base,4,0.4,0.5,0,0.0,,,,
+base,Base,5,0.5,0.6,9,0.3,0.5,0.1111111111111111,0.3888888888888889,0.3888888888888889
+base,Base,6,0.6,0.7,0,0.0,,,,
+base,Base,7,0.7,0.8,4,0.13333333333333333,0.75,0.5,0.25,0.25
+base,Base,8,0.8,0.9,0,0.0,,,,
+base,Base,9,0.9,1.0,3,0.1,1.0,0.6666666666666666,0.33333333333333337,0.33333333333333337
+vanilla,Vanilla OPD (step 119),0,0.0,0.1,0,0.0,,,,
+vanilla,Vanilla OPD (step 119),1,0.1,0.2,0,0.0,,,,
+vanilla,Vanilla OPD (step 119),2,0.2,0.3,9,0.3,0.25,0.1111111111111111,0.1388888888888889,0.1388888888888889
+vanilla,Vanilla OPD (step 119),3,0.3,0.4,0,0.0,,,,
+vanilla,Vanilla OPD (step 119),4,0.4,0.5,0,0.0,,,,
+vanilla,Vanilla OPD (step 119),5,0.5,0.6,8,0.26666666666666666,0.5,0.375,0.125,0.125
+vanilla,Vanilla OPD (step 119),6,0.6,0.7,0,0.0,,,,
+vanilla,Vanilla OPD (step 119),7,0.7,0.8,9,0.3,0.75,0.6666666666666666,0.08333333333333337,0.08333333333333337
+vanilla,Vanilla OPD (step 119),8,0.8,0.9,0,0.0,,,,
+vanilla,Vanilla OPD (step 119),9,0.9,1.0,4,0.13333333333333333,1.0,1.0,0.0,0.0
+geometry,Geometry-corrected OPD (step 39),0,0.0,0.1,0,0.0,,,,
+geometry,Geometry-corrected OPD (step 39),1,0.1,0.2,0,0.0,,,,
+geometry,Geometry-corrected OPD (step 39),2,0.2,0.3,5,0.16666666666666666,0.25,0.0,0.25,0.25
+geometry,Geometry-corrected OPD (step 39),3,0.3,0.4,0,0.0,,,,
+geometry,Geometry-corrected OPD (step 39),4,0.4,0.5,0,0.0,,,,
+geometry,Geometry-corrected OPD (step 39),5,0.5,0.6,13,0.43333333333333335,0.5,0.3076923076923077,0.1923076923076923,0.1923076923076923
+geometry,Geometry-corrected OPD (step 39),6,0.6,0.7,0,0.0,,,,
+geometry,Geometry-corrected OPD (step 39),7,0.7,0.8,5,0.16666666666666666,0.75,0.6,0.15000000000000002,0.15000000000000002
+geometry,Geometry-corrected OPD (step 39),8,0.8,0.9,0,0.0,,,,
+geometry,Geometry-corrected OPD (step 39),9,0.9,1.0,7,0.23333333333333334,1.0,0.5714285714285714,0.4285714285714286,0.4285714285714286
+bernoulli,Bernoulli OPD (step 39),0,0.0,0.1,0,0.0,,,,
+bernoulli,Bernoulli OPD (step 39),1,0.1,0.2,0,0.0,,,,
+bernoulli,Bernoulli OPD (step 39),2,0.2,0.3,5,0.16666666666666666,0.25,0.2,0.04999999999999999,0.04999999999999999
+bernoulli,Bernoulli OPD (step 39),3,0.3,0.4,0,0.0,,,,
+bernoulli,Bernoulli OPD (step 39),4,0.4,0.5,0,0.0,,,,
+bernoulli,Bernoulli OPD (step 39),5,0.5,0.6,12,0.4,0.5,0.3333333333333333,0.16666666666666669,0.16666666666666669
+bernoulli,Bernoulli OPD (step 39),6,0.6,0.7,0,0.0,,,,
+bernoulli,Bernoulli OPD (step 39),7,0.7,0.8,7,0.23333333333333334,0.75,0.5714285714285714,0.1785714285714286,0.1785714285714286
+bernoulli,Bernoulli OPD (step 39),8,0.8,0.9,0,0.0,,,,
+bernoulli,Bernoulli OPD (step 39),9,0.9,1.0,6,0.2,1.0,1.0,0.0,0.0
+sure,SuRe (step 139),0,0.0,0.1,0,0.0,,,,
+sure,SuRe (step 139),1,0.1,0.2,0,0.0,,,,
+sure,SuRe (step 139),2,0.2,0.3,8,0.26666666666666666,0.25,0.0,0.25,0.25
+sure,SuRe (step 139),3,0.3,0.4,0,0.0,,,,
+sure,SuRe (step 139),4,0.4,0.5,0,0.0,,,,
+sure,SuRe (step 139),5,0.5,0.6,12,0.4,0.5,0.3333333333333333,0.16666666666666669,0.16666666666666669
+sure,SuRe (step 139),6,0.6,0.7,0,0.0,,,,
+sure,SuRe (step 139),7,0.7,0.8,6,0.2,0.75,0.8333333333333334,0.08333333333333337,-0.08333333333333337
+sure,SuRe (step 139),8,0.8,0.9,0,0.0,,,,
+sure,SuRe (step 139),9,0.9,1.0,4,0.13333333333333333,1.0,0.75,0.25,0.25
+power,PowerOPD alpha=5 update-matched (step 119),0,0.0,0.1,0,0.0,,,,
+power,PowerOPD alpha=5 update-matched (step 119),1,0.1,0.2,0,0.0,,,,
+power,PowerOPD alpha=5 update-matched (step 119),2,0.2,0.3,6,0.2,0.25,0.0,0.25,0.25
+power,PowerOPD alpha=5 update-matched (step 119),3,0.3,0.4,0,0.0,,,,
+power,PowerOPD alpha=5 update-matched (step 119),4,0.4,0.5,0,0.0,,,,
+power,PowerOPD alpha=5 update-matched (step 119),5,0.5,0.6,11,0.36666666666666664,0.5,0.2727272727272727,0.2272727272727273,0.2272727272727273
+power,PowerOPD alpha=5 update-matched (step 119),6,0.6,0.7,0,0.0,,,,
+power,PowerOPD alpha=5 update-matched (step 119),7,0.7,0.8,9,0.3,0.75,0.6666666666666666,0.08333333333333337,0.08333333333333337
+power,PowerOPD alpha=5 update-matched (step 119),8,0.8,0.9,0,0.0,,,,
+power,PowerOPD alpha=5 update-matched (step 119),9,0.9,1.0,4,0.13333333333333333,1.0,1.0,0.0,0.0

@@ -1,0 +1,239 @@
+{
+  "figure_id": "Figure 2",
+  "title": "Four Loss Gradient Distribution",
+  "description": "Raw values for a 2x4 figure. Row 1 compares mean per-token gradient proxies; row 2 compares total gradient-proxy mass. Columns are Vanilla, Geometry-corrected, Bernoulli, and Balanced Bernoulli OPD.",
+  "panel_layout": {
+    "rows": [
+      "mean_gradient_proxy",
+      "total_gradient_proxy_mass"
+    ],
+    "columns": [
+      "vanilla",
+      "geometry",
+      "bernoulli",
+      "balanced_bernoulli"
+    ]
+  },
+  "source": {
+    "student_model": "Qwen3-1.7B",
+    "teacher_model": "Qwen3-4B-Instruct-2507",
+    "rollout_policy": "untrained Qwen3-1.7B student",
+    "num_sequences": 80,
+    "num_tokens": 327680,
+    "original_token_table": "<WORKSPACE>/results/qwen3-1.7b-fixed-rollout-4b-vs-8b/token_level_teacher_comparison.parquet",
+    "original_statistics": "<WORKSPACE>/results/qwen3-1.7b-fixed-rollout-4b-vs-8b/analysis/average-gradient-by-probability/average_gradient_by_probability.csv"
+  },
+  "definitions": {
+    "student_probability": "pS = p_S(y_t | context)",
+    "teacher_probability": "pT = p_T(y_t | context)",
+    "opd_advantage": "A_t = log pT - log pS",
+    "vanilla": "abs(A_t) * (1 - pS)",
+    "geometry": "abs(A_t)",
+    "bernoulli": "abs(pT - pS)",
+    "balanced_bernoulli": "abs(pT - pS) * detached probability-bin weight",
+    "balanced_bernoulli_parameters": {
+      "alpha": 0.5,
+      "num_bins": 10,
+      "max_weight": 5.0,
+      "mean_token_weight": 1.0
+    },
+    "mean_gradient_proxy": "arithmetic mean of the method-specific absolute sampled-token-logit gradient proxy within each probability bin",
+    "total_gradient_proxy_mass_raw": "token_count * mean_gradient_proxy",
+    "total_gradient_proxy_mass_percent": "100 * bin raw mass / method-specific total raw mass",
+    "normalization_note": "The common factor of two in the full-logit L1 norm is omitted for every method."
+  },
+  "probability_bins": [
+    "0.0-0.1",
+    "0.1-0.2",
+    "0.2-0.3",
+    "0.3-0.4",
+    "0.4-0.5",
+    "0.5-0.6",
+    "0.6-0.7",
+    "0.7-0.8",
+    "0.8-0.9",
+    "0.9-1.0"
+  ],
+  "token_count": [
+    7678,
+    6930,
+    7116,
+    7853,
+    9097,
+    8360,
+    11274,
+    13507,
+    19784,
+    236081
+  ],
+  "token_share_percent": [
+    2.3431396484375,
+    2.1148681640625,
+    2.171630859375,
+    2.39654541015625,
+    2.77618408203125,
+    2.55126953125,
+    3.4405517578125,
+    4.12200927734375,
+    6.03759765625,
+    72.04620361328125
+  ],
+  "methods": {
+    "vanilla": {
+      "mean_gradient_proxy": [
+        1.8965282375846693,
+        1.4473878609129207,
+        1.2070680902368045,
+        1.0030571418338343,
+        0.8132467531092342,
+        0.6491085817306157,
+        0.45592497193852755,
+        0.3010295597875245,
+        0.16073798150434473,
+        0.007001005530385831
+      ],
+      "total_gradient_proxy_mass_raw": [
+        14561.54380817509,
+        10030.39787612654,
+        8589.496530125101,
+        7877.007734821101,
+        7398.1057130347035,
+        5426.547743267947,
+        5140.09813363496,
+        4066.0062640500933,
+        3180.040226081956,
+        1652.8043866190174
+      ],
+      "total_gradient_proxy_mass_percent": [
+        21.438611095772732,
+        14.767513804505807,
+        12.646109371621593,
+        11.59712923642174,
+        10.89205329575851,
+        7.989375865164162,
+        7.567642987087742,
+        5.986283333433874,
+        4.6818968217922965,
+        2.4333841884415564
+      ],
+      "total_gradient_proxy_mass_raw_sum": 67922.0484159365
+    },
+    "geometry": {
+      "mean_gradient_proxy": [
+        1.9879979250113708,
+        1.7041877732820496,
+        1.607205445341611,
+        1.5396656914150793,
+        1.4910899285262686,
+        1.4467821554704146,
+        1.3032316766522,
+        1.208829392438603,
+        1.0800013933594392,
+        0.24244726695361038
+      ],
+      "total_gradient_proxy_mass_raw": [
+        15263.848068237305,
+        11810.021268844604,
+        11436.873949050903,
+        12090.994674682617,
+        13564.445079803467,
+        12095.098819732666,
+        14692.633922576904,
+        16327.658603668213,
+        21366.747566223145,
+        57237.19322967529
+      ],
+      "total_gradient_proxy_mass_percent": [
+        8.21142414095679,
+        6.353384370616499,
+        6.152643974342287,
+        6.504538378265866,
+        7.297203908807218,
+        6.506746266839658,
+        7.904130619404235,
+        8.783717541217968,
+        11.494573713958351,
+        30.791637085591127
+      ],
+      "total_gradient_proxy_mass_raw_sum": 185885.51518249512
+    },
+    "bernoulli": {
+      "mean_gradient_proxy": [
+        0.11693041384979291,
+        0.1797169961485254,
+        0.21689058368721106,
+        0.2529914978803564,
+        0.29081561612346774,
+        0.3238301016702185,
+        0.3470892216252179,
+        0.37285338145411656,
+        0.3849988010608939,
+        0.10169142796066183
+      ],
+      "total_gradient_proxy_mass_raw": [
+        897.79171753871,
+        1245.438783309281,
+        1543.393393518194,
+        1986.742232854439,
+        2645.549659875186,
+        2707.2196499630263,
+        3913.0838846027063,
+        5036.130623300753,
+        7616.816280188725,
+        24007.414004381004
+      ],
+      "total_gradient_proxy_mass_percent": [
+        1.7399205837431915,
+        2.4136606882636578,
+        2.9910968008899856,
+        3.850306967647317,
+        5.127075933770982,
+        5.246592390714064,
+        7.5835575932905135,
+        9.760022467040187,
+        14.761391946032512,
+        46.52637462860759
+      ],
+      "total_gradient_proxy_mass_raw_sum": 51599.580229532025
+    },
+    "balanced_bernoulli": {
+      "mean_gradient_proxy": [
+        0.39125282436494446,
+        0.5105587861908626,
+        0.5535032499067141,
+        0.5690533188630998,
+        0.566862281634056,
+        0.6239837295070072,
+        0.5562875555290945,
+        0.5267534506587701,
+        0.44227300584605284,
+        0.06580053897981562
+      ],
+      "total_gradient_proxy_mass_raw": [
+        3004.0391854740437,
+        3538.172388302678,
+        3938.729126336177,
+        4468.775713031923,
+        5156.746176025008,
+        5216.50397867858,
+        6271.585901035011,
+        7114.858858048008,
+        8749.92914765831,
+        15534.257042893852
+      ],
+      "total_gradient_proxy_mass_percent": [
+        4.7688008049394,
+        5.61671745659656,
+        6.252586423950467,
+        7.094015724045026,
+        8.186143321301465,
+        8.28100661695145,
+        9.955910041959996,
+        11.294574589224421,
+        13.890188038919044,
+        24.660056982112174
+      ],
+      "total_gradient_proxy_mass_raw_sum": 62993.59751748359
+    }
+  }
+}

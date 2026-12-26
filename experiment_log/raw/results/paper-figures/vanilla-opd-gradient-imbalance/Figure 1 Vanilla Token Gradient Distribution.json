@@ -1,0 +1,156 @@
+{
+  "figure_id": "Figure 1 Vanilla",
+  "title": "Vanilla Token Gradient Distribution",
+  "description": "Raw binned values for the three-panel Vanilla OPD figure: sampled-token distribution, mean per-token gradient proxy, and total gradient-proxy mass.",
+  "source": {
+    "student_model": "Qwen3-1.7B",
+    "teacher_model": "Qwen3-4B-Instruct-2507",
+    "rollout_policy": "untrained Qwen3-1.7B student",
+    "num_sequences": 80,
+    "num_tokens": 327680,
+    "original_token_table": "<WORKSPACE>/results/qwen3-1.7b-fixed-rollout-4b-vs-8b/token_level_teacher_comparison.parquet",
+    "original_binned_statistics": "<WORKSPACE>/results/qwen3-1.7b-fixed-rollout-4b-vs-8b/analysis/binned_statistics.csv"
+  },
+  "definitions": {
+    "student_probability": "pS = p_S(y_t | context)",
+    "opd_advantage": "A_t = log p_T(y_t | context) - log p_S(y_t | context)",
+    "mean_gradient_proxy": "mean of abs(A_t) * (1 - pS) within each student-probability bin",
+    "total_gradient_proxy_mass_raw": "token_count * mean_gradient_proxy",
+    "total_gradient_proxy_mass_percent": "100 * total_gradient_proxy_mass_raw / sum_b(total_gradient_proxy_mass_raw)",
+    "normalization_note": "The common factor of two in the full-logit L1 norm is omitted. This does not change the distribution across bins."
+  },
+  "totals": {
+    "token_count": 327680,
+    "token_share_percent": 100.0,
+    "total_gradient_proxy_mass_raw": 67922.0484159365,
+    "total_gradient_proxy_mass_percent": 100.0
+  },
+  "plot_columns": {
+    "panel_a_token_distribution": [
+      "probability_bin",
+      "token_count",
+      "token_share_percent"
+    ],
+    "panel_b_mean_gradient_distribution": [
+      "probability_bin",
+      "mean_gradient_proxy"
+    ],
+    "panel_c_total_gradient_distribution": [
+      "probability_bin",
+      "total_gradient_proxy_mass_raw",
+      "total_gradient_proxy_mass_percent"
+    ]
+  },
+  "bins": [
+    {
+      "bin_index": 0,
+      "probability_bin": "0.0-0.1",
+      "lower_bound": 0.0,
+      "upper_bound": 0.1,
+      "token_count": 7678,
+      "token_share_percent": 2.3431396484375,
+      "mean_gradient_proxy": 1.8965282375846693,
+      "total_gradient_proxy_mass_raw": 14561.5438081751,
+      "total_gradient_proxy_mass_percent": 21.438611095772732
+    },
+    {
+      "bin_index": 1,
+      "probability_bin": "0.1-0.2",
+      "lower_bound": 0.1,
+      "upper_bound": 0.2,
+      "token_count": 6930,
+      "token_share_percent": 2.1148681640625,
+      "mean_gradient_proxy": 1.4473878609129207,
+      "total_gradient_proxy_mass_raw": 10030.3978761265,
+      "total_gradient_proxy_mass_percent": 14.767513804505807
+    },
+    {
+      "bin_index": 2,
+      "probability_bin": "0.2-0.3",
+      "lower_bound": 0.2,
+      "upper_bound": 0.3,
+      "token_count": 7116,
+      "token_share_percent": 2.171630859375,
+      "mean_gradient_proxy": 1.2070680902368045,
+      "total_gradient_proxy_mass_raw": 8589.4965301251,
+      "total_gradient_proxy_mass_percent": 12.646109371621593
+    },
+    {
+      "bin_index": 3,
+      "probability_bin": "0.3-0.4",
+      "lower_bound": 0.3,
+      "upper_bound": 0.4,
+      "token_count": 7853,
+      "token_share_percent": 2.39654541015625,
+      "mean_gradient_proxy": 1.0030571418338343,
+      "total_gradient_proxy_mass_raw": 7877.0077348211,
+      "total_gradient_proxy_mass_percent": 11.59712923642174
+    },
+    {
+      "bin_index": 4,
+      "probability_bin": "0.4-0.5",
+      "lower_bound": 0.4,
+      "upper_bound": 0.5,
+      "token_count": 9097,
+      "token_share_percent": 2.77618408203125,
+      "mean_gradient_proxy": 0.8132467531092342,
+      "total_gradient_proxy_mass_raw": 7398.1057130347,
+      "total_gradient_proxy_mass_percent": 10.89205329575851
+    },
+    {
+      "bin_index": 5,
+      "probability_bin": "0.5-0.6",
+      "lower_bound": 0.5,
+      "upper_bound": 0.6,
+      "token_count": 8360,
+      "token_share_percent": 2.55126953125,
+      "mean_gradient_proxy": 0.6491085817306157,
+      "total_gradient_proxy_mass_raw": 5426.54774326795,
+      "total_gradient_proxy_mass_percent": 7.989375865164162
+    },
+    {
+      "bin_index": 6,
+      "probability_bin": "0.6-0.7",
+      "lower_bound": 0.6,
+      "upper_bound": 0.7,
+      "token_count": 11274,
+      "token_share_percent": 3.4405517578125,
+      "mean_gradient_proxy": 0.45592497193852755,
+      "total_gradient_proxy_mass_raw": 5140.09813363496,
+      "total_gradient_proxy_mass_percent": 7.567642987087742
+    },
+    {
+      "bin_index": 7,
+      "probability_bin": "0.7-0.8",
+      "lower_bound": 0.7,
+      "upper_bound": 0.8,
+      "token_count": 13507,
+      "token_share_percent": 4.12200927734375,
+      "mean_gradient_proxy": 0.3010295597875245,
+      "total_gradient_proxy_mass_raw": 4066.00626405009,
+      "total_gradient_proxy_mass_percent": 5.986283333433874
+    },
+    {
+      "bin_index": 8,
+      "probability_bin": "0.8-0.9",
+      "lower_bound": 0.8,
+      "upper_bound": 0.9,
+      "token_count": 19784,
+      "token_share_percent": 6.03759765625,
+      "mean_gradient_proxy": 0.16073798150434473,
+      "total_gradient_proxy_mass_raw": 3180.04022608196,
+      "total_gradient_proxy_mass_percent": 4.681896821792297
+    },
+    {
+      "bin_index": 9,
+      "probability_bin": "0.9-1.0",
+      "lower_bound": 0.9,
+      "upper_bound": 1.0,
+      "token_count": 236081,
+      "token_share_percent": 72.04620361328125,
+      "mean_gradient_proxy": 0.007001005530385831,
+      "total_gradient_proxy_mass_raw": 1652.80438661902,
+      "total_gradient_proxy_mass_percent": 2.4333841884415564
+    }
+  ]
+}

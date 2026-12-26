@@ -1,0 +1,9 @@
+{
+  "model_label": "geometry",
+  "model_path": "<WORKSPACE>/outputs/deepseek-r1-distill-qwen1p5b-to-qwen7b-geometry-thinking-100-s1234-avg16/iter_0000159",
+  "source_dump": "<WORKSPACE>/results/deepseek-r1-distill-opd-fixed-probe-s1234/generated_base/rollout_data/eval_0.pt",
+  "top_k": 20,
+  "top_k_positions": 256,
+  "top_k_blocks": 4,
+  "num_samples": 120
+}

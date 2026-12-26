@@ -1,0 +1,89 @@
+{
+  "dataset": "AIME24",
+  "analysis": "fixed-state rescoring of identical Base-student trajectories, prefixes, and sampled tokens",
+  "source": "<WORKSPACE>/results/opd-fixed-probe-s5678/generated_base/rollout_data/eval_0.pt",
+  "num_responses": 120,
+  "valid_non_special_tokens": 616375,
+  "excluded_special_tokens": 113,
+  "models": [
+    {
+      "model_key": "base",
+      "model": "Base",
+      "token_count": 616375,
+      "mean_fixed_token_confidence": 0.9428676337719606,
+      "p_ge_0.9_percent": 86.94739403772054,
+      "p_lt_0.5_percent": 4.668586493611843,
+      "mean_probability_delta_vs_base": 0.0,
+      "mean_absolute_probability_update": 0.0,
+      "direction_alignment_percent": null,
+      "mean_teacher_gap_reduction": 0.0
+    },
+    {
+      "model_key": "vanilla",
+      "model": "Vanilla OPD (step 119)",
+      "token_count": 616375,
+      "mean_fixed_token_confidence": 0.9364812015391539,
+      "p_ge_0.9_percent": 87.77805718921111,
+      "p_lt_0.5_percent": 5.815453254917866,
+      "mean_probability_delta_vs_base": -0.006386432232819848,
+      "mean_absolute_probability_update": 0.027987803780814027,
+      "direction_alignment_percent": 63.382443448007336,
+      "mean_teacher_gap_reduction": 0.00858637861508978
+    },
+    {
+      "model_key": "geometry",
+      "model": "Geometry-corrected OPD (step 39)",
+      "token_count": 616375,
+      "mean_fixed_token_confidence": 0.9243755934475854,
+      "p_ge_0.9_percent": 83.928452646522,
+      "p_lt_0.5_percent": 6.446562563374569,
+      "mean_probability_delta_vs_base": -0.01849204032400808,
+      "mean_absolute_probability_update": 0.024892421109770527,
+      "direction_alignment_percent": 42.03944683314825,
+      "mean_teacher_gap_reduction": 0.008806203851672429
+    },
+    {
+      "model_key": "bernoulli",
+      "model": "Bernoulli OPD (step 39)",
+      "token_count": 616375,
+      "mean_fixed_token_confidence": 0.9042979344654102,
+      "p_ge_0.9_percent": 80.22080713851146,
+      "p_lt_0.5_percent": 8.514946258365443,
+      "mean_probability_delta_vs_base": -0.03856969930639739,
+      "mean_absolute_probability_update": 0.04167831332029326,
+      "direction_alignment_percent": 40.74408255721396,
+      "mean_teacher_gap_reduction": 0.0051096367207848796
+    },
+    {
+      "model_key": "sure",
+      "model": "SuRe (step 139)",
+      "token_count": 616375,
+      "mean_fixed_token_confidence": 0.9385057526167404,
+      "p_ge_0.9_percent": 88.42279456499696,
+      "p_lt_0.5_percent": 5.662624214155343,
+      "mean_probability_delta_vs_base": -0.004361881155341066,
+      "mean_absolute_probability_update": 0.029200259812678712,
+      "direction_alignment_percent": 66.90880354999013,
+      "mean_teacher_gap_reduction": 0.007727105760429902
+    },
+    {
+      "model_key": "power",
+      "model": "PowerOPD alpha=5 update-matched (step 119)",
+      "token_count": 616375,
+      "mean_fixed_token_confidence": 0.9272585334909902,
+      "p_ge_0.9_percent": 85.23463800446157,
+      "p_lt_0.5_percent": 6.462461975258568,
+      "mean_probability_delta_vs_base": -0.01560910028051669,
+      "mean_absolute_probability_update": 0.02780477182972899,
+      "direction_alignment_percent": 46.75381826356901,
+      "mean_teacher_gap_reduction": 0.011053691352743433
+    }
+  ],
+  "score_files": {
+    "vanilla": "<WORKSPACE>/results/qwen3-1.7b-4b-best-vanilla-vs-bernoulli-fixed/fixed_base_scored_by_vanilla_step119.pt",
+    "geometry": "<WORKSPACE>/results/qwen3-1.7b-4b-best-vanilla-vs-bernoulli-fixed/fixed_base_scored_by_geometry_step39.pt",
+    "bernoulli": "<WORKSPACE>/results/qwen3-1.7b-4b-best-vanilla-vs-bernoulli-fixed/fixed_base_scored_by_bernoulli_step39.pt",
+    "sure": "<WORKSPACE>/results/qwen3-1.7b-4b-best-vanilla-vs-bernoulli-fixed/fixed_base_scored_by_sure_step139.pt",
+    "power": "<WORKSPACE>/results/qwen3-1.7b-4b-best-vanilla-vs-bernoulli-fixed/fixed_base_scored_by_power_a5_update_matched_step119.pt"
+  }
+}

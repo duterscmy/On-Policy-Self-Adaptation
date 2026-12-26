@@ -1,0 +1,36 @@
+{
+  "student": "<WORKSPACE>/models/Qwen3-0.6B",
+  "teacher": "<WORKSPACE>/models/Qwen3-4B-Instruct-2507",
+  "student_config": {
+    "model_type": "qwen3",
+    "hidden_size": 1024,
+    "num_hidden_layers": 28,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 8,
+    "vocab_size": 151936
+  },
+  "teacher_config": {
+    "model_type": "qwen3",
+    "hidden_size": 2560,
+    "num_hidden_layers": 36,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "vocab_size": 151936
+  },
+  "student_vocab_digest": "6e949d8fec10c504f4207a43cdeac7d7961f7fd9894d256f14a8153bb5479b63",
+  "teacher_vocab_digest": "6e949d8fec10c504f4207a43cdeac7d7961f7fd9894d256f14a8153bb5479b63",
+  "checks": {
+    "vocab_mapping_equal": true,
+    "tokenizer_length_equal": true,
+    "added_vocab_equal": true,
+    "all_special_ids_equal": true,
+    "eos_token_id_equal": true,
+    "pad_token_id_equal": true
+  },
+  "probe_token_ids_equal": [
+    true,
+    true,
+    true
+  ],
+  "note": "Chat templates need not match: the teacher scores the student's exact sampled token IDs."
+}
