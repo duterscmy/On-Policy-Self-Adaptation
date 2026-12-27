@@ -1,0 +1,131 @@
+[
+ {
+  "repo": "qwen3-1.7b-opd-topk-forward-kl-k32-teacher-qwen3-4b-step39",
+  "output_dir": "qwen3-1.7b-opd-topk-forward-kl-k32-all-40-s1234",
+  "step": 39,
+  "verified": true,
+  "files": [
+   {
+    "name": "iter_0000039/.metadata",
+    "bytes": 69932,
+    "sha256": "81e398cf049f809ce430af7829b0888e40879eb44d477f704358507bfd140b3d"
+   },
+   {
+    "name": "iter_0000039/__0_0.distcp",
+    "bytes": 857366294,
+    "sha256": "6e1a108f995dc16bcdabd384db98706cff0fb712c693d27ecd7eb6351d4a703d"
+   },
+   {
+    "name": "iter_0000039/__0_1.distcp",
+    "bytes": 864235399,
+    "sha256": "0bb15132665745b6e946c0c963f22aeffe81810ef37860062660bad602e5522f"
+   },
+   {
+    "name": "iter_0000039/__1_0.distcp",
+    "bytes": 864091281,
+    "sha256": "3ae6cd00fe76c52fce514017ad2a6b2499033bab3b967056c3200237fe68f227"
+   },
+   {
+    "name": "iter_0000039/__1_1.distcp",
+    "bytes": 856128682,
+    "sha256": "72df405ae1ccb6827b5bd81363ec3d7c57a6ede1b2419a9d2ab1a670f5c37b2e"
+   },
+   {
+    "name": "iter_0000039/common.pt",
+    "bytes": 55079,
+    "sha256": "8cef8fdebf14fdc966f807b5d2cc70e0726bc00fb6eca7d7f25f29be7d9cae10"
+   },
+   {
+    "name": "iter_0000039/metadata.json",
+    "bytes": 119,
+    "sha256": "9817072de14c715c70e8435a7fee90bac30abaf6885fc53ade6fe88babeef851"
+   }
+  ]
+ },
+ {
+  "repo": "qwen3-1.7b-opd-topk-forward-kl-k32-teacher-qwen3-4b-step79",
+  "output_dir": "qwen3-1.7b-opd-topk-forward-kl-k32-all-200-s1234",
+  "step": 79,
+  "verified": true,
+  "files": [
+   {
+    "name": "iter_0000079/.metadata",
+    "bytes": 69933,
+    "sha256": "68d1e5e2d280aa09ccd3304a508ef233e02a4d26533d1de785f1e166363cd233"
+   },
+   {
+    "name": "iter_0000079/__0_0.distcp",
+    "bytes": 857366294,
+    "sha256": "57dd252c6a0589cbfba0dd19a4162943f6b673587fd6db650644a1dd6aefec60"
+   },
+   {
+    "name": "iter_0000079/__0_1.distcp",
+    "bytes": 864235399,
+    "sha256": "c94a4e5c9bc9b6504acb7dcd5b6a9913eeeafb52afded24f73837316189e51f1"
+   },
+   {
+    "name": "iter_0000079/__1_0.distcp",
+    "bytes": 864091281,
+    "sha256": "db440d523370a2515214c46e53e44fc6049a5f375d3be79726b37e34434e59af"
+   },
+   {
+    "name": "iter_0000079/__1_1.distcp",
+    "bytes": 856128682,
+    "sha256": "0e25f4f534fa2616cff17cf2e51a5c0e87002eb3bd3c5cce785e4e5c54cb0a2a"
+   },
+   {
+    "name": "iter_0000079/common.pt",
+    "bytes": 54887,
+    "sha256": "d831c7336584c06a4ab917f577141ce19e140ae893e5fc54f38bde7fb3d77ae6"
+   },
+   {
+    "name": "iter_0000079/metadata.json",
+    "bytes": 119,
+    "sha256": "9817072de14c715c70e8435a7fee90bac30abaf6885fc53ade6fe88babeef851"
+   }
+  ]
+ },
+ {
+  "repo": "qwen3-1.7b-opd-topk-reverse-kl-k32-teacher-qwen3-4b-step99",
+  "output_dir": "qwen3-1.7b-opd-topk-reverse-kl-k32-all-200-s1234",
+  "step": 99,
+  "verified": true,
+  "files": [
+   {
+    "name": "iter_0000099/.metadata",
+    "bytes": 69933,
+    "sha256": "f86aeef079dc475bcae955ff1f318bda9dfd995b8ef52c8bd797ac86d2d8ec19"
+   },
+   {
+    "name": "iter_0000099/__0_0.distcp",
+    "bytes": 857366294,
+    "sha256": "cb09784c990a45d907584efdc51af8ef258dbbbc91df25e3166b3b990466b396"
+   },
+   {
+    "name": "iter_0000099/__0_1.distcp",
+    "bytes": 864235399,
+    "sha256": "f9afdf42d47f4aeaa65106074ad6943b04b4160120812f91836bc0621febd5a5"
+   },
+   {
+    "name": "iter_0000099/__1_0.distcp",
+    "bytes": 864091281,
+    "sha256": "9dea9ac2fa843fc584c8f4a02a2cf6163171d3af155b02a6df50e3bd47cd1aa1"
+   },
+   {
+    "name": "iter_0000099/__1_1.distcp",
+    "bytes": 856128682,
+    "sha256": "b2ba2906e2ef1d6bdacb9855efa99efb94d3702d6869669746d002dc4e33f4eb"
+   },
+   {
+    "name": "iter_0000099/common.pt",
+    "bytes": 54887,
+    "sha256": "82655148a8243919e52cde8c759c5e6207e29ea3c6fb229416456312b555dc7d"
+   },
+   {
+    "name": "iter_0000099/metadata.json",
+    "bytes": 119,
+    "sha256": "9817072de14c715c70e8435a7fee90bac30abaf6885fc53ade6fe88babeef851"
+   }
+  ]
+ }
+]

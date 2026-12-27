@@ -24,6 +24,7 @@ Qwen 设置的评测解码为 T=0.7、top-p 0.8、top-k 20，non-thinking；训�
 | [10_td_opd.md](10_td_opd.md) | 12-03 前后 | 与 TD-OPD（Trajectory Dropout）和 Prefix OPD 结合 |
 | [11_topk_and_highconf_bernoulli.md](11_topk_and_highconf_bernoulli.md) | 12-25 至 12-26 | Top-K forward/reverse KL、高置信 Bernoulli、T=1 重打分 |
 | [12_extracted_from_dumps.md](12_extracted_from_dumps.md) | 12-26 | 从全部 rollout 文件提取的准确率、长度、截断率（含此前只存在于 `.pt` 的结果） |
+| [13_huggingface_uploads.md](13_huggingface_uploads.md) | 12-27 | 上传到 Hugging Face 的 checkpoint 和结果，仓库名与校验值 |
 
 ## 原始文件
 

@@ -1,0 +1,260 @@
+[
+ {
+  "repo": "qwen3-1.7b-opd-vanilla-teacher-qwen3-8b-dapo-step59",
+  "output_dir": "qwen3-1.7b-qwen3-8b-dapo-opd-vanilla-60-s1234-avg8",
+  "step": 59,
+  "verified": true,
+  "files": [
+   {
+    "name": "iter_0000059/.metadata",
+    "bytes": 69935,
+    "sha256": "858c50564234e3d62d491a12f92b73ec0193a9e6ba1776fc9a40307b5f49451e"
+   },
+   {
+    "name": "iter_0000059/__0_0.distcp",
+    "bytes": 857366294,
+    "sha256": "512ad5dc02194b14cea43aad6cbffd52e82f61869fdb7b50e423b206a277c17c"
+   },
+   {
+    "name": "iter_0000059/__0_1.distcp",
+    "bytes": 864235399,
+    "sha256": "74335dde530ad3b637c19591dc5d46bdb77abe0c329a9ab969565c82c257d3d2"
+   },
+   {
+    "name": "iter_0000059/__1_0.distcp",
+    "bytes": 864091281,
+    "sha256": "02e1ad7ad8a3cfa15267bd2c692884b7d01ddb85300baf7876b54495b3a16500"
+   },
+   {
+    "name": "iter_0000059/__1_1.distcp",
+    "bytes": 856128682,
+    "sha256": "588c0bf1a7c287068f76c9f3143025b692f155281e459bebe7f7c9222b819525"
+   },
+   {
+    "name": "iter_0000059/common.pt",
+    "bytes": 54439,
+    "sha256": "21c0d46379dd6cf01fa2161d22005b3baba0b9bc14a3df9edd93f36fc933247c"
+   },
+   {
+    "name": "iter_0000059/metadata.json",
+    "bytes": 119,
+    "sha256": "9817072de14c715c70e8435a7fee90bac30abaf6885fc53ade6fe88babeef851"
+   }
+  ]
+ },
+ {
+  "repo": "qwen3-1.7b-opd-bernoulli-teacher-qwen3-8b-dapo-step119",
+  "output_dir": "qwen3-1.7b-qwen3-8b-dapo-opd-bernoulli-60-s1234-avg8",
+  "step": 119,
+  "verified": true,
+  "files": [
+   {
+    "name": "iter_0000119/.metadata",
+    "bytes": 69937,
+    "sha256": "a18a13d6445919c3f909ffe1cbf4c6a11ac65ff0b463db4431c012fbc1c83d73"
+   },
+   {
+    "name": "iter_0000119/__0_0.distcp",
+    "bytes": 857366294,
+    "sha256": "261ded51097b23b6e87522c7cb7a0f969d3cc570008289f91a822f2e4b5cb5cc"
+   },
+   {
+    "name": "iter_0000119/__0_1.distcp",
+    "bytes": 864235399,
+    "sha256": "3ac80216788965dbc1b8e3020b14287c88e7534bac4742d820b7562c4389b27e"
+   },
+   {
+    "name": "iter_0000119/__1_0.distcp",
+    "bytes": 864091281,
+    "sha256": "4d5a6228c8feaa0a53e9c4024f29b1b90f33a033cb99e087aa58431667d89d86"
+   },
+   {
+    "name": "iter_0000119/__1_1.distcp",
+    "bytes": 856128682,
+    "sha256": "91d6accd3f12d9775775c0c45f336af037496cda43fa0a7bc722d742a981b031"
+   },
+   {
+    "name": "iter_0000119/common.pt",
+    "bytes": 54503,
+    "sha256": "c075e4c5b2cb1692258143c15f4e5111556c08c0c0afdc07494ded2930b26d2a"
+   },
+   {
+    "name": "iter_0000119/metadata.json",
+    "bytes": 119,
+    "sha256": "9817072de14c715c70e8435a7fee90bac30abaf6885fc53ade6fe88babeef851"
+   }
+  ]
+ },
+ {
+  "repo": "deepseek-r1-distill-qwen-1.5b-opd-vanilla-teacher-deepseek-r1-distill-qwen-7b-step99",
+  "output_dir": "deepseek-r1-distill-qwen1p5b-to-qwen7b-vanilla-thinking-200-s1234-avg16",
+  "step": 99,
+  "verified": true,
+  "files": [
+   {
+    "name": "iter_0000099/.metadata",
+    "bytes": 54948,
+    "sha256": "7b9156f1e2b516bb53a5de18acb0ae64e72edf4eaf82fbf5974cd74d5df1136d"
+   },
+   {
+    "name": "iter_0000099/__0_0.distcp",
+    "bytes": 889188619,
+    "sha256": "0d97ae5ecfad22f0159e59b532c29e025348cf5e22d7e76885b56c6a3fdd80a7"
+   },
+   {
+    "name": "iter_0000099/__0_1.distcp",
+    "bytes": 888267113,
+    "sha256": "97271af8e3f7d4c3f6f9b939ca92aa4d2f668627c50da9cecd0d85d8503102e0"
+   },
+   {
+    "name": "iter_0000099/__1_0.distcp",
+    "bytes": 889102378,
+    "sha256": "5f99c357d1b96d8247a82ac53aeaf37c64b78feb50d37939e5ba2c7850705371"
+   },
+   {
+    "name": "iter_0000099/__1_1.distcp",
+    "bytes": 888162287,
+    "sha256": "7a9e2e350c7a97b140750a5036745b1ed309d009e6e4a0cdc3fb6f63180042a1"
+   },
+   {
+    "name": "iter_0000099/common.pt",
+    "bytes": 54823,
+    "sha256": "7f7ce3efdfa291253ebcd08ccc715f21b786b57c19da4d862d9494cbc69e15d9"
+   },
+   {
+    "name": "iter_0000099/metadata.json",
+    "bytes": 119,
+    "sha256": "9817072de14c715c70e8435a7fee90bac30abaf6885fc53ade6fe88babeef851"
+   }
+  ]
+ },
+ {
+  "repo": "deepseek-r1-distill-qwen-1.5b-opd-bernoulli-teacher-deepseek-r1-distill-qwen-7b-step299",
+  "output_dir": "deepseek-r1-distill-qwen1p5b-to-qwen7b-bernoulli-thinking-200-s1234-avg16",
+  "step": 299,
+  "verified": true,
+  "files": [
+   {
+    "name": "iter_0000299/.metadata",
+    "bytes": 54950,
+    "sha256": "7c03be6c6f31f9d192f36d0b3206981532b6f553c3f2f1597309703e94700c22"
+   },
+   {
+    "name": "iter_0000299/__0_0.distcp",
+    "bytes": 889188619,
+    "sha256": "9e2db2f5656d62e1d96683c9bb39087f2b9f86873c081196b7f1836496e39571"
+   },
+   {
+    "name": "iter_0000299/__0_1.distcp",
+    "bytes": 888267113,
+    "sha256": "248eccc822665c783a3dc0e0cb51057726a7c25f3cfccb503d5b2a1f71444db4"
+   },
+   {
+    "name": "iter_0000299/__1_0.distcp",
+    "bytes": 889102378,
+    "sha256": "dd3c544550d7d15f6b609b48eb2dec886353a861d2d3dd40b373282124790110"
+   },
+   {
+    "name": "iter_0000299/__1_1.distcp",
+    "bytes": 888162287,
+    "sha256": "60a19040b57dc57c9d092eb45fa17626d0630b9e573b26ad8fee56f64680f9de"
+   },
+   {
+    "name": "iter_0000299/common.pt",
+    "bytes": 54887,
+    "sha256": "3d61a6d81804e65c9f4cd28836d3c84b2cf76eb4bb14a194e99b350e61e25869"
+   },
+   {
+    "name": "iter_0000299/metadata.json",
+    "bytes": 119,
+    "sha256": "9817072de14c715c70e8435a7fee90bac30abaf6885fc53ade6fe88babeef851"
+   }
+  ]
+ },
+ {
+  "repo": "deepseek-r1-distill-qwen-1.5b-opd-vanilla-teacher-skywork-or1-math-7b-step159",
+  "output_dir": "deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-vanilla-thinking-200-s1234-avg16",
+  "step": 159,
+  "verified": true,
+  "files": [
+   {
+    "name": "iter_0000159/.metadata",
+    "bytes": 54960,
+    "sha256": "1b4b8d7dab207f30270eabee54ac73a2f150b672c80e6daf76b9404a2038c327"
+   },
+   {
+    "name": "iter_0000159/__0_0.distcp",
+    "bytes": 889188619,
+    "sha256": "933769dd5306baafebe555d9e5e39bed770ab1f0268e4486fd13906fb1ec83e4"
+   },
+   {
+    "name": "iter_0000159/__0_1.distcp",
+    "bytes": 888267113,
+    "sha256": "01540f354bac9f0407ded5710ad898f9a066e227ae2aea1b550425ed8d454bc5"
+   },
+   {
+    "name": "iter_0000159/__1_0.distcp",
+    "bytes": 889102378,
+    "sha256": "3f5f2e6eab771414de6ca9d35b099dcc4cad3ad573a66cda4efb1ffa49b4b86a"
+   },
+   {
+    "name": "iter_0000159/__1_1.distcp",
+    "bytes": 888162287,
+    "sha256": "beec88ffac8101a221986ed383c478a01c09ff399dd41f277c8f3b46297c0047"
+   },
+   {
+    "name": "iter_0000159/common.pt",
+    "bytes": 54823,
+    "sha256": "0ea61f28729f6d67f31f53613ff42236d63a4981da0652c5938280b1789d4b57"
+   },
+   {
+    "name": "iter_0000159/metadata.json",
+    "bytes": 119,
+    "sha256": "9817072de14c715c70e8435a7fee90bac30abaf6885fc53ade6fe88babeef851"
+   }
+  ]
+ },
+ {
+  "repo": "deepseek-r1-distill-qwen-1.5b-opd-bernoulli-teacher-skywork-or1-math-7b-step199",
+  "output_dir": "deepseek-r1-distill-qwen1p5b-to-skywork-or1-math7b-bernoulli-thinking-200-s1234-avg16",
+  "step": 199,
+  "verified": true,
+  "files": [
+   {
+    "name": "iter_0000199/.metadata",
+    "bytes": 54962,
+    "sha256": "a52a9e58d436a86f4b3c47f850d2d0cfff125896a61bab0465524ac02972abbf"
+   },
+   {
+    "name": "iter_0000199/__0_0.distcp",
+    "bytes": 889188619,
+    "sha256": "d74b8126da4065558ae611af677629aacf7216a4a783a875092e98d161fd9171"
+   },
+   {
+    "name": "iter_0000199/__0_1.distcp",
+    "bytes": 888267113,
+    "sha256": "264eb1412a43decbf509ed6db998fcb5db12dcbb1c8540173a005059e885d9d1"
+   },
+   {
+    "name": "iter_0000199/__1_0.distcp",
+    "bytes": 889102378,
+    "sha256": "7223847e6a45dab738940c232b1f105abd4b776027b6fb5a30384fed768120d8"
+   },
+   {
+    "name": "iter_0000199/__1_1.distcp",
+    "bytes": 888162287,
+    "sha256": "51c1665453fde989f2796eb7c13ce2491d8d3ae857b44b8c219efa4423cf3e16"
+   },
+   {
+    "name": "iter_0000199/common.pt",
+    "bytes": 54823,
+    "sha256": "88dc6f1f413d78efef580d34ba3ecb6992c03855d18172b84d1ecce36d86fd57"
+   },
+   {
+    "name": "iter_0000199/metadata.json",
+    "bytes": 119,
+    "sha256": "9817072de14c715c70e8435a7fee90bac30abaf6885fc53ade6fe88babeef851"
+   }
+  ]
+ }
+]
