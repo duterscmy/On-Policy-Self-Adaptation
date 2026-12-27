@@ -1,0 +1,165 @@
+[
+ {
+  "repo": "qwen3-1.7b-opd-bernoulli-highconf-p0.9-teacher-qwen3-4b-step59",
+  "output_dir": "qwen3-1.7b-opd-highconf-p0p9-validnorm-bernoulli-100-s1234-avg8",
+  "step": 59,
+  "verified": true,
+  "files": [
+   {
+    "name": "iter_0000059/.metadata",
+    "bytes": 69948,
+    "sha256": "b1296cf30df9777900293c6b2e823c17f608e29628f6e398411ca5ab13871cf6"
+   },
+   {
+    "name": "iter_0000059/__0_0.distcp",
+    "bytes": 857366294,
+    "sha256": "fcd3e88e8f46f462e18709171407b2760c8f7e6b4c076e2f7c0daf119bc47188"
+   },
+   {
+    "name": "iter_0000059/__0_1.distcp",
+    "bytes": 864235399,
+    "sha256": "e48347823a8d23ba9befc8267f7759bb2057f0575c313980d48df48f794321de"
+   },
+   {
+    "name": "iter_0000059/__1_0.distcp",
+    "bytes": 864091281,
+    "sha256": "01ce42456973b69c62d145802d1fdc66f1098e178e4601ae6b03470cb502a523"
+   },
+   {
+    "name": "iter_0000059/__1_1.distcp",
+    "bytes": 856128682,
+    "sha256": "60e57f4e9a030d3f78a1b16a0c0be157aa0c8e1331604e86616db774691e6f91"
+   },
+   {
+    "name": "iter_0000059/common.pt",
+    "bytes": 54887,
+    "sha256": "143d0dd68eddb6de9e9aace24235684d556eca9ea57da60153716af593c0463d"
+   },
+   {
+    "name": "iter_0000059/metadata.json",
+    "bytes": 119,
+    "sha256": "9817072de14c715c70e8435a7fee90bac30abaf6885fc53ade6fe88babeef851"
+   }
+  ]
+ },
+ {
+  "repo": "qwen3-1.7b-opd-vanilla-teacher-qwen3-4b-step119",
+  "output_dir": "qwen3-1.7b-opd-vanilla-all-700-4b",
+  "step": 119,
+  "verified": true,
+  "format": "transformers",
+  "local_dir": "model_only_hf/step_0000119",
+  "files": [
+   {
+    "name": ".gitattributes",
+    "bytes": 1570,
+    "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+   },
+   {
+    "name": "LICENSE",
+    "bytes": 11343,
+    "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+   },
+   {
+    "name": "config.json",
+    "bytes": 726,
+    "sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197"
+   },
+   {
+    "name": "generation_config.json",
+    "bytes": 239,
+    "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+   },
+   {
+    "name": "merges.txt",
+    "bytes": 1671853,
+    "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+   },
+   {
+    "name": "model-00001-of-00001.safetensors",
+    "bytes": 3441185576,
+    "sha256": "ec4e90e7d9b1df5ee95d07a1d7555fd79165083bbec7f5ca7f5c37252e3cbdbf"
+   },
+   {
+    "name": "model.safetensors.index.json",
+    "bytes": 25546,
+    "sha256": "0cb13728e25302cb76d8f34ae4e34cb902a409190659a081969253139e1272c5"
+   },
+   {
+    "name": "tokenizer.json",
+    "bytes": 11422654,
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+   },
+   {
+    "name": "tokenizer_config.json",
+    "bytes": 9732,
+    "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+   },
+   {
+    "name": "vocab.json",
+    "bytes": 2776833,
+    "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   }
+  ]
+ },
+ {
+  "repo": "qwen3-1.7b-opd-bernoulli-teacher-qwen3-4b-step39",
+  "output_dir": "qwen3-1.7b-opd-bernoulli-all-700-4b",
+  "step": 39,
+  "verified": true,
+  "format": "transformers",
+  "local_dir": "model_only_hf/step_0000039",
+  "files": [
+   {
+    "name": ".gitattributes",
+    "bytes": 1570,
+    "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+   },
+   {
+    "name": "LICENSE",
+    "bytes": 11343,
+    "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+   },
+   {
+    "name": "config.json",
+    "bytes": 726,
+    "sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197"
+   },
+   {
+    "name": "generation_config.json",
+    "bytes": 239,
+    "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+   },
+   {
+    "name": "merges.txt",
+    "bytes": 1671853,
+    "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+   },
+   {
+    "name": "model-00001-of-00001.safetensors",
+    "bytes": 3441185576,
+    "sha256": "d2810440ea93a8fda74e87e8e433049509b46fb3d0d9b1f72f6b1db052e70b7d"
+   },
+   {
+    "name": "model.safetensors.index.json",
+    "bytes": 25546,
+    "sha256": "401f19e97f9768953ad6451b18f94cf0106dc8e36e86c1d52053bb4f2d2bf5eb"
+   },
+   {
+    "name": "tokenizer.json",
+    "bytes": 11422654,
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+   },
+   {
+    "name": "tokenizer_config.json",
+    "bytes": 9732,
+    "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+   },
+   {
+    "name": "vocab.json",
+    "bytes": 2776833,
+    "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   }
+  ]
+ }
+]
